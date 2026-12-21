@@ -1,0 +1,51 @@
+# Java DSA Practice Lab
+
+An interactive React site built from **Java DSA Master Guide** (14 parts, 205 pages).
+Every example in the guide is an editor you can change and run. Java 17 compiles and runs in the browser.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # static site in dist/
+```
+
+The first **Run** downloads the CheerpJ runtime (a few seconds, once per visit), so you need internet access.
+
+## What's in it
+
+- **All 14 parts**: methods, syntax, parameters, tips, "common mistakes" and "remember" boxes, revision tables, coding problems.
+- **297 runnable examples**, each with Run (Ctrl/Cmd + Enter), Reset, Copy and Mark done.
+  - After a run it compares your output to the output printed in the guide ("Matches the guide").
+  - **From memory** hides the code so you can rebuild it. Matching the guide's output marks it practiced.
+- **Snippet mode**: examples are usually a few statements. The runner adds the standard imports and a `main()`
+  (static methods go in the class, `class`/`record` declarations become top-level types).
+  "Full program" under the output shows exactly what was compiled. Compiler line numbers are mapped back to your editor.
+  Code that already has `static void main` is compiled as written.
+- **Playground** with templates (snippet, LeetCode style, full program, fast input).
+- **Search** (Ctrl/Cmd + K), light and dark themes, progress per part. Your edits and progress are saved in your browser.
+
+## In-browser Java runner
+
+Same approach as the stream-atlas commit "Add in-browser Java runner (CheerpJ, Java 17)":
+
+- `src/components/JavaRunner.jsx`: loads CheerpJ lazily, queues runs, and guards memory
+  (suggests a reload after 10 runs; after 15 it reloads and re-runs the example, keeping your edits).
+- `public/java-runner/StreamAtlasLauncher.jar` (source and `build.sh` in `java-runner/`): compiles in memory and runs `main()` in a fresh class loader.
+
+Limits: CheerpJ runs Java on the page's main thread, so an infinite loop freezes the tab until you reload it.
+There is no keyboard input (`System.in` is empty); simulate input with a `StringReader`.
+
+## Deploy
+
+Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). It uses hash routes, so no server rewrites are needed.
+Under a sub-path build with `VITE_BASE=/your-repo/ npm run build` (the value must start and end with `/`).
+
+## How the data was made
+
+`src/data/*.json` was extracted from the PDF with `tools/parse_pdf.py` and `tools/assemble.py` (PyMuPDF; code and output blocks
+are recognised by their fonts and box colours). `node tools/verify-examples.mjs` compiles and runs every example with the
+same wrapper the site uses and compares to the guide's printed output: 293 of 297 match exactly and the other 4 print nothing in the guide.
+Three small fixes to the source: two lines cut off at the page edge in the PDF were restored, and one example that declares `q` twice
+renamed the second to `q2`. Those carry a note on the page.

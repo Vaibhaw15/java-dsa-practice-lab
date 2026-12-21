@@ -1,0 +1,1334 @@
+[
+ {
+  "num": 1,
+  "title": "ARRAYS (java.util.Arrays)",
+  "subtitle": "Interview-ready notes for LeetCode, GeeksforGeeks, HackerRank and product-company interviews",
+  "intro": [
+   "0. Array basics + imports",
+   "1. Arrays.sort() (3 forms) + 10 sorting patterns",
+   "2. Arrays.binarySearch()",
+   "3. Arrays.equals() / deepEquals()",
+   "4. Arrays.fill()",
+   "5. Arrays.copyOf() / copyOfRange()",
+   "6. Arrays.toString() / deepToString()",
+   "7. Arrays.asList()",
+   "8. Arrays.stream()",
+   "9. Arrays.compare() / mismatch()",
+   "10. Part-end: revision table, top-10 methods, 5 coding problems, interview mistakes, master template"
+  ],
+  "sections": [
+   {
+    "id": "p1-s0",
+    "title": "ARRAY BASICS + IMPORTS (pehle yeh yaad karo)",
+    "methods": [],
+    "examples": 2
+   },
+   {
+    "id": "p1-s1",
+    "title": "SORTING: Arrays.sort()",
+    "methods": [
+     {
+      "id": "p1-s1-m0",
+      "name": "Arrays.sort(arr)"
+     },
+     {
+      "id": "p1-s1-m15",
+      "name": "Arrays.sort(arr, from, to)"
+     },
+     {
+      "id": "p1-s1-m32",
+      "name": "Arrays.sort(arr, comparator)"
+     },
+     {
+      "id": "p1-s1-m49",
+      "name": "SORTING MASTER PATTERNS (memorize karo)"
+     }
+    ],
+    "examples": 13
+   },
+   {
+    "id": "p1-s2",
+    "title": "SEARCHING: Arrays.binarySearch()",
+    "methods": [
+     {
+      "id": "p1-s2-m0",
+      "name": "Arrays.binarySearch(arr, key)"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p1-s3",
+    "title": "COMPARING: equals(), deepEquals()",
+    "methods": [
+     {
+      "id": "p1-s3-m0",
+      "name": "Arrays.equals(a, b)"
+     },
+     {
+      "id": "p1-s3-m15",
+      "name": "Arrays.deepEquals(a, b)"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p1-s4",
+    "title": "INITIALIZING: Arrays.fill()",
+    "methods": [
+     {
+      "id": "p1-s4-m0",
+      "name": "Arrays.fill(arr, val)"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p1-s5",
+    "title": "COPYING: copyOf(), copyOfRange()",
+    "methods": [
+     {
+      "id": "p1-s5-m0",
+      "name": "Arrays.copyOf(arr, newLength)"
+     },
+     {
+      "id": "p1-s5-m15",
+      "name": "Arrays.copyOfRange(arr, from, to)"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p1-s6",
+    "title": "PRINTING: toString(), deepToString()",
+    "methods": [
+     {
+      "id": "p1-s6-m0",
+      "name": "Arrays.toString(arr)"
+     },
+     {
+      "id": "p1-s6-m13",
+      "name": "Arrays.deepToString(arr)"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p1-s7",
+    "title": "ARRAY TO LIST: Arrays.asList()",
+    "methods": [
+     {
+      "id": "p1-s7-m0",
+      "name": "Arrays.asList(...)"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p1-s8",
+    "title": "STREAMS: Arrays.stream()",
+    "methods": [
+     {
+      "id": "p1-s8-m0",
+      "name": "Arrays.stream(arr)"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p1-s9",
+    "title": "NEWER HELPERS (Java 9+): compare(), mismatch()",
+    "methods": [
+     {
+      "id": "p1-s9-m0",
+      "name": "Arrays.compare(a, b)"
+     },
+     {
+      "id": "p1-s9-m13",
+      "name": "Arrays.mismatch(a, b)"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p1-s10",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 6
+   }
+  ]
+ },
+ {
+  "num": 2,
+  "title": "STRINGS (java.lang.String)",
+  "subtitle": "String methods, conversions, palindrome, anagram, frequency",
+  "intro": [
+   "28 String methods in full memorization format",
+   "String conversions (int, long, double, char, StringBuilder, List, array)",
+   "substring() index diagram",
+   "StringBuilder reverse, palindrome, char frequency, anagram, comparison",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p2-s0",
+    "title": "BASIC INFO METHODS",
+    "methods": [
+     {
+      "id": "p2-s0-m2",
+      "name": "length()"
+     },
+     {
+      "id": "p2-s0-m17",
+      "name": "charAt(index)"
+     },
+     {
+      "id": "p2-s0-m32",
+      "name": "toCharArray()"
+     }
+    ],
+    "examples": 4
+   },
+   {
+    "id": "p2-s1",
+    "title": "SUBSTRING, COMPARE, SEARCH",
+    "methods": [
+     {
+      "id": "p2-s1-m2",
+      "name": "substring(begin) / substring(begin, end)"
+     },
+     {
+      "id": "p2-s1-m17",
+      "name": "subSequence(begin, end)"
+     },
+     {
+      "id": "p2-s1-m32",
+      "name": "equals(other)"
+     },
+     {
+      "id": "p2-s1-m47",
+      "name": "equalsIgnoreCase(other)"
+     },
+     {
+      "id": "p2-s1-m62",
+      "name": "compareTo(other)"
+     },
+     {
+      "id": "p2-s1-m77",
+      "name": "compareToIgnoreCase(other)"
+     },
+     {
+      "id": "p2-s1-m90",
+      "name": "contains(seq)"
+     },
+     {
+      "id": "p2-s1-m105",
+      "name": "indexOf(...)"
+     },
+     {
+      "id": "p2-s1-m120",
+      "name": "lastIndexOf(...)"
+     },
+     {
+      "id": "p2-s1-m135",
+      "name": "startsWith(prefix) / endsWith(suffix)"
+     }
+    ],
+    "examples": 10
+   },
+   {
+    "id": "p2-s2",
+    "title": "EMPTY, TRIM, REPLACE, SPLIT",
+    "methods": [
+     {
+      "id": "p2-s2-m0",
+      "name": "isEmpty() / isBlank()"
+     },
+     {
+      "id": "p2-s2-m15",
+      "name": "trim() / strip()"
+     },
+     {
+      "id": "p2-s2-m30",
+      "name": "replace(old, new)"
+     },
+     {
+      "id": "p2-s2-m45",
+      "name": "replaceAll(regex, replacement)"
+     },
+     {
+      "id": "p2-s2-m60",
+      "name": "split(regex)"
+     },
+     {
+      "id": "p2-s2-m75",
+      "name": "concat(str)"
+     },
+     {
+      "id": "p2-s2-m90",
+      "name": "toLowerCase() / toUpperCase()"
+     },
+     {
+      "id": "p2-s2-m105",
+      "name": "String.valueOf(x)"
+     },
+     {
+      "id": "p2-s2-m120",
+      "name": "String.join(delimiter, ...)"
+     },
+     {
+      "id": "p2-s2-m135",
+      "name": "repeat(n)"
+     },
+     {
+      "id": "p2-s2-m150",
+      "name": "matches(regex)"
+     }
+    ],
+    "examples": 11
+   },
+   {
+    "id": "p2-s3",
+    "title": "CONVERSIONS (String <-> others)",
+    "methods": [],
+    "examples": 2
+   },
+   {
+    "id": "p2-s4",
+    "title": "STRINGBUILDER, PALINDROME, FREQUENCY, ANAGRAM, COMPARE",
+    "methods": [
+     {
+      "id": "p2-s4-m0",
+      "name": "StringBuilder (append, reverse, insert, deleteCharAt, setCharAt, toString)"
+     }
+    ],
+    "examples": 5
+   },
+   {
+    "id": "p2-s5",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 3,
+  "title": "CHARACTER (java.lang.Character)",
+  "subtitle": "Character methods, ASCII, char/int/String conversions",
+  "intro": [
+   "10 Character methods + Character.digit / forDigit",
+   "ASCII values, '7' to 7, char arithmetic",
+   "char/int/String conversions, uppercase/lowercase tricks",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p3-s0",
+    "title": "ASCII AND CHAR BASICS (pehle yeh samjho)",
+    "methods": [],
+    "examples": 2
+   },
+   {
+    "id": "p3-s1",
+    "title": "CHARACTER METHODS",
+    "methods": [
+     {
+      "id": "p3-s1-m0",
+      "name": "Character.isLetter(c)"
+     },
+     {
+      "id": "p3-s1-m15",
+      "name": "Character.isDigit(c)"
+     },
+     {
+      "id": "p3-s1-m30",
+      "name": "Character.isLetterOrDigit(c)"
+     },
+     {
+      "id": "p3-s1-m45",
+      "name": "Character.isUpperCase(c) / isLowerCase(c)"
+     },
+     {
+      "id": "p3-s1-m60",
+      "name": "Character.toUpperCase(c) / toLowerCase(c)"
+     },
+     {
+      "id": "p3-s1-m75",
+      "name": "Character.isWhitespace(c)"
+     },
+     {
+      "id": "p3-s1-m90",
+      "name": "Character.getNumericValue(c)"
+     },
+     {
+      "id": "p3-s1-m105",
+      "name": "Character.isAlphabetic(codePoint)"
+     },
+     {
+      "id": "p3-s1-m120",
+      "name": "Character.digit(c, radix) / forDigit(d, radix)"
+     }
+    ],
+    "examples": 9
+   },
+   {
+    "id": "p3-s2",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 4,
+  "title": "MATH CLASS (java.lang.Math)",
+  "subtitle": "Math methods, overflow, rounding, number-theory helpers",
+  "intro": [
+   "13 Math methods in full format",
+   "Extras: floorMod, floorDiv, addExact, ceil-division trick, abs(MIN_VALUE)",
+   "Negative numbers, overflow and precision pitfalls",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p4-s0",
+    "title": "Methods",
+    "methods": [
+     {
+      "id": "p4-s0-m1",
+      "name": "Math.max(a, b) / Math.min(a, b)"
+     },
+     {
+      "id": "p4-s0-m16",
+      "name": "Math.abs(x)"
+     },
+     {
+      "id": "p4-s0-m31",
+      "name": "Math.pow(a, b)"
+     },
+     {
+      "id": "p4-s0-m46",
+      "name": "Math.sqrt(x) / Math.cbrt(x)"
+     },
+     {
+      "id": "p4-s0-m61",
+      "name": "Math.ceil(x) / Math.floor(x)"
+     },
+     {
+      "id": "p4-s0-m76",
+      "name": "Math.round(x)"
+     },
+     {
+      "id": "p4-s0-m91",
+      "name": "Math.random()"
+     },
+     {
+      "id": "p4-s0-m106",
+      "name": "Math.log(x) / Math.log10(x)"
+     },
+     {
+      "id": "p4-s0-m121",
+      "name": "Math.signum(x)"
+     }
+    ],
+    "examples": 9
+   },
+   {
+    "id": "p4-s1",
+    "title": "EXTRA MATH HELPERS (DSA mein kaam aate hain)",
+    "methods": [
+     {
+      "id": "p4-s1-m0",
+      "name": "Math.floorMod(a, b) / Math.floorDiv(a, b)"
+     },
+     {
+      "id": "p4-s1-m15",
+      "name": "Math.addExact / multiplyExact / toIntExact"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p4-s2",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 5,
+  "title": "COLLECTIONS FRAMEWORK",
+  "subtitle": "ArrayList, LinkedList, HashSet, TreeSet, HashMap, Queue, Deque",
+  "intro": [
+   "Collections overview + autoboxing",
+   "ArrayList (12 methods), LinkedList, HashSet, TreeSet",
+   "HashMap (14 methods) + frequency, duplicates, grouping, prefix-sum patterns",
+   "Queue vs ArrayDeque vs PriorityQueue: kab kya",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p5-s0",
+    "title": "OVERVIEW: kaunsa collection kab",
+    "methods": [],
+    "examples": 1
+   },
+   {
+    "id": "p5-s1",
+    "title": "ArrayList",
+    "methods": [
+     {
+      "id": "p5-s1-m0",
+      "name": "add(x) / add(index, x)"
+     },
+     {
+      "id": "p5-s1-m15",
+      "name": "get(i) / set(i, x)"
+     },
+     {
+      "id": "p5-s1-m30",
+      "name": "remove(index) / remove(Object)"
+     },
+     {
+      "id": "p5-s1-m45",
+      "name": "size() / isEmpty() / clear()"
+     },
+     {
+      "id": "p5-s1-m60",
+      "name": "contains(x) / indexOf(x)"
+     },
+     {
+      "id": "p5-s1-m75",
+      "name": "toArray()"
+     },
+     {
+      "id": "p5-s1-m90",
+      "name": "sort(comparator)"
+     },
+     {
+      "id": "p5-s1-m105",
+      "name": "iterator()"
+     }
+    ],
+    "examples": 8
+   },
+   {
+    "id": "p5-s2",
+    "title": "LinkedList",
+    "methods": [
+     {
+      "id": "p5-s2-m0",
+      "name": "addFirst / addLast / getFirst / getLast / removeFirst / removeLast"
+     },
+     {
+      "id": "p5-s2-m15",
+      "name": "peek() / poll() / offer(x) (LinkedList as Queue)"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p5-s3",
+    "title": "HashSet",
+    "methods": [
+     {
+      "id": "p5-s3-m0",
+      "name": "add(x) / remove(x) / contains(x)"
+     },
+     {
+      "id": "p5-s3-m15",
+      "name": "size() / isEmpty() / clear() / iterator()"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p5-s4",
+    "title": "TreeSet (sorted set, O(log n))",
+    "methods": [
+     {
+      "id": "p5-s4-m0",
+      "name": "first() / last()"
+     },
+     {
+      "id": "p5-s4-m15",
+      "name": "lower / higher / floor / ceiling"
+     },
+     {
+      "id": "p5-s4-m30",
+      "name": "pollFirst() / pollLast()"
+     },
+     {
+      "id": "p5-s4-m45",
+      "name": "descendingSet()"
+     }
+    ],
+    "examples": 4
+   },
+   {
+    "id": "p5-s5",
+    "title": "HashMap",
+    "methods": [
+     {
+      "id": "p5-s5-m0",
+      "name": "put(key, value)"
+     },
+     {
+      "id": "p5-s5-m15",
+      "name": "get(key) / getOrDefault(key, def)"
+     },
+     {
+      "id": "p5-s5-m30",
+      "name": "putIfAbsent(key, value)"
+     },
+     {
+      "id": "p5-s5-m45",
+      "name": "containsKey(k) / containsValue(v)"
+     },
+     {
+      "id": "p5-s5-m60",
+      "name": "remove(key) / replace(key, value)"
+     },
+     {
+      "id": "p5-s5-m75",
+      "name": "keySet() / values() / entrySet()"
+     },
+     {
+      "id": "p5-s5-m90",
+      "name": "computeIfAbsent(key, fn)"
+     },
+     {
+      "id": "p5-s5-m105",
+      "name": "merge(key, value, fn)"
+     },
+     {
+      "id": "p5-s5-m120",
+      "name": "forEach((k, v) -> ...)"
+     }
+    ],
+    "examples": 9
+   },
+   {
+    "id": "p5-s6",
+    "title": "HASHMAP DSA PATTERNS",
+    "methods": [],
+    "examples": 4
+   },
+   {
+    "id": "p5-s7",
+    "title": "QUEUE, DEQUE, PRIORITYQUEUE: kab kya",
+    "methods": [
+     {
+      "id": "p5-s7-m2",
+      "name": "offer / poll / peek vs add / remove / element"
+     },
+     {
+      "id": "p5-s7-m17",
+      "name": "offerFirst / offerLast / pollFirst / pollLast / peekFirst / peekLast"
+     }
+    ],
+    "examples": 3
+   },
+   {
+    "id": "p5-s8",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 6,
+  "title": "COMPARATOR AND COMPARABLE",
+  "subtitle": "Custom sorting from absolute basics, memorization-ready templates",
+  "intro": [
+   "Comparator vs Comparable (basics, compare() rules)",
+   "compareTo, compare, comparing*, reverseOrder, naturalOrder, nullsFirst/Last, thenComparing, reversed, Collections.sort, List.sort",
+   "10 key questions answered + sorting templates",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p6-s0",
+    "title": "ABSOLUTE BASICS",
+    "methods": [],
+    "examples": 0
+   },
+   {
+    "id": "p6-s1",
+    "title": "METHODS",
+    "methods": [
+     {
+      "id": "p6-s1-m0",
+      "name": "compareTo(other) (Comparable)"
+     },
+     {
+      "id": "p6-s1-m15",
+      "name": "compare(a, b) (Comparator)"
+     },
+     {
+      "id": "p6-s1-m30",
+      "name": "Comparator.comparing / comparingInt / comparingLong / comparingDouble"
+     },
+     {
+      "id": "p6-s1-m45",
+      "name": "Comparator.reverseOrder() / naturalOrder()"
+     },
+     {
+      "id": "p6-s1-m60",
+      "name": "Comparator.nullsFirst(cmp) / nullsLast(cmp)"
+     },
+     {
+      "id": "p6-s1-m75",
+      "name": "thenComparing(...)"
+     },
+     {
+      "id": "p6-s1-m90",
+      "name": "reversed()"
+     },
+     {
+      "id": "p6-s1-m105",
+      "name": "Collections.sort() / List.sort()"
+     }
+    ],
+    "examples": 8
+   },
+   {
+    "id": "p6-s2",
+    "title": "10 KEY QUESTIONS (interview mein poochhe jaate hain)",
+    "methods": [],
+    "examples": 4
+   },
+   {
+    "id": "p6-s3",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 7,
+  "title": "COLLECTIONS CLASS (java.util.Collections)",
+  "subtitle": "Utility methods for List: sort, reverse, max, min, frequency, swap, binarySearch...",
+  "intro": [
+   "Collections vs Collection vs Collections (teen alag cheezein)",
+   "13 methods in full format",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p7-s0",
+    "title": "Collection vs Collections",
+    "methods": [],
+    "examples": 0
+   },
+   {
+    "id": "p7-s1",
+    "title": "METHODS",
+    "methods": [
+     {
+      "id": "p7-s1-m0",
+      "name": "Collections.sort(list)"
+     },
+     {
+      "id": "p7-s1-m15",
+      "name": "Collections.reverse(list)"
+     },
+     {
+      "id": "p7-s1-m30",
+      "name": "Collections.max(c) / Collections.min(c)"
+     },
+     {
+      "id": "p7-s1-m45",
+      "name": "Collections.frequency(c, x)"
+     },
+     {
+      "id": "p7-s1-m60",
+      "name": "Collections.swap(list, i, j)"
+     },
+     {
+      "id": "p7-s1-m75",
+      "name": "Collections.fill(list, x)"
+     },
+     {
+      "id": "p7-s1-m90",
+      "name": "Collections.copy(dest, src)"
+     },
+     {
+      "id": "p7-s1-m105",
+      "name": "Collections.binarySearch(list, key)"
+     },
+     {
+      "id": "p7-s1-m120",
+      "name": "Collections.disjoint(c1, c2)"
+     },
+     {
+      "id": "p7-s1-m135",
+      "name": "Collections.unmodifiableList(list)"
+     },
+     {
+      "id": "p7-s1-m150",
+      "name": "Collections.singletonList(x) / emptyList()"
+     }
+    ],
+    "examples": 11
+   },
+   {
+    "id": "p7-s2",
+    "title": "BONUS: useful small Collections methods",
+    "methods": [],
+    "examples": 1
+   },
+   {
+    "id": "p7-s3",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 8,
+  "title": "STREAM API",
+  "subtitle": "Java Streams, DSA-focused: filter, map, sorted, reduce, collect, primitive streams",
+  "intro": [
+   "Intermediate vs terminal operations, lazy evaluation, chaining",
+   "21 stream methods in full format",
+   "Primitive streams (IntStream)",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p8-s0",
+    "title": "STREAM KYA HAI?",
+    "methods": [],
+    "examples": 2
+   },
+   {
+    "id": "p8-s1",
+    "title": "CREATING STREAMS",
+    "methods": [
+     {
+      "id": "p8-s1-m0",
+      "name": "stream() / Arrays.stream() / Stream.of()"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p8-s2",
+    "title": "INTERMEDIATE OPERATIONS",
+    "methods": [
+     {
+      "id": "p8-s2-m0",
+      "name": "filter(predicate)"
+     },
+     {
+      "id": "p8-s2-m15",
+      "name": "map(function) / mapToInt(function)"
+     },
+     {
+      "id": "p8-s2-m30",
+      "name": "flatMap(function)"
+     },
+     {
+      "id": "p8-s2-m45",
+      "name": "sorted() / sorted(comparator)"
+     },
+     {
+      "id": "p8-s2-m60",
+      "name": "distinct()"
+     },
+     {
+      "id": "p8-s2-m75",
+      "name": "limit(n) / skip(n)"
+     }
+    ],
+    "examples": 6
+   },
+   {
+    "id": "p8-s3",
+    "title": "TERMINAL OPERATIONS",
+    "methods": [
+     {
+      "id": "p8-s3-m0",
+      "name": "count()"
+     },
+     {
+      "id": "p8-s3-m15",
+      "name": "min(cmp) / max(cmp)"
+     },
+     {
+      "id": "p8-s3-m30",
+      "name": "findFirst() / findAny()"
+     },
+     {
+      "id": "p8-s3-m45",
+      "name": "anyMatch / allMatch / noneMatch"
+     },
+     {
+      "id": "p8-s3-m60",
+      "name": "forEach(action)"
+     },
+     {
+      "id": "p8-s3-m75",
+      "name": "reduce(identity, op)"
+     },
+     {
+      "id": "p8-s3-m90",
+      "name": "collect(collector) / toList() / toArray()"
+     }
+    ],
+    "examples": 7
+   },
+   {
+    "id": "p8-s4",
+    "title": "EXAMPLES: filtering, transforming, sorting, counting, min/max, duplicates, conversions",
+    "methods": [],
+    "examples": 1
+   },
+   {
+    "id": "p8-s5",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 9,
+  "title": "COLLECTORS (java.util.stream.Collectors)",
+  "subtitle": "toList, toMap, groupingBy, partitioningBy, counting, joining and more",
+  "intro": [
+   "15 Collectors in full format with every parameter",
+   "groupingBy, partitioningBy, toMap (duplicate keys) in depth",
+   "map() vs filter() vs reduce() vs collect() vs Collectors",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p9-s0",
+    "title": "map() vs filter() vs reduce() vs collect() vs Collectors",
+    "methods": [],
+    "examples": 1
+   },
+   {
+    "id": "p9-s1",
+    "title": "BASIC COLLECTORS",
+    "methods": [
+     {
+      "id": "p9-s1-m0",
+      "name": "Collectors.toList() / toSet() / toCollection(supplier)"
+     },
+     {
+      "id": "p9-s1-m15",
+      "name": "Collectors.joining()"
+     },
+     {
+      "id": "p9-s1-m30",
+      "name": "Collectors.counting()"
+     },
+     {
+      "id": "p9-s1-m45",
+      "name": "Collectors.summingInt / averagingInt (and Long, Double)"
+     },
+     {
+      "id": "p9-s1-m60",
+      "name": "Collectors.summarizingInt()"
+     },
+     {
+      "id": "p9-s1-m75",
+      "name": "Collectors.maxBy(cmp) / minBy(cmp)"
+     }
+    ],
+    "examples": 6
+   },
+   {
+    "id": "p9-s2",
+    "title": "toMap, groupingBy, partitioningBy (sabse important)",
+    "methods": [
+     {
+      "id": "p9-s2-m0",
+      "name": "Collectors.toMap(keyFn, valueFn, [merge], [mapFactory])"
+     },
+     {
+      "id": "p9-s2-m15",
+      "name": "Collectors.groupingBy(classifier, [mapFactory], [downstream])"
+     },
+     {
+      "id": "p9-s2-m30",
+      "name": "Collectors.partitioningBy(predicate, [downstream])"
+     },
+     {
+      "id": "p9-s2-m45",
+      "name": "Collectors.mapping(mapper, downstream)"
+     },
+     {
+      "id": "p9-s2-m60",
+      "name": "Collectors.collectingAndThen( downstream, finisher)"
+     }
+    ],
+    "examples": 5
+   },
+   {
+    "id": "p9-s3",
+    "title": "DUPLICATE KEYS AUR PRACTICAL PATTERNS",
+    "methods": [],
+    "examples": 1
+   },
+   {
+    "id": "p9-s4",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 10,
+  "title": "STACK, HEAP, PRIORITY QUEUE",
+  "subtitle": "Stack, ArrayDeque as stack, PriorityQueue, min-heap, max-heap, custom comparator, heap",
+  "intro": [
+   "Stack: push, pop, peek, empty, search + ArrayDeque as a stack",
+   "PriorityQueue: add, offer, poll, peek, size, isEmpty",
+   "Min Heap, Max Heap, custom comparator",
+   "Common heap and stack interview patterns",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p10-s0",
+    "title": "STACK (LIFO: Last In First Out)",
+    "methods": [
+     {
+      "id": "p10-s0-m1",
+      "name": "Stack: push / pop / peek / empty / search"
+     },
+     {
+      "id": "p10-s0-m16",
+      "name": "ArrayDeque as Stack: push / pop / peek / isEmpty"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p10-s1",
+    "title": "PRIORITYQUEUE (HEAP)",
+    "methods": [
+     {
+      "id": "p10-s1-m2",
+      "name": "PriorityQueue: add / offer / poll / peek / size / isEmpty"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p10-s2",
+    "title": "HEAP / STACK INTERVIEW PATTERNS",
+    "methods": [],
+    "examples": 6
+   },
+   {
+    "id": "p10-s3",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 11,
+  "title": "CONVERSION MASTER TABLE",
+  "subtitle": "Every DSA conversion in one place: String, char, int, arrays, List, Set, StringBuilder",
+  "intro": [
+   "Master table: 20 conversions with Java syntax",
+   "Working code for every conversion + caveats",
+   "Extra conversions: long/int casts, binary strings, List<Character>",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p11-s0",
+    "title": "CONVERSION MASTER TABLE",
+    "methods": [],
+    "examples": 0
+   },
+   {
+    "id": "p11-s1",
+    "title": "WORKING CODE FOR EVERY CONVERSION",
+    "methods": [],
+    "examples": 6
+   },
+   {
+    "id": "p11-s2",
+    "title": "EXTRA CONVERSIONS (DSA mein kaam aate hain)",
+    "methods": [],
+    "examples": 1
+   },
+   {
+    "id": "p11-s3",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 12,
+  "title": "BIT MANIPULATION",
+  "subtitle": "Operators, bit tricks, XOR patterns, bitmask subsets, Integer helper methods",
+  "intro": [
+   "7 bit operators in full format (&, |, ^, ~, <<, >>, >>>)",
+   "8 must-know patterns: check/set/clear/toggle bit, count bits, power of two, XOR single number, rightmost set bit",
+   "Integer helper methods: bitCount, toBinaryString, numberOfTrailingZeros...",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p12-s0",
+    "title": "BASICS: binary aur two's complement",
+    "methods": [],
+    "examples": 1
+   },
+   {
+    "id": "p12-s1",
+    "title": "THE 7 OPERATORS",
+    "methods": [
+     {
+      "id": "p12-s1-m0",
+      "name": "AND (&)"
+     },
+     {
+      "id": "p12-s1-m16",
+      "name": "OR (|)"
+     },
+     {
+      "id": "p12-s1-m31",
+      "name": "XOR (^)"
+     },
+     {
+      "id": "p12-s1-m46",
+      "name": "NOT (~)"
+     },
+     {
+      "id": "p12-s1-m62",
+      "name": "Left shift (<<)"
+     },
+     {
+      "id": "p12-s1-m77",
+      "name": "Right shift (>>)"
+     },
+     {
+      "id": "p12-s1-m92",
+      "name": "Unsigned right shift (>>>)"
+     }
+    ],
+    "examples": 7
+   },
+   {
+    "id": "p12-s2",
+    "title": "8 MUST-KNOW PATTERNS (memorize)",
+    "methods": [],
+    "examples": 6
+   },
+   {
+    "id": "p12-s3",
+    "title": "INTEGER HELPER METHODS (bits)",
+    "methods": [
+     {
+      "id": "p12-s3-m0",
+      "name": "Integer.bitCount / toBinaryString / numberOfTrailingZeros / numberOfLeadingZeros / highestOneBit / reverse"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p12-s4",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 13,
+  "title": "IMPORTANT JAVA SYNTAX FOR DSA",
+  "subtitle": "Loops, iterators, lambdas, generics, 2D arrays, pairs, constants, input/output, imports",
+  "intro": [
+   "Enhanced for, Iterator, Map.Entry, lambda, anonymous Comparator",
+   "Generics, arrays of objects, 2D arrays, List<int[]>, pairs",
+   "MAX/MIN constants, Integer.compare, parsing numbers",
+   "Fast input (Scanner / BufferedReader) + common imports",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p13-s0",
+    "title": "LOOPS AND ITERATION",
+    "methods": [
+     {
+      "id": "p13-s0-m0",
+      "name": "Enhanced for loop (for-each)"
+     },
+     {
+      "id": "p13-s0-m9",
+      "name": "Iterator"
+     },
+     {
+      "id": "p13-s0-m18",
+      "name": "Map.Entry"
+     }
+    ],
+    "examples": 3
+   },
+   {
+    "id": "p13-s1",
+    "title": "LAMBDA, COMPARATOR, GENERICS",
+    "methods": [
+     {
+      "id": "p13-s1-m0",
+      "name": "Lambda expressions and method references"
+     },
+     {
+      "id": "p13-s1-m9",
+      "name": "Anonymous Comparator class"
+     },
+     {
+      "id": "p13-s1-m18",
+      "name": "Generics"
+     }
+    ],
+    "examples": 3
+   },
+   {
+    "id": "p13-s2",
+    "title": "ARRAYS: objects, 2D, lists of arrays, pairs",
+    "methods": [
+     {
+      "id": "p13-s2-m0",
+      "name": "Arrays of objects and 2D arrays"
+     },
+     {
+      "id": "p13-s2-m9",
+      "name": "ArrayList of arrays and pairs using int[]"
+     },
+     {
+      "id": "p13-s2-m18",
+      "name": "StringBuilder usage"
+     }
+    ],
+    "examples": 3
+   },
+   {
+    "id": "p13-s3",
+    "title": "CONSTANTS, COMPARE, PARSING",
+    "methods": [
+     {
+      "id": "p13-s3-m0",
+      "name": "Integer.MAX_VALUE / MIN_VALUE and Long.MAX_VALUE / MIN_VALUE"
+     },
+     {
+      "id": "p13-s3-m9",
+      "name": "Integer.compare(a, b) / Long.compare(a, b)"
+     },
+     {
+      "id": "p13-s3-m24",
+      "name": "Parsing and converting numbers"
+     }
+    ],
+    "examples": 3
+   },
+   {
+    "id": "p13-s4",
+    "title": "INPUT / OUTPUT TEMPLATES AND IMPORTS",
+    "methods": [],
+    "examples": 2
+   },
+   {
+    "id": "p13-s5",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ },
+ {
+  "num": 14,
+  "title": "DSA METHOD SELECTION GUIDE",
+  "subtitle": "Kaunsa method / class kab use karna hai: reason, time complexity, typical problem",
+  "intro": [
+   "11 decisions: sort, Collections.sort, HashMap, HashSet, TreeSet, PriorityQueue, ArrayDeque, StringBuilder, Streams, Comparator, binarySearch",
+   "Problem need -> data structure decision table",
+   "Complexity cheat sheet",
+   "Revision table, top 10, 5 coding problems, interview mistakes"
+  ],
+  "sections": [
+   {
+    "id": "p14-s0",
+    "title": "PROBLEM NEED -> DATA STRUCTURE (pehle yeh table yaad karo)",
+    "methods": [],
+    "examples": 0
+   },
+   {
+    "id": "p14-s1",
+    "title": "THE 11 DECISIONS",
+    "methods": [
+     {
+      "id": "p14-s1-m0",
+      "name": "1) When to use Arrays.sort()"
+     },
+     {
+      "id": "p14-s1-m12",
+      "name": "2) When to use Collections.sort() / list.sort()"
+     },
+     {
+      "id": "p14-s1-m24",
+      "name": "3) When to use HashMap"
+     },
+     {
+      "id": "p14-s1-m36",
+      "name": "4) When to use HashSet"
+     },
+     {
+      "id": "p14-s1-m48",
+      "name": "5) When to use TreeSet / TreeMap"
+     },
+     {
+      "id": "p14-s1-m60",
+      "name": "6) When to use PriorityQueue"
+     },
+     {
+      "id": "p14-s1-m72",
+      "name": "7) When to use ArrayDeque"
+     },
+     {
+      "id": "p14-s1-m84",
+      "name": "8) When to use StringBuilder"
+     },
+     {
+      "id": "p14-s1-m96",
+      "name": "9) When to use Streams"
+     },
+     {
+      "id": "p14-s1-m108",
+      "name": "10) When to use Comparator"
+     },
+     {
+      "id": "p14-s1-m120",
+      "name": "11) When to use binarySearch()"
+     }
+    ],
+    "examples": 11
+   },
+   {
+    "id": "p14-s2",
+    "title": "Revision and practice",
+    "methods": [],
+    "examples": 5
+   }
+  ]
+ }
+]
