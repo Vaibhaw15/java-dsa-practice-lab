@@ -3279,5 +3279,344 @@
     "examples": 0
    }
   ]
+ },
+ {
+  "num": 19,
+  "title": "KAFKA INTERVIEW PREP",
+  "subtitle": "Apache Kafka + Spring Boot: basics, producer, consumer, delivery guarantees, storage, KafkaTemplate, @KafkaListener, retries + DLT, real-time scenarios, design, monitoring aur security. Har sawaal ka detail answer + interview mein bolne wali line",
+  "intro": [
+   "Basics: topic, partition, offset, broker, replicas, KRaft, Kafka vs RabbitMQ, Kafka fast kyun",
+   "Producer aur consumer ki har important config: acks, ISR, idempotence, batching, consumer groups, rebalancing, commits",
+   "Spring Boot: KafkaTemplate, @KafkaListener, AckMode, @RetryableTopic + DLT, poison pills, testing",
+   "Real-time scenarios (lag, duplicates, DB + Kafka dual write, outage), design aur production (monitoring, security, Streams, Connect)",
+   "Spring Boot integration step by step: docker-compose, dependency, yml, topics, producer, consumer, DLT, run + verify (har step ke saath diagram)",
+   "Runnable demos: partitioner, consumer group assignment, delivery semantics, retention vs compaction, retry + DLT"
+  ],
+  "sections": [
+   {
+    "id": "p19-s0",
+    "title": "Kafka basics: topic, partition, offset, broker, replicas",
+    "methods": [
+     {
+      "id": "p19-s0-m2",
+      "name": "⭐ What is Kafka, and why did you use it in your project?"
+     },
+     {
+      "id": "p19-s0-m8",
+      "name": "⭐ Explain topic, partition, offset, and broker."
+     },
+     {
+      "id": "p19-s0-m13",
+      "name": "⭐ What are leader and follower replicas? What happens when a leader goes down?"
+     },
+     {
+      "id": "p19-s0-m19",
+      "name": "⭐ Why is Kafka so fast?"
+     },
+     {
+      "id": "p19-s0-m22",
+      "name": "⭐ What is the difference between Kafka and RabbitMQ?"
+     },
+     {
+      "id": "p19-s0-m26",
+      "name": "What is the difference between ZooKeeper and KRaft?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p19-s1",
+    "title": "Producer: partitioning, ordering, acks, ISR, idempotence, tuning",
+    "methods": [
+     {
+      "id": "p19-s1-m1",
+      "name": "⭐ How does a producer choose a partition?"
+     },
+     {
+      "id": "p19-s1-m5",
+      "name": "⭐ How do you guarantee message ordering?"
+     },
+     {
+      "id": "p19-s1-m9",
+      "name": "⭐ What is the difference between acks=0, acks=1, and acks=all?"
+     },
+     {
+      "id": "p19-s1-m14",
+      "name": "⭐ What are ISR and min.insync.replicas?"
+     },
+     {
+      "id": "p19-s1-m19",
+      "name": "⭐ What is an idempotent producer?"
+     },
+     {
+      "id": "p19-s1-m23",
+      "name": "⭐ How do batch.size, linger.ms, and compression.type affect performance?"
+     },
+     {
+      "id": "p19-s1-m28",
+      "name": "How do retries and delivery.timeout.ms work?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p19-s2",
+    "title": "Consumer: consumer groups, rebalancing, commits, parallelism",
+    "methods": [
+     {
+      "id": "p19-s2-m2",
+      "name": "⭐ What is a consumer group? What happens if there are more consumers than partitions?"
+     },
+     {
+      "id": "p19-s2-m8",
+      "name": "⭐ What is rebalancing, and how do you reduce it?"
+     },
+     {
+      "id": "p19-s2-m13",
+      "name": "⭐ What is the difference between session.timeout.ms and max.poll.interval.ms?"
+     },
+     {
+      "id": "p19-s2-m17",
+      "name": "⭐ What is the difference between auto commit and manual commit?"
+     },
+     {
+      "id": "p19-s2-m22",
+      "name": "What is the difference between commitSync() and commitAsync()?"
+     },
+     {
+      "id": "p19-s2-m26",
+      "name": "⭐ What do auto.offset.reset and max.poll.records do?"
+     },
+     {
+      "id": "p19-s2-m29",
+      "name": "⭐ Is KafkaConsumer thread-safe? How do you process messages in parallel?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p19-s3",
+    "title": "Delivery guarantees aur Kafka transactions (exactly-once)",
+    "methods": [
+     {
+      "id": "p19-s3-m2",
+      "name": "⭐ Explain at-most-once, at-least-once, and exactly-once delivery."
+     },
+     {
+      "id": "p19-s3-m6",
+      "name": "⭐ How do Kafka transactions work? What is read_committed?"
+     },
+     {
+      "id": "p19-s3-m13",
+      "name": "⭐ Does exactly-once cover database writes?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p19-s4",
+    "title": "Storage: Kafka disk pe kaise rakhta hai, retention vs compaction",
+    "methods": [
+     {
+      "id": "p19-s4-m2",
+      "name": "⭐ How does Kafka store messages on disk?"
+     },
+     {
+      "id": "p19-s4-m5",
+      "name": "⭐ What is the difference between retention and log compaction?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p19-s5",
+    "title": "Spring Boot mein Kafka integrate karna: step by step (poora project)",
+    "methods": [
+     {
+      "id": "p19-s5-m5",
+      "name": "⭐ Step 1: Kafka locally chalao (Docker, KRaft mode)"
+     },
+     {
+      "id": "p19-s5-m9",
+      "name": "⭐ Step 2: dependency add karo"
+     },
+     {
+      "id": "p19-s5-m12",
+      "name": "⭐ Step 3: application.yml (producer + consumer config)"
+     },
+     {
+      "id": "p19-s5-m15",
+      "name": "⭐ Step 4: topic banao (NewTopic bean) aur event class"
+     },
+     {
+      "id": "p19-s5-m20",
+      "name": "⭐ Step 5: producer: controller → service → KafkaTemplate"
+     },
+     {
+      "id": "p19-s5-m27",
+      "name": "⭐ Step 6: consumer: @KafkaListener (notification-service)"
+     },
+     {
+      "id": "p19-s5-m32",
+      "name": "⭐ Step 7: error handling: retry + DLT config"
+     },
+     {
+      "id": "p19-s5-m37",
+      "name": "⭐ Step 8: run karke check karo"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p19-s6",
+    "title": "Spring Boot: KafkaTemplate, factories, keys aur headers",
+    "methods": [
+     {
+      "id": "p19-s6-m1",
+      "name": "⭐ What is KafkaTemplate, and is send() synchronous or asynchronous?"
+     },
+     {
+      "id": "p19-s6-m7",
+      "name": "⭐ How do you handle send failures?"
+     },
+     {
+      "id": "p19-s6-m11",
+      "name": "How do you send a key and headers?"
+     },
+     {
+      "id": "p19-s6-m15",
+      "name": "What are ProducerFactory and ConsumerFactory?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p19-s7",
+    "title": "Spring Boot: @KafkaListener, concurrency, AckMode aur annotations",
+    "methods": [
+     {
+      "id": "p19-s7-m1",
+      "name": "⭐ How does @KafkaListener work, and what does concurrency do?"
+     },
+     {
+      "id": "p19-s7-m7",
+      "name": "⭐ What are the different AckMode types?"
+     },
+     {
+      "id": "p19-s7-m11",
+      "name": "What do @EnableKafka, @KafkaHandler, @Payload, @Header, and @SendTo do?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p19-s8",
+    "title": "Error handling aur testing: retries, DLT, poison pills, @EmbeddedKafka",
+    "methods": [
+     {
+      "id": "p19-s8-m2",
+      "name": "⭐ How do you implement retries and a DLT using @RetryableTopic and @DltHandler?"
+     },
+     {
+      "id": "p19-s8-m8",
+      "name": "⭐ What is the difference between blocking and non-blocking retries?"
+     },
+     {
+      "id": "p19-s8-m12",
+      "name": "⭐ How do you handle poison pill messages?"
+     },
+     {
+      "id": "p19-s8-m17",
+      "name": "⭐ How do you test Kafka code using @EmbeddedKafka or Testcontainers?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p19-s9",
+    "title": "Real-time scenarios: lag, duplicates, dual write, crash, outage",
+    "methods": [
+     {
+      "id": "p19-s9-m1",
+      "name": "⭐ Consumer lag is increasing. How do you debug it?"
+     },
+     {
+      "id": "p19-s9-m7",
+      "name": "⭐ The same payment event arrives twice. What do you do?"
+     },
+     {
+      "id": "p19-s9-m13",
+      "name": "⭐ The DB save succeeds but the Kafka publish fails. What do you do?"
+     },
+     {
+      "id": "p19-s9-m19",
+      "name": "⭐ A consumer crashes after processing but before committing. What happens?"
+     },
+     {
+      "id": "p19-s9-m23",
+      "name": "⭐ One partition is overloaded. How do you fix it?"
+     },
+     {
+      "id": "p19-s9-m28",
+      "name": "⭐ How do you reprocess old messages?"
+     },
+     {
+      "id": "p19-s9-m31",
+      "name": "⭐ A downstream API is down for 30 minutes. What should your consumer do?"
+     },
+     {
+      "id": "p19-s9-m36",
+      "name": "⭐ How do you prevent message loss end to end?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p19-s10",
+    "title": "Design: partition count, schema evolution, bade messages",
+    "methods": [
+     {
+      "id": "p19-s10-m1",
+      "name": "⭐ How do you choose the number of partitions?"
+     },
+     {
+      "id": "p19-s10-m4",
+      "name": "⭐ What happens to ordering if you increase the partition count?"
+     },
+     {
+      "id": "p19-s10-m8",
+      "name": "⭐ How do you change an event schema without breaking consumers?"
+     },
+     {
+      "id": "p19-s10-m11",
+      "name": "⭐ How do you handle a 10 MB message?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p19-s11",
+    "title": "Production: monitoring, security, Kafka Streams aur Kafka Connect",
+    "methods": [
+     {
+      "id": "p19-s11-m1",
+      "name": "⭐ Which Kafka metrics do you monitor in production?"
+     },
+     {
+      "id": "p19-s11-m5",
+      "name": "⭐ How do you secure Kafka using SSL, SASL, and ACLs?"
+     },
+     {
+      "id": "p19-s11-m10",
+      "name": "⭐ What is Kafka Streams, and when would you use it?"
+     },
+     {
+      "id": "p19-s11-m15",
+      "name": "⭐ What is Kafka Connect, and when would you use it?"
+     }
+    ],
+    "examples": 0
+   }
+  ]
  }
 ]

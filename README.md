@@ -33,7 +33,12 @@ The first **Run** downloads the CheerpJ runtime (a few seconds, once per visit),
   consistency, pagination, a payment gateway integration, retries and circuit breakers, WebClient, exception handling,
   Firebase, PostgreSQL tuning), AWS with Spring Boot (SDK v2, credentials, Secrets Manager, RDS, KMS envelope encryption,
   IAM policies, ECR, GitHub Actions to ECS), behavioural questions and a last-day revision table. 11 diagrams, 4 runnable demos.
-- **384 runnable examples** (297 from the guide + 63 in Part 15 + 16 in Part 16 + 4 in Part 17 + 4 in Part 18), each with Run (Ctrl/Cmd + Enter), Reset, Copy and Mark done.
+- **Part 19: Kafka Interview Prep** (not from the PDF): basics (topics, partitions, offsets, replicas, KRaft, Kafka vs RabbitMQ),
+  producer (partitioning, ordering, acks, ISR, idempotence, batching), consumer (groups, rebalancing, timeouts, commits,
+  parallelism), delivery guarantees and transactions, storage, a step-by-step Spring Boot integration (docker-compose to DLT),
+  KafkaTemplate, @KafkaListener and AckMode, retries and DLT, testing, real-time scenarios, design, monitoring and security,
+  Streams and Connect. 15 diagrams, 5 runnable demos.
+- **389 runnable examples** (297 from the guide + 63 in Part 15 + 16 in Part 16 + 4 in Part 17 + 4 in Part 18 + 5 in Part 19), each with Run (Ctrl/Cmd + Enter), Reset, Copy and Mark done.
   - After a run it compares your output to the output printed in the guide ("Matches the guide").
   - **From memory** hides the code so you can rebuild it. Matching the guide's output marks it practiced.
 - **Snippet mode**: examples are usually a few statements. The runner adds the standard imports and a `main()`
@@ -69,7 +74,7 @@ same wrapper the site uses and compares to the guide's printed output: 293 of 29
 Three small fixes to the source: two lines cut off at the page edge in the PDF were restored, and one example that declares `q` twice
 renamed the second to `q2`. Those carry a note on the page.
 
-Parts 15 to 18 are written by hand in `tools/part15/` to `tools/part18/`. `node tools/build-part.mjs 15` (or `16`, `17`, `18`) turns a part
+Parts 15 to 19 are written by hand in `tools/part15/` to `tools/part19/`. `node tools/build-part.mjs 15` (or `16` to `19`) turns a part
 into `src/data/partNN.json`, compiles and runs every example with `javac`/`java` (Java 17+) to record the expected output, and adds
 the part to `index.json`. Inside the code templates, write `$~{` for a literal `${` (Spring placeholders).
 Diagrams are inline SVG drawn with `tools/svg.mjs` (boxes, arrows, sequence diagrams) and shown by the `img` block; their colours
@@ -79,7 +84,8 @@ come from CSS variables, so they follow the light and dark themes.
 
 `node tools/i18n/extract.mjs` writes every prose string of each part to `tools/i18n/src/partNN.json` (`code` and **bold** as
 readable markup). The English text lives in `tools/i18n/en/partNN*.json` under the same keys (a part may be split over
-several files); `node tools/i18n/check.mjs` checks that every key is there and that code spans and bold markers survived.
+several files). Keys are stable: re-running extract keeps the key of every string that is still there and gives new strings
+new keys, so only those need translating; `node tools/i18n/check.mjs` checks that every key is there and that code spans and bold markers survived.
 `node tools/i18n/apply.mjs` builds `src/data/en/` (it runs at the end of `build-part.mjs` too). Strings are matched by their
 Hinglish text, so translations keep working after a part is rebuilt, and anything untranslated falls back to Hinglish.
 

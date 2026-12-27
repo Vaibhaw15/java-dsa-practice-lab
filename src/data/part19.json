@@ -1,0 +1,2428 @@
+{
+ "num": 19,
+ "title": "KAFKA INTERVIEW PREP",
+ "subtitle": "Apache Kafka + Spring Boot: basics, producer, consumer, delivery guarantees, storage, KafkaTemplate, @KafkaListener, retries + DLT, real-time scenarios, design, monitoring aur security. Har sawaal ka detail answer + interview mein bolne wali line",
+ "intro": [
+  "Basics: topic, partition, offset, broker, replicas, KRaft, Kafka vs RabbitMQ, Kafka fast kyun",
+  "Producer aur consumer ki har important config: acks, ISR, idempotence, batching, consumer groups, rebalancing, commits",
+  "Spring Boot: KafkaTemplate, @KafkaListener, AckMode, @RetryableTopic + DLT, poison pills, testing",
+  "Real-time scenarios (lag, duplicates, DB + Kafka dual write, outage), design aur production (monitoring, security, Streams, Connect)",
+  "Spring Boot integration step by step: docker-compose, dependency, yml, topics, producer, consumer, DLT, run + verify (har step ke saath diagram)",
+  "Runnable demos: partitioner, consumer group assignment, delivery semantics, retention vs compaction, retry + DLT"
+ ],
+ "sections": [
+  {
+   "title": "Kafka basics: topic, partition, offset, broker, replicas",
+   "id": "p19-s0",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Kafka interview hamesha basics se shuru hota hai, aur yahin se pata chal jaata hai ki aapne Kafka sirf naam se suna hai ya use kiya hai. \u0002Har term ko ek line mein define karo aur ek example do.\u0002 Neeche ka diagram poore part ka map hai: isko yaad kar lo, aadhe jawab isi se nikal aate hain."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 290\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"70\" width=\"140\" height=\"56\" rx=\"10\" class=\"bx acc\"/><text x=\"90\" y=\"93.5\" class=\"t\" text-anchor=\"middle\">Producer</text><text x=\"90\" y=\"110.5\" class=\"s\" text-anchor=\"middle\">order-service</text><rect x=\"20\" y=\"200\" width=\"140\" height=\"56\" rx=\"10\" class=\"bx acc\"/><text x=\"90\" y=\"223.5\" class=\"t\" text-anchor=\"middle\">Producer</text><text x=\"90\" y=\"240.5\" class=\"s\" text-anchor=\"middle\">payment-service</text><rect x=\"200\" y=\"20\" width=\"520\" height=\"250\" rx=\"14\" class=\"bx dash\"/><text x=\"460\" y=\"42\" class=\"h\" text-anchor=\"middle\">Kafka cluster: topic \"orders\" (3 partitions, replication factor 2)</text><rect x=\"215\" y=\"60\" width=\"160\" height=\"130\" rx=\"10\" class=\"bx\"/><text x=\"295\" y=\"82\" class=\"t\" text-anchor=\"middle\">Broker 1</text><rect x=\"385\" y=\"60\" width=\"160\" height=\"130\" rx=\"10\" class=\"bx\"/><text x=\"465\" y=\"82\" class=\"t\" text-anchor=\"middle\">Broker 2</text><rect x=\"555\" y=\"60\" width=\"160\" height=\"130\" rx=\"10\" class=\"bx\"/><text x=\"635\" y=\"82\" class=\"t\" text-anchor=\"middle\">Broker 3</text><rect x=\"220\" y=\"100\" width=\"150\" height=\"30\" rx=\"6\" class=\"bx acc\"/><text x=\"295\" y=\"120\" class=\"t\" text-anchor=\"middle\">P0  (leader)</text><rect x=\"220\" y=\"140\" width=\"150\" height=\"30\" rx=\"6\" class=\"bx dash\"/><text x=\"295\" y=\"160\" class=\"s\" text-anchor=\"middle\">P2  (follower)</text><rect x=\"390\" y=\"100\" width=\"150\" height=\"30\" rx=\"6\" class=\"bx acc\"/><text x=\"465\" y=\"120\" class=\"t\" text-anchor=\"middle\">P1  (leader)</text><rect x=\"390\" y=\"140\" width=\"150\" height=\"30\" rx=\"6\" class=\"bx dash\"/><text x=\"465\" y=\"160\" class=\"s\" text-anchor=\"middle\">P0  (follower)</text><rect x=\"560\" y=\"100\" width=\"150\" height=\"30\" rx=\"6\" class=\"bx acc\"/><text x=\"635\" y=\"120\" class=\"t\" text-anchor=\"middle\">P2  (leader)</text><rect x=\"560\" y=\"140\" width=\"150\" height=\"30\" rx=\"6\" class=\"bx dash\"/><text x=\"635\" y=\"160\" class=\"s\" text-anchor=\"middle\">P1  (follower)</text><text x=\"460\" y=\"225\" class=\"s\" text-anchor=\"middle\">Har partition: 1 leader (reads/writes) + followers (copy)</text><text x=\"460\" y=\"247\" class=\"s\" text-anchor=\"middle\">Leader gira → ISR follower naya leader (KRaft controller)</text><path d=\"M160 98 L215 115\" class=\"ln \"/><polygon points=\"215,115 205.1,116.6 207.7,108\" class=\"ah \"/><path d=\"M160 228 L215 160\" class=\"ln \"/><polygon points=\"215,160 212.8,169.8 205.8,164.2\" class=\"ah \"/><rect x=\"760\" y=\"60\" width=\"140\" height=\"110\" rx=\"10\" class=\"bx good\"/><text x=\"830\" y=\"93.5\" class=\"t\" text-anchor=\"middle\">Consumer group</text><text x=\"830\" y=\"110.5\" class=\"s\" text-anchor=\"middle\">\"billing\"</text><text x=\"830\" y=\"127.5\" class=\"s\" text-anchor=\"middle\">C1: P0, P1</text><text x=\"830\" y=\"144.5\" class=\"s\" text-anchor=\"middle\">C2: P2</text><rect x=\"760\" y=\"180\" width=\"140\" height=\"90\" rx=\"10\" class=\"bx teal\"/><text x=\"830\" y=\"212\" class=\"t\" text-anchor=\"middle\">Consumer group</text><text x=\"830\" y=\"229\" class=\"s\" text-anchor=\"middle\">\"analytics\"</text><text x=\"830\" y=\"246\" class=\"s\" text-anchor=\"middle\">C1: P0, P1, P2</text><path d=\"M720 115 L760 115\" class=\"ln \"/><polygon points=\"760,115 751,119.5 751,110.5\" class=\"ah \"/><path d=\"M720 210 L760 220\" class=\"ln \"/><polygon points=\"760,220 750.2,222.2 752.4,213.5\" class=\"ah \"/></svg>",
+     "cap": "Producer → topic (partitions, brokers pe bate hue, replicated) → consumer groups (har group ko poora data)"
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is Kafka, and why did you use it in your project?",
+     "tag": "VERY HIGH",
+     "id": "p19-s0-m2"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Apache Kafka ek distributed event streaming platform hai.\u0002 Simple bhasha mein: ek bahut tez, durable, \u0002append-only log\u0002 jo kai servers (brokers) pe bata hota hai. Producers events likhte hain, consumers apni speed se padhte hain, aur events padhne ke baad bhi \u0002delete nahi hote\u0002 (retention tak rehte hain), isliye ek event ko kai alag systems padh sakte hain aur purane events dobara bhi padh sakte hain."
+    },
+    {
+     "t": "p",
+     "x": "Teen kaam ke liye use hota hai: \u0002(1) services ko decouple karna\u0002 (async communication, event-driven microservices), \u0002(2) high-throughput data pipelines\u0002 (logs, clicks, metrics, CDC), \u0002(3) stream processing\u0002 (real-time aggregation, fraud detection)."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Decoupling:\u0002 order-service ko pata hi nahi ki payment, notification, analytics kaun-kaun sun raha hai. Naya consumer aaya to producer mein koi change nahi.",
+      "\u0002Spike absorb karna (buffer):\u0002 sale ke time 10x orders aaye to Kafka unhe store kar leta hai, consumers apni speed se process karte hain. Downstream gire to bhi event lost nahi.",
+      "\u0002Durability + replay:\u0002 events disk pe replicated hain; bug fix ke baad purane events dobara process kar sakte ho.",
+      "\u0002Scale:\u0002 partitions badhao, consumers badhao: horizontal scaling.",
+      "\u0002Project mein kaise bolein (apne asli use-case se milao):\u0002 \"Microservices mein \u0002master data change events\u0002 (jaise category / branch update) publish kiye taaki doosri services apna cache update karein; \u0002payout status events\u0002 (Cashfree disbursal success / fail) taaki notification aur reporting service async kaam karein; aur \u0002audit / login events\u0002 ek alag consumer DB mein save karta tha taaki main request slow na ho.\""
+     ]
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Kafka ko \"message queue\" bol ke chhod dena: woh ek \u0002log\u0002 hai, padhne ke baad message delete nahi hota.",
+      "Project ka use-case bolna jo aapne kabhi kiya hi nahi: cross-question mein pakde jaoge (topic name, partitions kitne the, key kya thi?)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Kafka ek distributed, replicated, append-only commit log hai. Humne use kiya services ko decouple karne ke liye: payout status aur master data change events publish kiye, consumers (notification, reporting, cache refresh) async process karte the. Fayda: producer fast rehta hai, spikes buffer ho jaate hain, downstream down ho to event lost nahi hota, aur zarurat pe replay kar sakte hain.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Explain topic, partition, offset, and broker.",
+     "tag": "VERY HIGH",
+     "id": "p19-s0-m8"
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 230\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"30\" y=\"30\" class=\"h\" text-anchor=\"start\">Partition P0 (append-only log)</text><rect x=\"30\" y=\"50\" width=\"70\" height=\"50\" rx=\"6\" class=\"bx good\"/><text x=\"65\" y=\"72\" class=\"s\" text-anchor=\"middle\">offset 0</text><text x=\"65\" y=\"90\" class=\"m\" text-anchor=\"middle\">msg</text><rect x=\"106\" y=\"50\" width=\"70\" height=\"50\" rx=\"6\" class=\"bx good\"/><text x=\"141\" y=\"72\" class=\"s\" text-anchor=\"middle\">offset 1</text><text x=\"141\" y=\"90\" class=\"m\" text-anchor=\"middle\">msg</text><rect x=\"182\" y=\"50\" width=\"70\" height=\"50\" rx=\"6\" class=\"bx good\"/><text x=\"217\" y=\"72\" class=\"s\" text-anchor=\"middle\">offset 2</text><text x=\"217\" y=\"90\" class=\"m\" text-anchor=\"middle\">msg</text><rect x=\"258\" y=\"50\" width=\"70\" height=\"50\" rx=\"6\" class=\"bx good\"/><text x=\"293\" y=\"72\" class=\"s\" text-anchor=\"middle\">offset 3</text><text x=\"293\" y=\"90\" class=\"m\" text-anchor=\"middle\">msg</text><rect x=\"334\" y=\"50\" width=\"70\" height=\"50\" rx=\"6\" class=\"bx good\"/><text x=\"369\" y=\"72\" class=\"s\" text-anchor=\"middle\">offset 4</text><text x=\"369\" y=\"90\" class=\"m\" text-anchor=\"middle\">msg</text><rect x=\"410\" y=\"50\" width=\"70\" height=\"50\" rx=\"6\" class=\"bx teal\"/><text x=\"445\" y=\"72\" class=\"s\" text-anchor=\"middle\">offset 5</text><text x=\"445\" y=\"90\" class=\"m\" text-anchor=\"middle\">msg</text><rect x=\"486\" y=\"50\" width=\"70\" height=\"50\" rx=\"6\" class=\"bx teal\"/><text x=\"521\" y=\"72\" class=\"s\" text-anchor=\"middle\">offset 6</text><text x=\"521\" y=\"90\" class=\"m\" text-anchor=\"middle\">msg</text><rect x=\"562\" y=\"50\" width=\"70\" height=\"50\" rx=\"6\" class=\"bx teal\"/><text x=\"597\" y=\"72\" class=\"s\" text-anchor=\"middle\">offset 7</text><text x=\"597\" y=\"90\" class=\"m\" text-anchor=\"middle\">msg</text><rect x=\"638\" y=\"50\" width=\"70\" height=\"50\" rx=\"6\" class=\"bx \"/><text x=\"673\" y=\"72\" class=\"s\" text-anchor=\"middle\">offset 8</text><text x=\"673\" y=\"90\" class=\"m\" text-anchor=\"middle\"></text><rect x=\"714\" y=\"50\" width=\"70\" height=\"50\" rx=\"6\" class=\"bx \"/><text x=\"749\" y=\"72\" class=\"s\" text-anchor=\"middle\">offset 9</text><text x=\"749\" y=\"90\" class=\"m\" text-anchor=\"middle\"></text><text x=\"830\" y=\"80\" class=\"s\" text-anchor=\"start\">← naye msgs</text><path d=\"M410 140 L410 104\" class=\"ln good\"/><polygon points=\"410,104 414.5,113 405.5,113\" class=\"ah good\"/><text x=\"410\" y=\"158\" class=\"gd\" text-anchor=\"middle\">committed offset = 5 (group ne 0-4 process kar liye)</text><path d=\"M638 190 L638 104\" class=\"ln acc\"/><polygon points=\"638,104 642.5,113 633.5,113\" class=\"ah acc\"/><text x=\"638\" y=\"210\" class=\"t\" text-anchor=\"middle\">log end / high watermark = 8 → lag = 8 - 5 = 3</text></svg>",
+     "cap": "Offset = partition mein message ka number. Consumer group apna \"kahan tak padha\" (committed offset) khud rakhta hai"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Ordering sirf ek partition ke andar guaranteed hai\u0002, poore topic mein nahi. Yeh line zaroor bolo.",
+      "Offset ek partition ke liye unique hai: \"P0 offset 5\" aur \"P1 offset 5\" alag messages hain.",
+      "Message = \u0002key + value + headers + timestamp\u0002. Key se partition decide hota hai.",
+      "Consumer group apna committed offset ek internal topic \u0001__consumer_offsets\u0001 mein rakhta hai, isliye restart ke baad wahin se shuru karta hai."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Term",
+       "Matlab",
+       "Example"
+      ],
+      [
+       "Topic",
+       "Events ki ek named category (jaise DB table ka naam)",
+       "orders, payments, user-events"
+      ],
+      [
+       "Partition",
+       "Topic ka ek hissa: ordered, append-only log. Parallelism aur scaling ki unit",
+       "orders ke 6 partitions: P0..P5"
+      ],
+      [
+       "Offset",
+       "Partition ke andar har message ka sequential number (0, 1, 2...)",
+       "P3 ka offset 1042"
+      ],
+      [
+       "Broker",
+       "Ek Kafka server; partitions store karta hai aur clients ko serve karta hai",
+       "3 brokers ka cluster"
+      ],
+      [
+       "Cluster",
+       "Kai brokers milke; partitions unpe bate hote hain",
+       "broker-1, broker-2, broker-3"
+      ],
+      [
+       "Replica",
+       "Partition ki copy doosre broker pe (fault tolerance)",
+       "replication factor 3"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Topic events ki category hai; woh partitions mein bata hota hai, har partition ek ordered append-only log hai jisme har message ka ek offset hota hai. Partitions brokers pe distributed hote hain, isliye scale hota hai. Ordering sirf partition ke andar guaranteed hai, aur consumer group apna offset __consumer_offsets mein commit karta hai.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What are leader and follower replicas? What happens when a leader goes down?",
+     "tag": "VERY HIGH",
+     "id": "p19-s0-m13"
+    },
+    {
+     "t": "p",
+     "x": "Har partition ki \u0002replication factor (RF)\u0002 jitni copies hoti hain, alag-alag brokers pe. Unme se \u0002ek leader\u0002 hota hai: saare writes aur (default) reads leader se hote hain. Baaki \u0002followers\u0002 leader se data fetch karke copy rakhte hain. Jo followers leader ke saath barabar chal rahe hain (\u0001replica.lag.time.max.ms\u0001, default 30s, ke andar), woh \u0002ISR (In-Sync Replicas)\u0002 kehlaate hain."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Data loss nahi hota agar producer \u0001acks=all\u0001 tha aur naya leader ISR se aaya, kyunki ISR mein woh saare acknowledged messages hain.",
+      "\u0001unclean.leader.election.enable=false\u0001 (default): ISR mein koi na bacha ho to out-of-sync replica ko leader \u0002nahi\u0002 banate (data loss se bachav, par partition tab tak unavailable). True karo to availability milti hai par data loss ho sakta hai.",
+      "Typical production: \u0002RF=3, min.insync.replicas=2\u0002 → ek broker gire to bhi writes chalte rahein."
+     ]
+    },
+    {
+     "t": "label",
+     "x": "Kaise"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Leader wala broker crash hua → \u0002controller\u0002 (KRaft quorum ka active controller) ko heartbeat band hone se pata chalta hai.",
+      "Controller \u0002ISR mein se ek follower ko naya leader\u0002 chunta hai aur metadata update karta hai (leader epoch badhta hai).",
+      "Producers / consumers ko metadata refresh pe naya leader milta hai (\u0001NOT_LEADER_OR_FOLLOWER\u0001 error → client khud retry karta hai).",
+      "Purana broker wapas aaya to follower banke catch-up karta hai; baad mein \"preferred leader election\" se leadership balance hoti hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Har partition ka ek leader aur RF-1 followers hote hain; reads/writes leader pe, followers copy karte hain, aur jo barabar chal rahe hain woh ISR hain. Leader gira to controller ISR mein se naya leader chunta hai, clients metadata refresh karke wahan chale jaate hain. acks=all ke saath koi acknowledged message lost nahi hota; unclean leader election hum off rakhte hain.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Why is Kafka so fast?",
+     "tag": "VERY HIGH",
+     "id": "p19-s0-m19"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Sequential disk I/O:\u0002 sirf file ke end mein append. Sequential write random write se kai guna tez hai (HDD pe bhi).",
+      "\u0002OS page cache:\u0002 Kafka apna cache nahi banata, OS ka page cache use karta hai; recent data RAM se hi serve ho jaata hai.",
+      "\u0002Zero-copy (\u0001sendfile\u0001):\u0002 disk se network socket tak data seedha kernel mein jaata hai, JVM heap mein copy nahi hota.",
+      "\u0002Batching:\u0002 producer kai messages ek batch mein bhejta hai, broker batch ko waise hi likhta hai, consumer batch mein fetch karta hai: kam network calls.",
+      "\u0002Compression:\u0002 poora batch compress (lz4 / zstd / snappy): kam network aur disk.",
+      "\u0002Partitions = parallelism:\u0002 alag brokers aur consumers ek saath kaam karte hain.",
+      "\u0002Simple broker:\u0002 consumer \u0002pull\u0002 karta hai aur apna offset khud track karta hai; broker ko har message ka ack yaad nahi rakhna padta (RabbitMQ jaisa)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Kafka fast hai kyunki woh sirf sequential append karta hai, OS page cache aur zero-copy sendfile use karta hai, sab kuch batch aur compress karke bhejta hai, partitions se parallel kaam hota hai, aur broker dumb hai: consumer pull karta hai aur offset khud track karta hai.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is the difference between Kafka and RabbitMQ?",
+     "tag": "VERY HIGH",
+     "id": "p19-s0-m22"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Kafka chuno\u0002 jab: high volume, kai consumers ko same event chahiye, replay / event sourcing, stream processing.",
+      "\u0002RabbitMQ chuno\u0002 jab: background jobs / task queue, complex routing rules, per-message priority ya delay, kam volume."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Point",
+       "Kafka",
+       "RabbitMQ"
+      ],
+      [
+       "Model",
+       "Distributed log (pull)",
+       "Message broker / queue (push)"
+      ],
+      [
+       "Padhne ke baad",
+       "Message rehta hai (retention tak), replay possible",
+       "Ack ke baad queue se delete"
+      ],
+      [
+       "Ordering",
+       "Partition ke andar",
+       "Queue ke andar (single consumer)"
+      ],
+      [
+       "Throughput",
+       "Bahut high (lakhon msg/sec)",
+       "Medium-high, per-message overhead zyada"
+      ],
+      [
+       "Routing",
+       "Simple (topic + key)",
+       "Rich: exchanges (direct, topic, fanout, headers)"
+      ],
+      [
+       "Consumers",
+       "Consumer groups, har group ko poora data",
+       "Competing consumers ek queue pe"
+      ],
+      [
+       "Priority / delay",
+       "Built-in nahi",
+       "Priority queues, TTL, delayed plugin"
+      ],
+      [
+       "Best for",
+       "Event streaming, CDC, logs, analytics, replay",
+       "Task queues, RPC, complex routing, per-message ack"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Kafka ek distributed log hai: consumer pull karta hai, message padhne ke baad bhi rehta hai, replay ho sakta hai, aur throughput bahut high hai. RabbitMQ ek traditional broker hai: push karta hai, ack ke baad message delete, aur routing (exchanges), priority, delay mein strong hai. Event streaming ke liye Kafka, task queue aur complex routing ke liye RabbitMQ.\""
+    },
+    {
+     "t": "method",
+     "name": "What is the difference between ZooKeeper and KRaft?",
+     "tag": "BASICS",
+     "id": "p19-s0-m26"
+    },
+    {
+     "t": "p",
+     "x": "Kafka ko \u0002metadata\u0002 sambhalne ke liye ek system chahiye: kaun se brokers zinda hain, kis partition ka leader kaun hai, topics / configs / ACLs. Pehle yeh kaam \u0002ZooKeeper\u0002 (alag Apache project) karta tha. Ab Kafka khud karta hai: \u0002KRaft\u0002 (Kafka Raft), jisme kuch brokers / nodes \u0002controller quorum\u0002 bante hain aur metadata ek internal Kafka log (\u0001__cluster_metadata\u0001) mein Raft consensus se rakhte hain."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Point",
+       "ZooKeeper mode",
+       "KRaft mode"
+      ],
+      [
+       "Systems",
+       "Kafka + alag ZooKeeper cluster",
+       "Sirf Kafka"
+      ],
+      [
+       "Metadata",
+       "ZooKeeper znodes mein",
+       "Kafka ke metadata log mein (Raft)"
+      ],
+      [
+       "Controller failover",
+       "Slow (metadata reload)",
+       "Tez (standby controllers ke paas pehle se metadata)"
+      ],
+      [
+       "Scale",
+       "Lakhon partitions pe dikkat",
+       "Millions of partitions"
+      ],
+      [
+       "Status",
+       "Kafka 3.x mein deprecated, 4.0 se REMOVED",
+       "Kafka 3.3 se production-ready, 4.0 mein only option"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"ZooKeeper ek alag system tha jo Kafka ka metadata aur controller election sambhalta tha. KRaft mein Kafka khud ek Raft-based controller quorum se metadata ek internal log mein rakhta hai: ek system kam, failover tez, aur zyada partitions. Kafka 4.0 se ZooKeeper poori tarah hata diya gaya hai.\""
+    }
+   ]
+  },
+  {
+   "title": "Producer: partitioning, ordering, acks, ISR, idempotence, tuning",
+   "id": "p19-s1",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Producer ke sawaal do cheezon pe ghoomte hain: \u0002reliability\u0002 (message lost ya duplicate to nahi hoga? acks, ISR, idempotence, retries) aur \u0002performance\u0002 (batch.size, linger.ms, compression). Neeche ka demo dikhata hai ki same key hamesha same partition mein kyun jaati hai."
+    },
+    {
+     "t": "method",
+     "name": "⭐ How does a producer choose a partition?",
+     "tag": "VERY HIGH",
+     "id": "p19-s1-m1"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Partition explicitly diya\u0002 (\u0001new ProducerRecord(topic, partition, key, value)\u0001) → wahi partition.",
+      "\u0002Key hai\u0002 → \u0001murmur2(keyBytes) % numPartitions\u0001. \u0002Same key = hamesha same partition\u0002 (jab tak partition count na badle).",
+      "\u0002Key null hai\u0002 → \u0002sticky partitioning\u0002 (Kafka 2.4+ aur 3.3 mein improved): ek partition ka batch bharne tak usi mein bhejo, phir agla partition. Round-robin se behtar batching.",
+      "\u0002Custom \u0001Partitioner\u0001\u0002 bhi likh sakte ho (jaise VIP customers ka alag partition), \u0001partitioner.class\u0001 config se."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Key → partition (hash % N) aur null key → sticky batching",
+     "x": "class Producer {\n    final int partitions;\n    final Map<Integer, List<String>> log = new TreeMap<>();\n    int sticky = 0, inBatch = 0;\n    Producer(int p) { partitions = p; for (int i = 0; i < p; i++) log.put(i, new ArrayList<>()); }\n\n    // Real Kafka uses murmur2(keyBytes); hashCode keeps the demo simple, the idea is the same\n    int partitionFor(String key) {\n        if (key == null) {                                  // sticky: fill one batch, then move on\n            if (inBatch == 3) { sticky = (sticky + 1) % partitions; inBatch = 0; }\n            inBatch++;\n            return sticky;\n        }\n        return Math.floorMod(key.hashCode(), partitions);\n    }\n    void send(String key, String value) {\n        int p = partitionFor(key);\n        log.get(p).add((key == null ? \"-\" : key) + \":\" + value);\n    }\n}\n\nProducer prod = new Producer(3);\nString[][] events = {\n    {\"order-7\", \"CREATED\"}, {\"order-9\", \"CREATED\"}, {\"order-7\", \"PAID\"},\n    {\"order-5\", \"CREATED\"}, {\"order-9\", \"PAID\"}, {\"order-7\", \"SHIPPED\"},\n};\nfor (String[] e : events) prod.send(e[0], e[1]);\nfor (int i = 0; i < 6; i++) prod.send(null, \"click\" + i);\nprod.log.forEach((p, msgs) -> System.out.println(\"P\" + p + \" -> \" + msgs));\nSystem.out.println(\"order-7 ke saare events ek hi partition mein, sahi order mein: CREATED -> PAID -> SHIPPED\");",
+     "id": "p19-s1-c3",
+     "expected": "P0 -> [order-9:CREATED, order-9:PAID, -:click0, -:click1, -:click2]\nP1 -> [order-7:CREATED, order-7:PAID, order-7:SHIPPED, -:click3, -:click4, -:click5]\nP2 -> [order-5:CREATED]\norder-7 ke saare events ek hi partition mein, sahi order mein: CREATED -> PAID -> SHIPPED"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Partition diya ho to wahi; key ho to murmur2 hash mod partition count, isliye same key hamesha same partition mein jaati hai; key null ho to sticky partitioner ek batch bharne tak ek partition mein bhejta hai. Zarurat pe custom Partitioner bhi laga sakte hain.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do you guarantee message ordering?",
+     "tag": "VERY HIGH",
+     "id": "p19-s1-m5"
+    },
+    {
+     "t": "p",
+     "x": "Kafka ordering \u0002sirf ek partition ke andar\u0002 deta hai. To jin events ka order matter karta hai (ek order ke CREATED → PAID → SHIPPED), unhe \u0002same key\u0002 do (jaise \u0001orderId\u0001), taaki woh same partition mein jaayein. Poore topic ka global order chahiye to sirf 1 partition (par phir parallelism khatam)."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Producer side:\u0002 \u0001enable.idempotence=true\u0001 (Kafka 3.0+ mein default) → retries ke baad bhi order aur no-duplicate bana rehta hai, \u0001max.in.flight.requests.per.connection\u0001 ≤ 5 tak. Idempotence off ho aur in-flight > 1 ho, to retry se order ulat sakta hai.",
+      "\u0002Consumer side:\u0002 ek partition ek group mein ek hi consumer thread ko milta hai, isliye order bana rehta hai. \u0002Par agar aap consumer ke andar records ko thread pool mein parallel process karte ho, to order toot jaayega\u0002 (fix: key-wise executor, ya Confluent parallel consumer with key ordering).",
+      "\u0002Partition count badhaya\u0002 to \u0001hash % N\u0001 badal jaata hai → ek key ke naye events naye partition mein → transition ke time order toot sakta hai.",
+      "Retry topics / DLT mein gaya message baaki events se aage-peeche ho jaata hai: strict ordering wale flow mein blocking retry use karo."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Ordering sirf partition ke andar hai, isliye jin events ka order chahiye unko same key dete hain, jaise orderId. Producer pe idempotence on rakhte hain taaki retries se order na bigde, consumer mein ek partition ko ek thread process karta hai, aur partition count badhane se bachte hain kyunki key mapping badal jaati hai.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is the difference between acks=0, acks=1, and acks=all?",
+     "tag": "VERY HIGH",
+     "id": "p19-s1-m9"
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"90\" width=\"150\" height=\"60\" rx=\"10\" class=\"bx acc\"/><text x=\"95\" y=\"115.5\" class=\"t\" text-anchor=\"middle\">Producer</text><text x=\"95\" y=\"132.5\" class=\"s\" text-anchor=\"middle\">acks=all</text><path d=\"M170 120 L260 120\" class=\"ln \"/><polygon points=\"260,120 251,124.5 251,115.5\" class=\"ah \"/><text x=\"215\" y=\"113\" class=\"s\" text-anchor=\"middle\">1. write</text><rect x=\"260\" y=\"80\" width=\"190\" height=\"80\" rx=\"10\" class=\"bx acc\"/><text x=\"355\" y=\"107\" class=\"t\" text-anchor=\"middle\">Leader (Broker 1)</text><text x=\"355\" y=\"124\" class=\"s\" text-anchor=\"middle\">P0</text><text x=\"355\" y=\"141\" class=\"s\" text-anchor=\"middle\">ISR = {1, 2, 3}</text><path d=\"M450 105 L560 60\" class=\"ln \"/><polygon points=\"560,60 553.4,67.6 550,59.2\" class=\"ah \"/><text x=\"500\" y=\"70\" class=\"s\" text-anchor=\"middle\">2. replicate</text><path d=\"M450 135 L560 180\" class=\"ln \"/><polygon points=\"560,180 550,180.8 553.4,172.4\" class=\"ah \"/><rect x=\"560\" y=\"30\" width=\"190\" height=\"60\" rx=\"10\" class=\"bx good\"/><text x=\"655\" y=\"55.5\" class=\"t\" text-anchor=\"middle\">Follower (Broker 2)</text><text x=\"655\" y=\"72.5\" class=\"s\" text-anchor=\"middle\">in-sync ✓</text><rect x=\"560\" y=\"150\" width=\"190\" height=\"60\" rx=\"10\" class=\"bx good\"/><text x=\"655\" y=\"175.5\" class=\"t\" text-anchor=\"middle\">Follower (Broker 3)</text><text x=\"655\" y=\"192.5\" class=\"s\" text-anchor=\"middle\">in-sync ✓</text><path d=\"M260 145 L170 145\" class=\"ln good\" stroke-dasharray=\"6 4\"/><polygon points=\"170,145 179,140.5 179,149.5\" class=\"ah good\"/><text x=\"215\" y=\"166\" class=\"gd\" text-anchor=\"middle\">3. ack</text><text x=\"460\" y=\"240\" class=\"s\" text-anchor=\"middle\">acks=all + min.insync.replicas=2: kam se kam 2 in-sync copies likhi gayi tabhi ack; ISR 2 se kam = NotEnoughReplicas error</text><rect x=\"780\" y=\"90\" width=\"120\" height=\"60\" rx=\"10\" class=\"bx bad\"/><text x=\"840\" y=\"115.5\" class=\"t\" text-anchor=\"middle\">acks=0 / 1</text><text x=\"840\" y=\"132.5\" class=\"s\" text-anchor=\"middle\">fast, loss risk</text></svg>",
+     "cap": "acks=all + ISR: leader tab tak ack nahi deta jab tak saare in-sync followers ne copy na kar liya ho"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Kafka 3.0+ mein default \u0001acks=all\u0001 hai (idempotence ke saath).",
+      "acks=0: metrics / logs jahan thoda loss chalega. acks=all: payments, orders, kuch bhi important."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "acks",
+       "Producer kab success maanta hai",
+       "Speed",
+       "Loss risk"
+      ],
+      [
+       "0",
+       "Bhej diya, broker ka jawab ka wait nahi",
+       "Sabse tez",
+       "Bahut zyada (broker tak pahuncha bhi ya nahi, pata nahi)"
+      ],
+      [
+       "1",
+       "Leader ne apne log mein likh liya",
+       "Tez",
+       "Leader ack ke baad, replicate hone se pehle gira = lost"
+      ],
+      [
+       "all (-1)",
+       "Leader + saare ISR replicas ne likh liya",
+       "Thoda slow",
+       "Sabse kam (min.insync.replicas ke saath)"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"acks=0 matlab ack ka wait hi nahi, acks=1 matlab sirf leader ne likha, acks=all matlab saare in-sync replicas ne likha. Important data ke liye acks=all aur min.insync.replicas=2 rakhte hain; acks=1 mein leader ke girne pe data lost ho sakta hai.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What are ISR and min.insync.replicas?",
+     "tag": "VERY HIGH",
+     "id": "p19-s1-m14"
+    },
+    {
+     "t": "p",
+     "x": "\u0002ISR (In-Sync Replicas)\u0002 = leader + woh followers jo leader ke saath barabar chal rahe hain (\u0001replica.lag.time.max.ms\u0001 ke andar catch-up). Koi follower slow ya down ho to ISR se nikal jaata hai, wapas catch-up kare to phir jud jaata hai."
+    },
+    {
+     "t": "p",
+     "x": "\u0002\u0001min.insync.replicas\u0001\u0002 (broker / topic config) = acks=all ke saath kam se kam kitni in-sync copies honi chahiye tabhi write accept ho. ISR isse chhota ho gaya to producer ko \u0001NotEnoughReplicasException\u0001 milta hai: Kafka \u0002availability chhod ke durability\u0002 chunta hai."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Classic combo: \u0002RF=3, min.insync.replicas=2, acks=all\u0002 → 1 broker down ho tab bhi writes chalein aur har ack hua message kam se kam 2 brokers pe ho.",
+      "min.insync.replicas=1 + acks=all ka matlab practically acks=1 jaisa (ISR mein sirf leader bacha to bhi accept).",
+      "min.insync.replicas = RF (3/3) mat rakho: ek broker gira aur saare writes ruk gaye.",
+      "Yeh setting \u0002acks=0/1 pe kuch nahi karti\u0002, sirf acks=all pe lagti hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"ISR woh replicas hain jo leader ke saath in-sync hain. min.insync.replicas batata hai ki acks=all ke saath kam se kam kitni copies chahiye; usse kam ISR ho to producer ko NotEnoughReplicas error milta hai. Hum RF 3, min ISR 2, acks all rakhte hain: ek broker down hone pe bhi chalta hai aur data do jagah safe rehta hai.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is an idempotent producer?",
+     "tag": "VERY HIGH",
+     "id": "p19-s1-m19"
+    },
+    {
+     "t": "p",
+     "x": "Problem: producer ne message bheja, broker ne likh liya, par \u0002ack network mein kho gaya\u0002. Producer retry karega → \u0002duplicate\u0002. \u0002Idempotent producer\u0002 mein broker har producer ko ek \u0002Producer ID (PID)\u0002 deta hai aur har partition ke liye har batch ka \u0002sequence number\u0002 check karta hai. Same sequence dobara aaya to broker use likhta nahi, bas ack de deta hai. Galat sequence (gap) aaya to error. Nateeja: \u0002retries ke baad bhi exactly one copy, sahi order mein\u0002, per partition per producer session."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Config: \u0001enable.idempotence=true\u0001 (Kafka 3.0+ default), saath mein \u0001acks=all\u0001, \u0001retries > 0\u0001, \u0001max.in.flight.requests.per.connection <= 5\u0001.",
+      "Limitation: sirf \u0002ek producer session\u0002 ke andar. Producer restart hua to naya PID; app level se same message dobara bheja (jaise aapke code ne send do baar call kiya) to woh duplicate hi hai. Cross-session ke liye \u0002transactions (\u0001transactional.id\u0001)\u0002 ya consumer-side idempotency.",
+      "Yeh producer → broker duplicates rokta hai, \u0002consumer ke duplicate processing ko nahi\u0002."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Idempotent producer mein broker har producer ko PID deta hai aur har partition pe sequence number check karta hai, isliye retry se aaya duplicate batch likha hi nahi jaata aur order bhi bana rehta hai. Kafka 3 se yeh default on hai acks=all ke saath. Yeh sirf ek producer session ke liye hai; end-to-end ke liye transactions ya idempotent consumer chahiye.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do batch.size, linger.ms, and compression.type affect performance?",
+     "tag": "VERY HIGH",
+     "id": "p19-s1-m23"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Batch tab jaata hai jab \u0002ya to batch.size bhar jaaye ya linger.ms ho jaaye\u0002, jo pehle ho.",
+      "\u0002Throughput chahiye:\u0002 batch.size badhao + linger.ms 10-20 ms + lz4/zstd. Bade batch, kam requests, achha compression ratio (compression batch pe hota hai, isliye bade batch = better).",
+      "\u0002Latency chahiye:\u0002 linger.ms 0-5, chhote batch.",
+      "Compression ka CPU cost producer aur consumer pe hai; broker usually compressed batch waise hi store karta hai."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Config",
+       "Kya karta hai",
+       "Default",
+       "Tuning"
+      ],
+      [
+       "batch.size",
+       "Ek partition ke batch ka max size (bytes)",
+       "16384 (16 KB)",
+       "64-256 KB for throughput"
+      ],
+      [
+       "linger.ms",
+       "Batch bharne ke liye kitna wait karein",
+       "5 ms (Kafka 4.0), pehle 0",
+       "5-50 ms throughput ke liye"
+      ],
+      [
+       "compression.type",
+       "Batch ko compress karna",
+       "none",
+       "lz4 / zstd (best balance), snappy"
+      ],
+      [
+       "buffer.memory",
+       "Producer ka total send buffer",
+       "32 MB",
+       "High volume pe badhao"
+      ],
+      [
+       "max.in.flight.requests.per.connection",
+       "Bina ack ke kitne requests ek saath",
+       "5",
+       "≤5 for idempotence"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "application.yml (high throughput producer)",
+     "x": "spring:\n  kafka:\n    producer:\n      acks: all\n      batch-size: 65536            # 64 KB\n      compression-type: lz4\n      properties:\n        linger.ms: 20\n        enable.idempotence: true\n        delivery.timeout.ms: 120000",
+     "id": "p19-s1-c26"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Producer batch tab bhejta hai jab batch.size bhar jaaye ya linger.ms ho jaaye. Throughput ke liye batch.size 64 KB+, linger.ms 10-20 ms aur lz4 ya zstd compression rakhte hain, kyunki bade batch kam requests aur better compression dete hain; low latency chahiye to linger.ms kam rakhte hain.\""
+    },
+    {
+     "t": "method",
+     "name": "How do retries and delivery.timeout.ms work?",
+     "tag": "PRODUCER",
+     "id": "p19-s1-m28"
+    },
+    {
+     "t": "p",
+     "x": "Retriable errors (leader change, network timeout, \u0001NotEnoughReplicas\u0001) pe producer \u0002khud retry\u0002 karta hai. Modern Kafka mein \u0001retries\u0001 default \u0001Integer.MAX_VALUE\u0001 hai, aur asli limit \u0002\u0001delivery.timeout.ms\u0001\u0002 (default 120000 = 2 min) hai: \u0001send()\u0001 call se lekar success / final failure tak ka total time."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0001delivery.timeout.ms >= linger.ms + request.timeout.ms\u0001 hona chahiye.",
+      "\u0001request.timeout.ms\u0001 (30s): ek request ke jawab ka wait. \u0001retry.backoff.ms\u0001 (100 ms): retries ke beech gap.",
+      "2 min ke baad bhi fail → callback / \u0001CompletableFuture\u0001 mein exception aata hai. \u0002Yahan aapko handle karna hai\u0002: log + alert, DB mein \"pending publish\" mark karo, ya outbox pattern (section 9).",
+      "Non-retriable errors (\u0001RecordTooLargeException\u0001, serialization error, auth error) pe retry nahi hota, turant fail.",
+      "Idempotence on hai to yeh saare retries duplicate nahi banate."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Producer retriable errors pe khud retry karta hai; retries count practically infinite hai aur asli limit delivery.timeout.ms hai, default 2 minute. Uske baad bhi fail hua to callback mein exception aata hai jise hum log, alert ya outbox se handle karte hain. Idempotence on hone se retries duplicate nahi banate.\""
+    }
+   ]
+  },
+  {
+   "title": "Consumer: consumer groups, rebalancing, commits, parallelism",
+   "id": "p19-s2",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Consumer ke sawaal sabse zyada pooche jaate hain, kyunki production ki zyadatar problems (lag, duplicates, rebalance loops) consumer side hoti hain. Basic rule: \u0002ek partition ek consumer group mein sirf ek consumer ko milta hai.\u0002"
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"230\" y=\"26\" class=\"h\" text-anchor=\"middle\">Group A: 2 consumers, 4 partitions</text><text x=\"690\" y=\"26\" class=\"h\" text-anchor=\"middle\">Group B: 5 consumers, 4 partitions</text><rect x=\"30\" y=\"45\" width=\"110\" height=\"42\" rx=\"10\" class=\"bx acc\"/><text x=\"85\" y=\"70\" class=\"t\" text-anchor=\"middle\">P0</text><rect x=\"30\" y=\"100\" width=\"110\" height=\"42\" rx=\"10\" class=\"bx acc\"/><text x=\"85\" y=\"125\" class=\"t\" text-anchor=\"middle\">P1</text><rect x=\"30\" y=\"155\" width=\"110\" height=\"42\" rx=\"10\" class=\"bx acc\"/><text x=\"85\" y=\"180\" class=\"t\" text-anchor=\"middle\">P2</text><rect x=\"30\" y=\"210\" width=\"110\" height=\"42\" rx=\"10\" class=\"bx acc\"/><text x=\"85\" y=\"235\" class=\"t\" text-anchor=\"middle\">P3</text><rect x=\"280\" y=\"65\" width=\"150\" height=\"70\" rx=\"10\" class=\"bx good\"/><text x=\"355\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">Consumer 1</text><text x=\"355\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">P0, P1</text><rect x=\"280\" y=\"165\" width=\"150\" height=\"70\" rx=\"10\" class=\"bx good\"/><text x=\"355\" y=\"195.5\" class=\"t\" text-anchor=\"middle\">Consumer 2</text><text x=\"355\" y=\"212.5\" class=\"s\" text-anchor=\"middle\">P2, P3</text><path d=\"M140 66 L280 95\" class=\"ln \"/><polygon points=\"280,95 270.3,97.6 272.1,88.8\" class=\"ah \"/><path d=\"M140 121 L280 105\" class=\"ln \"/><polygon points=\"280,105 271.6,110.5 270.5,101.6\" class=\"ah \"/><path d=\"M140 176 L280 195\" class=\"ln \"/><polygon points=\"280,195 270.5,198.2 271.7,189.3\" class=\"ah \"/><path d=\"M140 231 L280 205\" class=\"ln \"/><polygon points=\"280,205 272,211.1 270.3,202.2\" class=\"ah \"/><rect x=\"490\" y=\"45\" width=\"110\" height=\"42\" rx=\"10\" class=\"bx acc\"/><text x=\"545\" y=\"70\" class=\"t\" text-anchor=\"middle\">P0</text><rect x=\"490\" y=\"100\" width=\"110\" height=\"42\" rx=\"10\" class=\"bx acc\"/><text x=\"545\" y=\"125\" class=\"t\" text-anchor=\"middle\">P1</text><rect x=\"490\" y=\"155\" width=\"110\" height=\"42\" rx=\"10\" class=\"bx acc\"/><text x=\"545\" y=\"180\" class=\"t\" text-anchor=\"middle\">P2</text><rect x=\"490\" y=\"210\" width=\"110\" height=\"42\" rx=\"10\" class=\"bx acc\"/><text x=\"545\" y=\"235\" class=\"t\" text-anchor=\"middle\">P3</text><rect x=\"720\" y=\"45\" width=\"170\" height=\"38\" rx=\"10\" class=\"bx good\"/><text x=\"805\" y=\"68\" class=\"t\" text-anchor=\"middle\">Consumer 1: P0</text><rect x=\"720\" y=\"95\" width=\"170\" height=\"38\" rx=\"10\" class=\"bx good\"/><text x=\"805\" y=\"118\" class=\"t\" text-anchor=\"middle\">Consumer 2: P1</text><rect x=\"720\" y=\"145\" width=\"170\" height=\"38\" rx=\"10\" class=\"bx good\"/><text x=\"805\" y=\"168\" class=\"t\" text-anchor=\"middle\">Consumer 3: P2</text><rect x=\"720\" y=\"195\" width=\"170\" height=\"38\" rx=\"10\" class=\"bx good\"/><text x=\"805\" y=\"218\" class=\"t\" text-anchor=\"middle\">Consumer 4: P3</text><rect x=\"720\" y=\"245\" width=\"170\" height=\"38\" rx=\"10\" class=\"bx bad\"/><text x=\"805\" y=\"268\" class=\"t\" text-anchor=\"middle\">Consumer 5: IDLE</text><path d=\"M600 66 L720 64\" class=\"ln \"/><polygon points=\"720,64 711.1,68.6 710.9,59.7\" class=\"ah \"/><path d=\"M600 121 L720 114\" class=\"ln \"/><polygon points=\"720,114 711.3,119 710.8,110\" class=\"ah \"/><path d=\"M600 176 L720 164\" class=\"ln \"/><polygon points=\"720,164 711.5,169.4 710.6,160.4\" class=\"ah \"/><path d=\"M600 231 L720 214\" class=\"ln \"/><polygon points=\"720,214 711.7,219.7 710.5,210.8\" class=\"ah \"/></svg>",
+     "cap": "Ek partition ek group mein sirf ek consumer ko milta hai: consumers > partitions = kuch consumers khaali baithe"
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is a consumer group? What happens if there are more consumers than partitions?",
+     "tag": "VERY HIGH",
+     "id": "p19-s2-m2"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Consumer group\u0002 = same \u0001group.id\u0001 wale consumers jo milke ek topic padhte hain. Kafka topic ke partitions group ke consumers mein \u0002baant deta hai\u0002: har partition ek waqt mein group ke \u0002sirf ek\u0002 consumer ko milta hai. Isse load share hota hai aur har message group mein ek hi baar process hota hai."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Alag groups ek doosre se independent hain\u0002: \"billing\" group aur \"analytics\" group dono ko poora data milta hai, dono ke apne offsets. Yahi Kafka ka pub-sub hai."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Consumers > partitions:\u0002 extra consumers \u0002idle\u0002 baithe rehte hain (koi partition nahi milta). Woh standby ka kaam karte hain: kisi consumer ke girne pe rebalance mein unhe partition mil jaata hai. Isliye \u0002max parallelism = partition count\u0002."
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Consumer group: partitions ka assignment aur idle consumers",
+     "x": "static Map<String, List<Integer>> assign(int partitions, List<String> consumers) {\n    Map<String, List<Integer>> a = new LinkedHashMap<>();\n    for (String c : consumers) a.put(c, new ArrayList<>());\n    for (int p = 0; p < partitions; p++) a.get(consumers.get(p % consumers.size())).add(p);   // round robin\n    return a;\n}\n\nstatic void show(String title, Map<String, List<Integer>> a) {\n    System.out.println(title);\n    a.forEach((c, ps) -> System.out.println(\"  \" + c + \" -> \" + (ps.isEmpty() ? \"IDLE (koi partition nahi)\" : \"P\" + ps)));\n}\n\nint partitions = 4;\nList<String> group = new ArrayList<>(List.of(\"c1\", \"c2\"));\nshow(\"2 consumers, 4 partitions:\", assign(partitions, group));\ngroup.addAll(List.of(\"c3\", \"c4\", \"c5\"));\nshow(\"5 consumers, 4 partitions:\", assign(partitions, group));\ngroup.remove(\"c2\");\nshow(\"c2 crash -> rebalance (c5 ko kaam mil gaya):\", assign(partitions, group));",
+     "id": "p19-s2-c6",
+     "expected": "2 consumers, 4 partitions:\n  c1 -> P[0, 2]\n  c2 -> P[1, 3]\n5 consumers, 4 partitions:\n  c1 -> P[0]\n  c2 -> P[1]\n  c3 -> P[2]\n  c4 -> P[3]\n  c5 -> IDLE (koi partition nahi)\nc2 crash -> rebalance (c5 ko kaam mil gaya):\n  c1 -> P[0]\n  c3 -> P[1]\n  c4 -> P[2]\n  c5 -> P[3]"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Consumer group same group.id wale consumers hain jo partitions aapas mein baant lete hain; ek partition group mein ek hi consumer ko milta hai. Alag groups ko poora data independently milta hai. Consumers partitions se zyada hon to extra consumers idle rehte hain, standby ki tarah; isliye max parallelism partition count jitni hi hai.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is rebalancing, and how do you reduce it?",
+     "tag": "VERY HIGH",
+     "id": "p19-s2-m8"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Rebalance\u0002 = group ke partitions ko consumers mein dobara baantna. Hota hai jab: consumer join kare (naya pod / scale up), leave kare (shutdown, crash), heartbeat band ho (\u0001session.timeout.ms\u0001), ya \u0001poll()\u0001 time pe na ho (\u0001max.poll.interval.ms\u0001), ya topic ke partitions badhein. Purane \u0002eager\u0002 protocol mein rebalance ke dauraan \u0002poora group ruk jaata hai\u0002 (stop-the-world), aur commit na hue records dobara process hote hain."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 940 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"230\" y=\"26\" class=\"h\" text-anchor=\"middle\">Eager (purana): sab ruk jaate hain</text><text x=\"700\" y=\"26\" class=\"h\" text-anchor=\"middle\">Cooperative sticky: sirf jo move hota hai</text><rect x=\"30\" y=\"50\" width=\"180\" height=\"50\" rx=\"10\" class=\"bx good\"/><text x=\"120\" y=\"79\" class=\"t\" text-anchor=\"middle\">C1: P0 P1 P2</text><path d=\"M120 100 L120 130\" class=\"ln \"/><polygon points=\"120,130 115.5,121 124.5,121\" class=\"ah \"/><text x=\"165\" y=\"120\" class=\"s\" text-anchor=\"middle\">C2 join</text><rect x=\"30\" y=\"130\" width=\"180\" height=\"40\" rx=\"10\" class=\"bx bad\"/><text x=\"120\" y=\"154\" class=\"t\" text-anchor=\"middle\">C1: (sab revoke) ⏸</text><path d=\"M120 170 L120 190\" class=\"ln \"/><polygon points=\"120,190 115.5,181 124.5,181\" class=\"ah \"/><rect x=\"30\" y=\"190\" width=\"180\" height=\"45\" rx=\"10\" class=\"bx good\"/><text x=\"120\" y=\"216.5\" class=\"t\" text-anchor=\"middle\">C1: P0 P1   C2: P2</text><rect x=\"250\" y=\"130\" width=\"190\" height=\"40\" rx=\"10\" class=\"bx bad\"/><text x=\"345\" y=\"154\" class=\"t\" text-anchor=\"middle\">poora group ruka ✗</text><rect x=\"500\" y=\"50\" width=\"180\" height=\"50\" rx=\"10\" class=\"bx good\"/><text x=\"590\" y=\"79\" class=\"t\" text-anchor=\"middle\">C1: P0 P1 P2</text><path d=\"M590 100 L590 130\" class=\"ln \"/><polygon points=\"590,130 585.5,121 594.5,121\" class=\"ah \"/><text x=\"635\" y=\"120\" class=\"s\" text-anchor=\"middle\">C2 join</text><rect x=\"500\" y=\"130\" width=\"180\" height=\"40\" rx=\"10\" class=\"bx good\"/><text x=\"590\" y=\"154\" class=\"t\" text-anchor=\"middle\">C1: P0 P1 chalte rahe ✓</text><path d=\"M590 170 L590 190\" class=\"ln \"/><polygon points=\"590,190 585.5,181 594.5,181\" class=\"ah \"/><rect x=\"500\" y=\"190\" width=\"180\" height=\"45\" rx=\"10\" class=\"bx good\"/><text x=\"590\" y=\"216.5\" class=\"t\" text-anchor=\"middle\">C1: P0 P1   C2: P2</text><rect x=\"720\" y=\"130\" width=\"200\" height=\"40\" rx=\"10\" class=\"bx acc\"/><text x=\"820\" y=\"154\" class=\"t\" text-anchor=\"middle\">sirf P2 ek pal ruka</text></svg>",
+     "cap": "Rebalance: eager mein poora group stop-the-world, cooperative mein sirf move hone wale partitions"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Cooperative rebalancing:\u0002 \u0001partition.assignment.strategy=CooperativeStickyAssignor\u0001 → sirf jin partitions ko move hona hai wahi ruke, baaki chalte rahein (incremental). Spring Boot mein property se set karo.",
+      "\u0002Naya consumer protocol (KIP-848, Kafka 4.0 GA):\u0002 \u0001group.protocol=consumer\u0001 → rebalance broker side, incremental, aur kaafi tez.",
+      "\u0002Static membership:\u0002 har pod ko fixed \u0001group.instance.id\u0001 (jaise pod name). Rolling restart mein pod \u0001session.timeout.ms\u0001 ke andar wapas aaya to \u0002rebalance hi nahi\u0002 hota.",
+      "\u0002Processing fast rakho / \u0001max.poll.records\u0001 kam karo\u0002 taaki \u0001max.poll.interval.ms\u0001 cross na ho (sabse common reason).",
+      "Heavy kaam (slow API) ko async karo ya \u0001max.poll.interval.ms\u0001 badhao.",
+      "Autoscaling ko bahut aggressive mat rakho (har minute pods up/down = har minute rebalance).",
+      "Graceful shutdown: consumer \u0001close()\u0001 kare taaki group ko turant pata chale aur offsets commit hon."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Rebalance tab hota hai jab group mein consumer aaye, jaaye, heartbeat miss kare ya poll interval cross kare; eager mode mein poora group ruk jaata hai aur duplicates aate hain. Kam karne ke liye CooperativeStickyAssignor ya naya consumer protocol, static membership with group.instance.id, aur processing fast ya max.poll.records kam rakhte hain taaki max.poll.interval.ms cross na ho.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is the difference between session.timeout.ms and max.poll.interval.ms?",
+     "tag": "VERY HIGH",
+     "id": "p19-s2-m13"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Heartbeat \u0002alag thread\u0002 se jaata hai, isliye processing slow ho to bhi heartbeat chalta rehta hai. Isliye do alag timeouts hain.",
+      "\u0002Session timeout:\u0002 pod crash hua → 45s mein heartbeat nahi aaya → group se nikala → rebalance.",
+      "\u0002Poll interval:\u0002 \u0001poll()\u0001 se mile 500 records process karne mein 5 min se zyada lag gaye → consumer khud group chhod deta hai → rebalance → uske uncommitted records doosre consumer ko → \u0002duplicates\u0002, aur yeh loop ban sakta hai.",
+      "Fix (poll interval): \u0001max.poll.records\u0001 kam karo, processing tez karo, ya \u0001max.poll.interval.ms\u0001 badhao.",
+      "Rule: \u0001heartbeat.interval.ms\u0001 ≈ session timeout ka 1/3."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Config",
+       "Kya detect karta hai",
+       "Kaun bhejta hai",
+       "Default"
+      ],
+      [
+       "session.timeout.ms",
+       "Consumer process zinda hai ya nahi (crash, network)",
+       "Background heartbeat thread (har heartbeat.interval.ms = 3s)",
+       "45 s"
+      ],
+      [
+       "max.poll.interval.ms",
+       "Consumer atka to nahi (processing bahut slow)",
+       "Main thread ke do poll() calls ke beech ka gap",
+       "300 s (5 min)"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"session.timeout.ms heartbeat thread ke through check karta hai ki consumer zinda hai, default 45 second. max.poll.interval.ms check karta hai ki main thread do poll ke beech bahut der to nahi laga raha, default 5 minute; cross hua to consumer group chhod deta hai aur rebalance hota hai. Slow processing ka fix hai max.poll.records kam karna ya processing tez karna.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is the difference between auto commit and manual commit?",
+     "tag": "VERY HIGH",
+     "id": "p19-s2-m17"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Commit\u0002 = consumer group Kafka ko batata hai \"is partition mein yahan tak process ho gaya\" (agla offset \u0001__consumer_offsets\u0001 mein save)."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Raw Java client mein default auto commit \u0002true\u0002 hai. \u0002Spring Kafka mein default false\u0002 hai: container khud commit karta hai (\u0001AckMode.BATCH\u0001) jab listener successfully return kare.",
+      "Auto commit mein loss tab hota hai jab aap records ko \u0002async / doosre thread\u0002 mein process karte ho aur poll aage badh jaata hai."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Point",
+       "Auto commit",
+       "Manual commit"
+      ],
+      [
+       "Config",
+       "enable.auto.commit=true, auto.commit.interval.ms=5000",
+       "enable.auto.commit=false"
+      ],
+      [
+       "Kab hota hai",
+       "Har 5s, agle poll() ke andar, jo bhi pichle poll mein mila",
+       "Jab aap code mein bolo (process ke baad)"
+      ],
+      [
+       "Risk",
+       "Process hone se pehle commit (loss) ya crash pe 5s ke duplicates",
+       "Aapka control: process ke baad commit = at-least-once"
+      ],
+      [
+       "Use",
+       "Logs, metrics jahan thoda loss / duplicate chalega",
+       "Payments, orders, kuch bhi important"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Auto commit har 5 second jo bhi poll hua use commit kar deta hai, chahe process hua ho ya nahi, isliye crash pe loss ya duplicates ho sakte hain. Manual commit mein hum process ke baad commit karte hain, jisse at-least-once milta hai. Spring Kafka mein auto commit default off hai aur container listener return hone ke baad commit karta hai.\""
+    },
+    {
+     "t": "method",
+     "name": "What is the difference between commitSync() and commitAsync()?",
+     "tag": "CONSUMER",
+     "id": "p19-s2-m22"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Point",
+       "commitSync()",
+       "commitAsync()"
+      ],
+      [
+       "Blocking",
+       "Haan, broker ke jawab tak rukta hai",
+       "Nahi, callback deta hai"
+      ],
+      [
+       "Retry",
+       "Retriable error pe khud retry karta hai",
+       "Retry nahi karta (purana commit naye ko overwrite kar sakta hai)"
+      ],
+      [
+       "Speed",
+       "Slow (throughput kam)",
+       "Fast"
+      ],
+      [
+       "Use",
+       "Shutdown / rebalance se pehle final commit",
+       "Normal loop mein har batch ke baad"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Common pattern: async in the loop, sync at the end",
+     "x": "try {\n    while (running) {\n        ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(500));\n        for (ConsumerRecord<String, String> r : records) process(r);\n        consumer.commitAsync((offsets, ex) -> {             // fast, no retry\n            if (ex != null) log.warn(\"commit failed {}\", offsets, ex);\n        });\n    }\n} finally {\n    try { consumer.commitSync(); }                          // last commit must succeed\n    finally { consumer.close(); }\n}",
+     "id": "p19-s2-c24"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"commitSync block karta hai aur retry karta hai, reliable par slow; commitAsync non-blocking aur fast hai par retry nahi karta. Pattern: loop mein commitAsync, aur shutdown ya rebalance pe ek final commitSync.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What do auto.offset.reset and max.poll.records do?",
+     "tag": "VERY HIGH",
+     "id": "p19-s2-m26"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002\u0001auto.offset.reset\u0001\u0002: jab group ka \u0002koi committed offset nahi\u0002 hai (naya group) ya committed offset ab exist nahi karta (retention ne delete kar diya), tab kahan se shuru karein:",
+      "\u0001latest\u0001 (default): sirf naye messages, purane skip.  \u0001earliest\u0001: partition ki shuruaat se sab.  \u0001none\u0001: exception throw karo.",
+      "Dhyan: committed offset hai to yeh setting \u0002kuch nahi karti\u0002. Naya group banane pe purana data chahiye to \u0001earliest\u0001.",
+      "\u0002\u0001max.poll.records\u0001\u0002 (default 500): ek \u0001poll()\u0001 mein max kitne records milenge. Kam rakho jab har record ka processing slow ho (taaki \u0001max.poll.interval.ms\u0001 cross na ho); zyada rakho fast processing pe throughput ke liye.",
+      "Related: \u0001fetch.min.bytes\u0001, \u0001fetch.max.wait.ms\u0001 (broker kitna data jama kare bhejne se pehle), \u0001max.partition.fetch.bytes\u0001 (1 MB per partition)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"auto.offset.reset tab use hota hai jab group ka committed offset nahi hai: latest matlab sirf naye messages, earliest matlab shuru se. max.poll.records ek poll mein records ki limit hai, default 500; slow processing mein kam rakhte hain taaki max.poll.interval.ms cross na ho.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Is KafkaConsumer thread-safe? How do you process messages in parallel?",
+     "tag": "VERY HIGH",
+     "id": "p19-s2-m29"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Nahi.\u0002 \u0001KafkaConsumer\u0001 thread-safe nahi hai: do threads se ek consumer pe \u0001poll()\u0001 / \u0001commit()\u0001 call karoge to \u0001ConcurrentModificationException\u0001. (Sirf \u0001wakeup()\u0001 doosre thread se safe hai, shutdown ke liye.) \u0001KafkaProducer\u0001 thread-safe hai aur share karna recommended hai."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Option 1: ek thread = ek consumer, partitions badhao.\u0002 Spring mein \u0001@KafkaListener(concurrency = \"6\")\u0001 → 6 consumers (threads), har ek ko kuch partitions. Sabse simple aur ordering safe. Limit: partition count.",
+      "\u0002Option 2: ek consumer + worker pool.\u0002 Poll karo, records ko executor mein bhejo. Dikkat: ordering toot sakti hai aur commit tabhi karo jab us offset tak ke \u0002saare\u0002 records ho jaayein. Fix: per-key / per-partition queue (same key ek hi worker pe).",
+      "\u0002Option 3: Confluent Parallel Consumer library:\u0002 ek partition ke andar bhi key-level parallelism, offsets sahi track karta hai.",
+      "Slow I/O (API calls) ho to batch listener + async calls bhi option hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"KafkaConsumer thread-safe nahi hai, sirf wakeup doosre thread se call kar sakte hain. Parallelism ke liye sabse safe hai har thread ka apna consumer, jaise @KafkaListener concurrency, partitions tak. Usse zyada chahiye to ek consumer ke saath per-key worker queues ya Confluent parallel consumer, aur commit sirf tab jab us offset tak sab process ho gaya.\""
+    }
+   ]
+  },
+  {
+   "title": "Delivery guarantees aur Kafka transactions (exactly-once)",
+   "id": "p19-s3",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "\u0002Commit kab karte ho, wahi decide karta hai ki crash pe message lost hoga ya duplicate.\u0002 Yeh section interview ka favourite hai: teeno semantics, transactions, aur yeh trap question ki \"kya exactly-once DB write ko bhi cover karta hai?\""
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"20\" width=\"200\" height=\"60\" rx=\"10\" class=\"bx bad\"/><text x=\"120\" y=\"54\" class=\"t\" text-anchor=\"middle\">At-most-once</text><rect x=\"250\" y=\"20\" width=\"300\" height=\"60\" rx=\"10\" class=\"bx \"/><text x=\"400\" y=\"54\" class=\"t\" text-anchor=\"middle\">commit → process</text><rect x=\"580\" y=\"20\" width=\"320\" height=\"60\" rx=\"10\" class=\"bx bad\"/><text x=\"740\" y=\"54\" class=\"t\" text-anchor=\"middle\">crash = message LOST</text><path d=\"M220 50 L250 50\" class=\"ln \"/><polygon points=\"250,50 241,54.5 241,45.5\" class=\"ah \"/><path d=\"M550 50 L580 50\" class=\"ln \"/><polygon points=\"580,50 571,54.5 571,45.5\" class=\"ah \"/><rect x=\"20\" y=\"95\" width=\"200\" height=\"60\" rx=\"10\" class=\"bx acc\"/><text x=\"120\" y=\"129\" class=\"t\" text-anchor=\"middle\">At-least-once</text><rect x=\"250\" y=\"95\" width=\"300\" height=\"60\" rx=\"10\" class=\"bx \"/><text x=\"400\" y=\"129\" class=\"t\" text-anchor=\"middle\">process → commit</text><rect x=\"580\" y=\"95\" width=\"320\" height=\"60\" rx=\"10\" class=\"bx acc\"/><text x=\"740\" y=\"129\" class=\"t\" text-anchor=\"middle\">crash = DUPLICATE (dobara aayega)</text><path d=\"M220 125 L250 125\" class=\"ln \"/><polygon points=\"250,125 241,129.5 241,120.5\" class=\"ah \"/><path d=\"M550 125 L580 125\" class=\"ln \"/><polygon points=\"580,125 571,129.5 571,120.5\" class=\"ah \"/><rect x=\"20\" y=\"170\" width=\"200\" height=\"60\" rx=\"10\" class=\"bx good\"/><text x=\"120\" y=\"204\" class=\"t\" text-anchor=\"middle\">Exactly-once</text><rect x=\"250\" y=\"170\" width=\"300\" height=\"60\" rx=\"10\" class=\"bx \"/><text x=\"400\" y=\"204\" class=\"t\" text-anchor=\"middle\">transaction / idempotency</text><rect x=\"580\" y=\"170\" width=\"320\" height=\"60\" rx=\"10\" class=\"bx good\"/><text x=\"740\" y=\"204\" class=\"t\" text-anchor=\"middle\">na loss, na duplicate effect</text><path d=\"M220 200 L250 200\" class=\"ln \"/><polygon points=\"250,200 241,204.5 241,195.5\" class=\"ah \"/><path d=\"M550 200 L580 200\" class=\"ln \"/><polygon points=\"580,200 571,204.5 571,195.5\" class=\"ah \"/></svg>",
+     "cap": "Commit kab karte ho, wahi decide karta hai: loss ya duplicate. Practical default: at-least-once + idempotent consumer"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Explain at-most-once, at-least-once, and exactly-once delivery.",
+     "tag": "VERY HIGH",
+     "id": "p19-s3-m2"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Semantics",
+       "Kaise",
+       "Crash pe",
+       "Kab use"
+      ],
+      [
+       "At-most-once",
+       "Pehle commit, phir process (ya acks=0)",
+       "Message LOST, duplicate kabhi nahi",
+       "Metrics, logs"
+      ],
+      [
+       "At-least-once",
+       "Pehle process, phir commit + producer retries",
+       "Message DOBARA aata hai, loss nahi",
+       "Default choice: + idempotent consumer"
+      ],
+      [
+       "Exactly-once",
+       "Kafka transactions (read-process-write) ya idempotent processing",
+       "Effect sirf ek baar",
+       "Kafka→Kafka pipelines, Kafka Streams"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Commit order decides: loss vs duplicate (and the idempotent fix)",
+     "x": "static Set<String> db = new LinkedHashSet<>();\nstatic List<String> effects = new ArrayList<>();\n\n// process = side effect (e.g. send money / insert row); crashAfter = where the consumer dies\nstatic int consume(List<String> msgs, int committed, boolean commitFirst, int crashAt, boolean idempotent) {\n    for (int i = committed; i < msgs.size(); i++) {\n        String m = msgs.get(i);\n        if (commitFirst) committed = i + 1;\n        if (i == crashAt && commitFirst) { System.out.println(\"   crash before processing \" + m); return committed; }\n        if (!idempotent || db.add(m)) effects.add(m); else System.out.println(\"   \" + m + \" already processed -> skip\");\n        if (i == crashAt) { System.out.println(\"   crash after processing \" + m + \" (not committed)\"); return committed; }\n        if (!commitFirst) committed = i + 1;\n    }\n    return committed;\n}\n\nList<String> msgs = List.of(\"pay-1\", \"pay-2\", \"pay-3\");\nString[] names = {\"AT-MOST-ONCE (commit, then process)\", \"AT-LEAST-ONCE (process, then commit)\", \"AT-LEAST-ONCE + idempotent consumer\"};\nboolean[][] modes = {{true, false}, {false, false}, {false, true}};\nfor (int k = 0; k < 3; k++) {\n    db.clear(); effects.clear();\n    System.out.println(names[k]);\n    int off = consume(msgs, 0, modes[k][0], 1, modes[k][1]);\n    System.out.println(\"   restart from offset \" + off);\n    consume(msgs, off, modes[k][0], -1, modes[k][1]);\n    System.out.println(\"   effects = \" + effects);\n}",
+     "id": "p19-s3-c4",
+     "expected": "AT-MOST-ONCE (commit, then process)\n   crash before processing pay-2\n   restart from offset 2\n   effects = [pay-1, pay-3]\nAT-LEAST-ONCE (process, then commit)\n   crash after processing pay-2 (not committed)\n   restart from offset 1\n   effects = [pay-1, pay-2, pay-2, pay-3]\nAT-LEAST-ONCE + idempotent consumer\n   crash after processing pay-2 (not committed)\n   restart from offset 1\n   pay-2 already processed -> skip\n   effects = [pay-1, pay-2, pay-3]"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"At-most-once mein pehle commit phir process, crash pe message lost. At-least-once mein pehle process phir commit, crash pe message dobara aata hai. Exactly-once Kafka transactions se Kafka-to-Kafka flow mein milta hai. Practically hum at-least-once rakhte hain aur consumer ko idempotent banate hain, jaise processed event id ki table, taaki duplicate ka effect ek hi baar ho.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do Kafka transactions work? What is read_committed?",
+     "tag": "VERY HIGH",
+     "id": "p19-s3-m6"
+    },
+    {
+     "t": "p",
+     "x": "Kafka transactions ek \u0002read-process-write\u0002 cycle ko atomic banate hain: input topic se padho, process karo, output topic(s) pe likho, aur \u0002input ka consumer offset bhi usi transaction mein commit karo\u0002. Ya to sab hota hai ya kuch nahi."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 940 445\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"470\" y=\"20\" class=\"h\" text-anchor=\"middle\">Kafka transaction: read → process → write (exactly-once)</text><line x1=\"85\" y1=\"84\" x2=\"85\" y2=\"435\" class=\"ln life\"/><rect x=\"5\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx acc\"/><text x=\"85\" y=\"54.5\" class=\"t\" text-anchor=\"middle\">App</text><text x=\"85\" y=\"71.5\" class=\"s\" text-anchor=\"middle\">transactional producer</text><line x1=\"341.7\" y1=\"84\" x2=\"341.7\" y2=\"435\" class=\"ln life\"/><rect x=\"261.7\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"341.7\" y=\"63\" class=\"t\" text-anchor=\"middle\">Txn coordinator</text><line x1=\"598.3\" y1=\"84\" x2=\"598.3\" y2=\"435\" class=\"ln life\"/><rect x=\"518.3\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"598.3\" y=\"63\" class=\"t\" text-anchor=\"middle\">output topic</text><line x1=\"855\" y1=\"84\" x2=\"855\" y2=\"435\" class=\"ln life\"/><rect x=\"775\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"855\" y=\"63\" class=\"t\" text-anchor=\"middle\">__consumer_offsets</text><path d=\"M85 118 L341.7 118\" class=\"ln \"/><polygon points=\"341.7,118 332.7,122.5 332.7,113.5\" class=\"ah \"/><text x=\"213.3\" y=\"111\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">1</tspan>  initTransactions()</text><text x=\"213.3\" y=\"134\" class=\"m\" text-anchor=\"middle\">transactional.id, zombie fencing</text><path d=\"M85 170 L341.7 170\" class=\"ln \"/><polygon points=\"341.7,170 332.7,174.5 332.7,165.5\" class=\"ah \"/><text x=\"213.3\" y=\"163\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">2</tspan>  beginTransaction()</text><path d=\"M85 208 L598.3 208\" class=\"ln \"/><polygon points=\"598.3,208 589.3,212.5 589.3,203.5\" class=\"ah \"/><text x=\"341.7\" y=\"201\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">3</tspan>  send(result records)</text><path d=\"M85 246 L855 246\" class=\"ln \"/><polygon points=\"855,246 846,250.5 846,241.5\" class=\"ah \"/><text x=\"470\" y=\"239\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">4</tspan>  sendOffsetsToTransaction(input offsets)</text><path d=\"M85 284 L341.7 284\" class=\"ln \"/><polygon points=\"341.7,284 332.7,288.5 332.7,279.5\" class=\"ah \"/><text x=\"213.3\" y=\"277\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">5</tspan>  commitTransaction()</text><path d=\"M341.7 322 L598.3 322\" class=\"ln \"/><polygon points=\"598.3,322 589.3,326.5 589.3,317.5\" class=\"ah \"/><text x=\"470\" y=\"315\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">6</tspan>  COMMIT marker</text><path d=\"M341.7 360 L855 360\" class=\"ln \"/><polygon points=\"855,360 846,364.5 846,355.5\" class=\"ah \"/><text x=\"598.3\" y=\"353\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">7</tspan>  COMMIT marker</text><rect x=\"271.7\" y=\"382\" width=\"653.3\" height=\"29\" rx=\"6\" class=\"bx good\"/><text x=\"598.3\" y=\"400.5\" class=\"s\" text-anchor=\"middle\">read_committed consumers ab yeh records dekhte hain; abort hota to kabhi nahi dikhte</text></svg>",
+     "cap": "Output records aur input offsets ek hi transaction mein: ya dono commit, ya dono abort"
+    },
+    {
+     "t": "label",
+     "x": "Kaise"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Producer ko fixed \u0001transactional.id\u0001 do (idempotence apne aap on). \u0001initTransactions()\u0001 → \u0002transaction coordinator\u0002 (ek broker) register karta hai aur purane \"zombie\" producer (same transactional.id) ko \u0002fence\u0002 kar deta hai (epoch badha ke).",
+      "\u0001beginTransaction()\u0001 → \u0001send()\u0001 kai topics / partitions pe → \u0001sendOffsetsToTransaction(offsets, groupMetadata)\u0001 → \u0001commitTransaction()\u0001 (ya error pe \u0001abortTransaction()\u0001).",
+      "Coordinator two-phase commit karta hai: \u0001__transaction_state\u0001 log mein state, phir har partition mein \u0002commit / abort marker\u0002 likhta hai.",
+      "Consumer pe \u0002\u0001isolation.level=read_committed\u0001\u0002: sirf committed transactions ke messages dikhte hain; aborted messages skip; open transaction ke aage (Last Stable Offset) consumer nahi padhta. Default \u0001read_uncommitted\u0001 sab dikhata hai."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Read-process-write transaction (plain client)",
+     "x": "producer.initTransactions();\nwhile (true) {\n    ConsumerRecords<String, String> in = consumer.poll(Duration.ofMillis(500));\n    producer.beginTransaction();\n    try {\n        for (ConsumerRecord<String, String> r : in)\n            producer.send(new ProducerRecord<>(\"order-totals\", r.key(), transform(r.value())));\n        producer.sendOffsetsToTransaction(nextOffsets(in), consumer.groupMetadata());\n        producer.commitTransaction();                 // output + input offsets: all or nothing\n    } catch (ProducerFencedException e) {\n        producer.close(); break;                      // a newer instance took over\n    } catch (KafkaException e) {\n        producer.abortTransaction();                  // read_committed consumers never see it\n    }\n}\n\n// Spring Boot: spring.kafka.producer.transaction-id-prefix=tx-  +  @Transactional / kafkaTemplate.executeInTransaction(...)",
+     "id": "p19-s3-c11"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Transactional producer ek transactional.id se register hota hai, coordinator purane zombie instance ko fence karta hai. Phir begin, kai topics pe send, consumer offsets bhi sendOffsetsToTransaction se usi transaction mein, aur commit ya abort. Coordinator har partition mein commit/abort marker likhta hai, aur read_committed consumers sirf committed data dekhte hain. Isse Kafka-to-Kafka exactly-once milta hai.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Does exactly-once cover database writes?",
+     "tag": "VERY HIGH",
+     "id": "p19-s3-m13"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Nahi.\u0002 Yeh trap question hai. Kafka ka exactly-once sirf \u0002Kafka ke andar\u0002 (Kafka topic → process → Kafka topic + offsets) hai. Agar aapka consumer DB mein insert karta hai, email bhejta hai ya payment API call karta hai, to woh side effect Kafka transaction ka hissa \u0002nahi\u0002 hai: DB commit ho gaya aur Kafka commit se pehle crash hua → message dobara aayega → DB write dobara."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Idempotent consumer (sabse common):\u0002 har event ka unique \u0001eventId\u0001; \u0001processed_events\u0001 table pe unique constraint; business write + eventId insert \u0002ek hi DB transaction\u0002 mein. Duplicate aaya to unique violation → skip.",
+      "\u0002Natural idempotency:\u0002 \u0001UPSERT\u0001 / \u0001INSERT ... ON CONFLICT DO NOTHING\u0001, ya \"status = PAID\" set karna (dobara karne se farak nahi).",
+      "\u0002Offsets DB mein rakho:\u0002 result aur offset ek hi DB transaction mein save, startup pe \u0001consumer.seek()\u0001 DB wale offset se. (Kafka Connect sinks yahi karte hain.)",
+      "External API (payment) ke liye \u0002idempotency key\u0002 bhejo (jaise Cashfree \u0001transferId\u0001), taaki provider khud duplicate reject kare.",
+      "Spring mein \u0001KafkaTransactionManager\u0001 + \u0001JpaTransactionManager\u0001 saath chalana \"best effort\" sync hai, asli atomic nahi: phir bhi idempotency chahiye."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Nahi, Kafka ka exactly-once sirf Kafka ke andar hai. DB write ya external call uska hissa nahi, isliye crash pe dobara ho sakta hai. Hum at-least-once rakhte hain aur consumer idempotent banate hain: eventId ko processed_events table mein business write ke saath ek hi DB transaction mein insert karte hain, duplicate pe unique constraint se skip; external APIs ke liye idempotency key.\""
+    }
+   ]
+  },
+  {
+   "title": "Storage: Kafka disk pe kaise rakhta hai, retention vs compaction",
+   "id": "p19-s4",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Storage ke sawaal kam aate hain, par jab aate hain to senior candidate ko alag dikhate hain. \u0002Partition = folder, segment = file, retention purane segments delete karta hai, compaction har key ki latest value rakhta hai.\u0002"
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"30\" y=\"28\" class=\"m\" text-anchor=\"start\">/var/kafka-logs/orders-0/   (ek partition = ek folder)</text><rect x=\"30\" y=\"50\" width=\"270\" height=\"70\" rx=\"10\" class=\"bx \"/><text x=\"165\" y=\"80.5\" class=\"m\" text-anchor=\"middle\">00000000000000000000.log</text><text x=\"165\" y=\"97.5\" class=\"s\" text-anchor=\"middle\">offset 0 - 49,999</text><rect x=\"325\" y=\"50\" width=\"270\" height=\"70\" rx=\"10\" class=\"bx \"/><text x=\"460\" y=\"80.5\" class=\"m\" text-anchor=\"middle\">00000000000000050000.log</text><text x=\"460\" y=\"97.5\" class=\"s\" text-anchor=\"middle\">offset 50,000 - 99,999</text><rect x=\"620\" y=\"50\" width=\"270\" height=\"70\" rx=\"10\" class=\"bx acc\"/><text x=\"755\" y=\"80.5\" class=\"m\" text-anchor=\"middle\">00000000000000100000.log</text><text x=\"755\" y=\"97.5\" class=\"s\" text-anchor=\"middle\">active segment (likh raha)</text><text x=\"30\" y=\"150\" class=\"s\" text-anchor=\"start\">Har segment ke saath .index (offset → byte position) aur .timeindex (time → offset).</text><text x=\"30\" y=\"172\" class=\"s\" text-anchor=\"start\">Sirf append (sequential disk write) + OS page cache + zero-copy (sendfile) = bahut fast.</text><text x=\"30\" y=\"194\" class=\"s\" text-anchor=\"start\">Retention purane POORE segments delete karta hai; compaction har key ki latest value rakhta hai.</text></svg>",
+     "cap": "Kafka disk pe: partition folder → segment files (.log + .index + .timeindex)"
+    },
+    {
+     "t": "method",
+     "name": "⭐ How does Kafka store messages on disk?",
+     "tag": "VERY HIGH",
+     "id": "p19-s4-m2"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Har partition broker pe ek \u0002folder\u0002 hai: \u0001orders-0/\u0001, \u0001orders-1/\u0001. Partition ke replicas alag brokers ke folders mein.",
+      "Folder ke andar log \u0002segments\u0002 mein bata hota hai: \u000100000000000000050000.log\u0001 (file ka naam = us segment ka pehla offset). Sirf aakhri (\u0002active\u0002) segment mein likha jaata hai, baaki read-only.",
+      "Har segment ke saath \u0002\u0001.index\u0001\u0002 (offset → file mein byte position, sparse) aur \u0002\u0001.timeindex\u0001\u0002 (timestamp → offset). Isse kisi bhi offset ya time pe seek karna fast hai (binary search).",
+      "Naya segment tab banta hai jab \u0001segment.bytes\u0001 (1 GB) bhar jaaye ya \u0001segment.ms\u0001 (7 din) ho jaaye.",
+      "Messages \u0002record batches\u0002 mein stored hain, producer wale format mein hi (compressed batch waise hi), isliye zero-copy possible hai.",
+      "Kafka \u0001fsync\u0001 har message pe nahi karta; durability replication se aati hai (data kai brokers ke page cache / disk pe)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Har partition ek folder hai jisme log segments hain; file ka naam us segment ka pehla offset hota hai, aur sirf active segment mein append hota hai. Har segment ke saath offset index aur time index hota hai, isliye kisi offset ya timestamp pe seek fast hai. Retention aur compaction poore segments pe kaam karte hain.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is the difference between retention and log compaction?",
+     "tag": "VERY HIGH",
+     "id": "p19-s4-m5"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Dono ek saath: \u0001cleanup.policy=compact,delete\u0001 (compact bhi karo aur bahut purana bhi hatao).",
+      "Compaction active segment pe nahi chalta, aur order / offsets nahi badalte (sirf beech ke purane records gaayab).",
+      "Compacted topic se naya consumer shuru se padhe to har key ki latest state mil jaati hai: \u0002cache warm-up / table restore\u0002 ke liye perfect (Kafka Streams KTable yahi use karta hai)."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Point",
+       "Retention (cleanup.policy=delete)",
+       "Compaction (cleanup.policy=compact)"
+      ],
+      [
+       "Kya rakhta hai",
+       "Time / size limit tak saare messages",
+       "Har key ki sirf LATEST value"
+      ],
+      [
+       "Kya hatata hai",
+       "Limit se purane poore segments",
+       "Same key ki purani values"
+      ],
+      [
+       "Config",
+       "retention.ms (7 din default), retention.bytes",
+       "min.cleanable.dirty.ratio, delete.retention.ms"
+      ],
+      [
+       "Delete kaise",
+       "Time ke saath apne aap",
+       "Tombstone: key + null value"
+      ],
+      [
+       "Use",
+       "Events / logs (orders, clicks)",
+       "Latest state: user profile, config, cache, __consumer_offsets"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Retention vs compaction on the same log",
+     "x": "record Msg(long offset, String key, String value) { public String toString() { return offset + \":\" + key + \"=\" + value; } }\n\nList<Msg> log = new ArrayList<>();\nString[][] in = {{\"u1\", \"Delhi\"}, {\"u2\", \"Pune\"}, {\"u1\", \"Mumbai\"}, {\"u3\", \"Goa\"}, {\"u2\", null}, {\"u1\", \"Kolkata\"}};\nfor (int i = 0; i < in.length; i++) log.add(new Msg(i, in[i][0], in[i][1]));\nSystem.out.println(\"Original log : \" + log);\n\n// retention: drop everything older than offset 2 (time / size limit), old values of u1 still there\nSystem.out.println(\"Retention    : \" + log.stream().filter(m -> m.offset() >= 2).toList());\n\n// compaction: keep the latest record per key, offsets unchanged; null value = tombstone (deleted later)\nMap<String, Msg> latest = new LinkedHashMap<>();\nfor (Msg m : log) latest.put(m.key(), m);\nList<Msg> compacted = latest.values().stream().sorted(Comparator.comparingLong(Msg::offset)).toList();\nSystem.out.println(\"Compacted    : \" + compacted);\nSystem.out.println(\"After tombstones expire: \" + compacted.stream().filter(m -> m.value() != null).toList());",
+     "id": "p19-s4-c8",
+     "expected": "Original log : [0:u1=Delhi, 1:u2=Pune, 2:u1=Mumbai, 3:u3=Goa, 4:u2=null, 5:u1=Kolkata]\nRetention    : [2:u1=Mumbai, 3:u3=Goa, 4:u2=null, 5:u1=Kolkata]\nCompacted    : [3:u3=Goa, 4:u2=null, 5:u1=Kolkata]\nAfter tombstones expire: [3:u3=Goa, 5:u1=Kolkata]"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Retention time ya size ke hisaab se purane poore segments delete karta hai, default 7 din; events ke liye. Compaction har key ki sirf latest value rakhta hai, aur key ke saath null value (tombstone) se delete hota hai; latest state ke liye, jaise user profile ya __consumer_offsets. Dono saath bhi chal sakte hain.\""
+    }
+   ]
+  },
+  {
+   "title": "Spring Boot mein Kafka integrate karna: step by step (poora project)",
+   "id": "p19-s5",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Ab tak theory thi. Is section mein ek \u0002chhota asli project\u0002 banate hain: \u0002order-service\u0002 order save karke \u0001order-events\u0001 topic pe event bhejta hai, aur \u0002notification-service\u0002 use consume karke email bhejta hai. Har step ka code hai, aur har step ke saath picture taaki samajh aaye ki \u0002kaunsi class kya kar rahi hai aur data kahan ja raha hai\u0002."
+    },
+    {
+     "t": "p",
+     "x": "Pehle poori picture dekh lo. Numbers (1-5) neeche ke steps se match karte hain:"
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 940 330\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"15\" y=\"120\" width=\"110\" height=\"60\" rx=\"10\" class=\"bx \"/><text x=\"70\" y=\"145.5\" class=\"t\" text-anchor=\"middle\">Client</text><text x=\"70\" y=\"162.5\" class=\"s\" text-anchor=\"middle\">curl / UI</text><path d=\"M125 150 L160 150\" class=\"ln \"/><polygon points=\"160,150 151,154.5 151,145.5\" class=\"ah \"/><text x=\"142.5\" y=\"142\" class=\"s\" text-anchor=\"middle\">POST</text><rect x=\"160\" y=\"40\" width=\"300\" height=\"230\" rx=\"14\" class=\"bx dash\"/><text x=\"310\" y=\"62\" class=\"h\" text-anchor=\"middle\">order-service (producer)</text><rect x=\"180\" y=\"80\" width=\"120\" height=\"50\" rx=\"10\" class=\"bx acc\"/><text x=\"240\" y=\"109\" class=\"t\" text-anchor=\"middle\">OrderController</text><rect x=\"320\" y=\"80\" width=\"120\" height=\"50\" rx=\"10\" class=\"bx acc\"/><text x=\"380\" y=\"100.5\" class=\"t\" text-anchor=\"middle\">OrderService</text><text x=\"380\" y=\"117.5\" class=\"s\" text-anchor=\"middle\">@Transactional</text><rect x=\"180\" y=\"170\" width=\"120\" height=\"50\" rx=\"10\" class=\"bx good\"/><text x=\"240\" y=\"190.5\" class=\"t\" text-anchor=\"middle\">orders DB</text><text x=\"240\" y=\"207.5\" class=\"s\" text-anchor=\"middle\">save order</text><rect x=\"320\" y=\"170\" width=\"120\" height=\"50\" rx=\"10\" class=\"bx acc\"/><text x=\"380\" y=\"190.5\" class=\"t\" text-anchor=\"middle\">KafkaTemplate</text><text x=\"380\" y=\"207.5\" class=\"s\" text-anchor=\"middle\">send(key=orderId)</text><path d=\"M300 105 L320 105\" class=\"ln \"/><polygon points=\"320,105 311,109.5 311,100.5\" class=\"ah \"/><path d=\"M350 130 L260 170\" class=\"ln \"/><polygon points=\"260,170 266.4,162.2 270.1,170.5\" class=\"ah \"/><path d=\"M380 130 L380 170\" class=\"ln \"/><polygon points=\"380,170 375.5,161 384.5,161\" class=\"ah \"/><circle cx=\"172\" cy=\"84\" r=\"10\" class=\"num\"/><text x=\"172\" y=\"88\" class=\"numt\" text-anchor=\"middle\">1</text><circle cx=\"312\" cy=\"84\" r=\"10\" class=\"num\"/><text x=\"312\" y=\"88\" class=\"numt\" text-anchor=\"middle\">2</text><circle cx=\"312\" cy=\"174\" r=\"10\" class=\"num\"/><text x=\"312\" y=\"178\" class=\"numt\" text-anchor=\"middle\">3</text><rect x=\"490\" y=\"95\" width=\"150\" height=\"130\" rx=\"12\" class=\"bx\"/><text x=\"565\" y=\"117\" class=\"t\" text-anchor=\"middle\">Kafka</text><rect x=\"500\" y=\"128\" width=\"130\" height=\"40\" rx=\"10\" class=\"bx acc\"/><text x=\"565\" y=\"143.5\" class=\"t\" text-anchor=\"middle\">order-events</text><text x=\"565\" y=\"160.5\" class=\"s\" text-anchor=\"middle\">3 partitions</text><rect x=\"500\" y=\"175\" width=\"130\" height=\"40\" rx=\"10\" class=\"bx bad\"/><text x=\"565\" y=\"199\" class=\"t\" text-anchor=\"middle\">order-events.DLT</text><path d=\"M440 195 L500 150\" class=\"ln \"/><polygon points=\"500,150 495.5,159 490.1,151.8\" class=\"ah \"/><text x=\"465\" y=\"165\" class=\"s\" text-anchor=\"middle\">4</text><rect x=\"670\" y=\"40\" width=\"255\" height=\"230\" rx=\"14\" class=\"bx dash\"/><text x=\"797\" y=\"62\" class=\"h\" text-anchor=\"middle\">notification-service (consumer)</text><rect x=\"690\" y=\"80\" width=\"215\" height=\"50\" rx=\"10\" class=\"bx good\"/><text x=\"797.5\" y=\"100.5\" class=\"t\" text-anchor=\"middle\">@KafkaListener</text><text x=\"797.5\" y=\"117.5\" class=\"s\" text-anchor=\"middle\">groupId = notification</text><rect x=\"690\" y=\"145\" width=\"100\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"740\" y=\"165.5\" class=\"t\" text-anchor=\"middle\">Dedupe</text><text x=\"740\" y=\"182.5\" class=\"s\" text-anchor=\"middle\">eventId check</text><rect x=\"805\" y=\"145\" width=\"100\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"855\" y=\"165.5\" class=\"t\" text-anchor=\"middle\">Email / SMS</text><text x=\"855\" y=\"182.5\" class=\"s\" text-anchor=\"middle\">send</text><rect x=\"690\" y=\"210\" width=\"215\" height=\"44\" rx=\"10\" class=\"bx bad\"/><text x=\"797.5\" y=\"236\" class=\"t\" text-anchor=\"middle\">Error → retry → DLT</text><path d=\"M630 145 L690 105\" class=\"ln \"/><polygon points=\"690,105 685,113.7 680,106.2\" class=\"ah \"/><text x=\"655\" y=\"112\" class=\"s\" text-anchor=\"middle\">5 poll</text><path d=\"M740 130 L740 145\" class=\"ln \"/><polygon points=\"740,145 735.5,136 744.5,136\" class=\"ah \"/><path d=\"M855 130 L855 145\" class=\"ln \"/><polygon points=\"855,145 850.5,136 859.5,136\" class=\"ah \"/><path d=\"M690 232 L630 200\" class=\"ln bad\" stroke-dasharray=\"6 4\"/><polygon points=\"630,200 640.1,200.3 635.8,208.2\" class=\"ah bad\"/><text x=\"470\" y=\"305\" class=\"s\" text-anchor=\"middle\">1 request → 2 save → 3 send (async) → 4 Kafka likhta hai → 5 consumer group poll karke process karta hai; fail → retry → DLT</text></svg>",
+     "cap": "Demo project ka architecture: order-service event publish karta hai, notification-service consume karta hai"
+    },
+    {
+     "t": "p",
+     "x": "Spring Boot ka asli kamaal: aap sirf \u0002yml, \u0001KafkaTemplate\u0001 aur \u0001@KafkaListener\u0001\u0002 likhte ho. Beech ki saari classes (factories, containers) Boot khud banata hai:"
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 940 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"115\" width=\"150\" height=\"70\" rx=\"10\" class=\"bx acc\"/><text x=\"95\" y=\"145.5\" class=\"t\" text-anchor=\"middle\">application.yml</text><text x=\"95\" y=\"162.5\" class=\"s\" text-anchor=\"middle\">spring.kafka.*</text><path d=\"M170 150 L215 150\" class=\"ln \"/><polygon points=\"215,150 206,154.5 206,145.5\" class=\"ah \"/><rect x=\"215\" y=\"115\" width=\"150\" height=\"70\" rx=\"10\" class=\"bx teal\"/><text x=\"290\" y=\"145.5\" class=\"t\" text-anchor=\"middle\">KafkaProperties</text><text x=\"290\" y=\"162.5\" class=\"s\" text-anchor=\"middle\">+ auto-config</text><path d=\"M365 135 L410 70\" class=\"ln \"/><polygon points=\"410,70 408.6,80 401.2,74.8\" class=\"ah \"/><path d=\"M365 165 L410 230\" class=\"ln \"/><polygon points=\"410,230 401.2,225.2 408.6,220\" class=\"ah \"/><text x=\"560\" y=\"22\" class=\"h\" text-anchor=\"middle\">PRODUCER SIDE</text><rect x=\"410\" y=\"40\" width=\"150\" height=\"60\" rx=\"10\" class=\"bx \"/><text x=\"485\" y=\"65.5\" class=\"t\" text-anchor=\"middle\">ProducerFactory</text><text x=\"485\" y=\"82.5\" class=\"s\" text-anchor=\"middle\">shared KafkaProducer</text><path d=\"M560 70 L600 70\" class=\"ln \"/><polygon points=\"600,70 591,74.5 591,65.5\" class=\"ah \"/><rect x=\"600\" y=\"40\" width=\"140\" height=\"60\" rx=\"10\" class=\"bx acc\"/><text x=\"670\" y=\"65.5\" class=\"t\" text-anchor=\"middle\">KafkaTemplate</text><text x=\"670\" y=\"82.5\" class=\"s\" text-anchor=\"middle\">thread-safe</text><path d=\"M740 70 L780 70\" class=\"ln \"/><polygon points=\"780,70 771,74.5 771,65.5\" class=\"ah \"/><rect x=\"780\" y=\"40\" width=\"140\" height=\"60\" rx=\"10\" class=\"bx good\"/><text x=\"850\" y=\"65.5\" class=\"t\" text-anchor=\"middle\">Your service</text><text x=\"850\" y=\"82.5\" class=\"s\" text-anchor=\"middle\">kafka.send(...)</text><text x=\"560\" y=\"182\" class=\"h\" text-anchor=\"middle\">CONSUMER SIDE</text><rect x=\"410\" y=\"200\" width=\"150\" height=\"60\" rx=\"10\" class=\"bx \"/><text x=\"485\" y=\"225.5\" class=\"t\" text-anchor=\"middle\">ConsumerFactory</text><text x=\"485\" y=\"242.5\" class=\"s\" text-anchor=\"middle\">new consumer / thread</text><path d=\"M560 230 L600 230\" class=\"ln \"/><polygon points=\"600,230 591,234.5 591,225.5\" class=\"ah \"/><rect x=\"600\" y=\"200\" width=\"140\" height=\"60\" rx=\"10\" class=\"bx acc\"/><text x=\"670\" y=\"225.5\" class=\"t\" text-anchor=\"middle\">ContainerFactory</text><text x=\"670\" y=\"242.5\" class=\"s\" text-anchor=\"middle\">concurrency, ackMode</text><path d=\"M740 230 L780 230\" class=\"ln \"/><polygon points=\"780,230 771,234.5 771,225.5\" class=\"ah \"/><rect x=\"780\" y=\"200\" width=\"140\" height=\"60\" rx=\"10\" class=\"bx good\"/><text x=\"850\" y=\"225.5\" class=\"t\" text-anchor=\"middle\">Listener container</text><text x=\"850\" y=\"242.5\" class=\"s\" text-anchor=\"middle\">→ @KafkaListener</text><text x=\"470\" y=\"290\" class=\"s\" text-anchor=\"middle\">Aap sirf yml + @KafkaListener + KafkaTemplate likhte ho; beech ka sab Spring Boot bana deta hai</text></svg>",
+     "cap": "Spring Boot auto-configuration: yml se factories, factories se KafkaTemplate aur listener containers"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Step 1: Kafka locally chalao (Docker, KRaft mode)",
+     "tag": "VERY HIGH",
+     "id": "p19-s5-m5"
+    },
+    {
+     "t": "p",
+     "x": "Development ke liye ek single-node Kafka Docker mein chalao. KRaft mode hai, to ZooKeeper nahi chahiye. Saath mein \u0002Kafka UI\u0002 taaki browser mein topics, messages aur consumer lag dikh sakein."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0001ADVERTISED_LISTENERS\u0001 woh address hai jo broker clients ko batata hai. Galat ho to app connect hoke bhi \"connection refused\" deti hai: sabse common setup bug.",
+      "Production mein: managed Kafka (AWS MSK, Confluent Cloud) ya 3+ brokers, RF 3."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "docker-compose.yml",
+     "x": "# docker-compose.yml\nservices:\n  kafka:\n    image: apache/kafka:3.8.0\n    ports: [\"9092:9092\"]\n    environment:\n      KAFKA_NODE_ID: 1\n      KAFKA_PROCESS_ROLES: broker,controller              # KRaft: same node is broker + controller\n      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093\n      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092\n      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER\n      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT\n      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093\n      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1          # single node: RF 1 (production: 3)\n      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1\n      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1\n\n  kafka-ui:\n    image: provectuslabs/kafka-ui:latest\n    ports: [\"8090:8080\"]\n    environment:\n      KAFKA_CLUSTERS_0_NAME: local\n      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092\n    depends_on: [kafka]\n\n# docker compose up -d   ->  Kafka on localhost:9092, UI on http://localhost:8090",
+     "id": "p19-s5-c8"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Step 2: dependency add karo",
+     "tag": "VERY HIGH",
+     "id": "p19-s5-m9"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Bas itna. \u0001spring-kafka\u0001 aate hi \u0001KafkaAutoConfiguration\u0001 active ho jaata hai (classpath pe \u0001KafkaTemplate\u0001 mila).",
+      "Version Spring Boot parent manage karta hai: alag se mat likho, warna mismatch hoga."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "pom.xml",
+     "x": "<!-- pom.xml: version comes from the Spring Boot parent -->\n<dependency>\n    <groupId>org.springframework.kafka</groupId>\n    <artifactId>spring-kafka</artifactId>\n</dependency>\n<dependency>\n    <groupId>org.springframework.kafka</groupId>\n    <artifactId>spring-kafka-test</artifactId>\n    <scope>test</scope>\n</dependency>",
+     "id": "p19-s5-c11"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Step 3: application.yml (producer + consumer config)",
+     "tag": "VERY HIGH",
+     "id": "p19-s5-m12"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Setting",
+       "Kyun"
+      ],
+      [
+       "JsonSerializer / JsonDeserializer",
+       "Java object ↔ JSON bytes apne aap"
+      ],
+      [
+       "ErrorHandlingDeserializer",
+       "Toota JSON consumer ko atkaata nahi (poison pill → DLT)"
+      ],
+      [
+       "acks=all + idempotence",
+       "Message lost ya duplicate nahi"
+      ],
+      [
+       "add.type.headers=false + default.type",
+       "Producer ki Java class ka naam consumer pe depend nahi karta"
+      ],
+      [
+       "trusted.packages",
+       "Security: sirf apne packages ki classes deserialize ho"
+      ],
+      [
+       "ack-mode record",
+       "Har record ke success ke baad commit: kam duplicates"
+      ],
+      [
+       "concurrency 3",
+       "3 threads = 3 consumers is app instance mein"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "application.yml",
+     "x": "spring:\n  application:\n    name: order-service\n  kafka:\n    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}\n\n    producer:                                   # used by KafkaTemplate\n      key-serializer: org.apache.kafka.common.serialization.StringSerializer\n      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer\n      acks: all                                 # durability\n      retries: 2147483647\n      properties:\n        enable.idempotence: true                # no duplicates on retry\n        linger.ms: 10                           # small wait -> better batches\n        delivery.timeout.ms: 120000\n        spring.json.add.type.headers: false     # consumer decides the type\n\n    consumer:                                   # used by @KafkaListener (in notification-service)\n      group-id: notification-service\n      auto-offset-reset: earliest\n      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer\n      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer\n      properties:\n        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer\n        spring.json.value.default.type: com.shop.events.OrderCreatedEvent\n        spring.json.trusted.packages: \"com.shop.events\"\n        partition.assignment.strategy: org.apache.kafka.clients.consumer.CooperativeStickyAssignor\n\n    listener:\n      ack-mode: record                          # commit after each record succeeds\n      concurrency: 3                            # 3 consumer threads (<= partitions)",
+     "id": "p19-s5-c14"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Step 4: topic banao (NewTopic bean) aur event class",
+     "tag": "VERY HIGH",
+     "id": "p19-s5-m15"
+    },
+    {
+     "t": "p",
+     "x": "Topic ko code se declare karo: Boot ka \u0001KafkaAdmin\u0001 startup pe check karta hai aur topic na ho to bana deta hai (ho to kuch nahi karta). Event ek simple immutable \u0002record\u0002 hai, jo dono services ke paas same shape mein ho (shared module ya copy)."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "DLT ke partitions main topic jitne rakho: \u0001DeadLetterPublishingRecoverer\u0001 default mein \u0002same partition number\u0002 pe bhejta hai.",
+      "Production mein aksar topics platform team / Terraform banati hai aur \u0001auto.create.topics.enable=false\u0001 hota hai. Tab NewTopic bean sirf local / dev ke liye."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "KafkaTopicConfig.java",
+     "x": "@Configuration\npublic class KafkaTopicConfig {\n    public static final String ORDER_EVENTS = \"order-events\";\n\n    @Bean\n    NewTopic orderEvents() {\n        return TopicBuilder.name(ORDER_EVENTS)\n                .partitions(3)                 // max 3 consumers in parallel per group\n                .replicas(1)                   // local; production: 3\n                .config(TopicConfig.RETENTION_MS_CONFIG, String.valueOf(Duration.ofDays(7).toMillis()))\n                .build();\n    }\n\n    @Bean\n    NewTopic orderEventsDlt() {\n        return TopicBuilder.name(ORDER_EVENTS + \".DLT\").partitions(3).replicas(1).build();\n    }\n}",
+     "id": "p19-s5-c18"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "OrderCreatedEvent.java",
+     "x": "package com.shop.events;\n\npublic record OrderCreatedEvent(\n        String eventId,          // unique: consumer uses it to drop duplicates\n        String orderId,          // also the Kafka key -> ordering per order\n        long customerId,\n        BigDecimal amount,\n        Instant createdAt) {\n\n    public static OrderCreatedEvent of(Order o) {\n        return new OrderCreatedEvent(UUID.randomUUID().toString(), o.getId(), o.getCustomerId(),\n                                     o.getAmount(), Instant.now());\n    }\n}",
+     "id": "p19-s5-c19"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Step 5: producer: controller → service → KafkaTemplate",
+     "tag": "VERY HIGH",
+     "id": "p19-s5-m20"
+    },
+    {
+     "t": "p",
+     "x": "Upar ki picture code ka flow hai: controller service ko bulata hai, service DB mein save karti hai aur \u0001KafkaTemplate.send()\u0001 karti hai. \u0001send()\u0001 \u0002turant\u0002 \u0001CompletableFuture\u0001 deta hai, isliye client ko jawab Kafka ka wait kiye bina mil jaata hai. Asli network send background thread karta hai."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 980 660\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"490\" y=\"20\" class=\"h\" text-anchor=\"middle\">POST /api/orders: start se end tak</text><line x1=\"85\" y1=\"84\" x2=\"85\" y2=\"650\" class=\"ln life\"/><rect x=\"10\" y=\"34\" width=\"150\" height=\"50\" rx=\"10\" class=\"bx acc\"/><text x=\"85\" y=\"63\" class=\"t\" text-anchor=\"middle\">Client</text><line x1=\"247\" y1=\"84\" x2=\"247\" y2=\"650\" class=\"ln life\"/><rect x=\"172\" y=\"34\" width=\"150\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"247\" y=\"63\" class=\"t\" text-anchor=\"middle\">OrderController</text><line x1=\"409\" y1=\"84\" x2=\"409\" y2=\"650\" class=\"ln life\"/><rect x=\"334\" y=\"34\" width=\"150\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"409\" y=\"63\" class=\"t\" text-anchor=\"middle\">OrderService</text><line x1=\"571\" y1=\"84\" x2=\"571\" y2=\"650\" class=\"ln life\"/><rect x=\"496\" y=\"34\" width=\"150\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"571\" y=\"54.5\" class=\"t\" text-anchor=\"middle\">KafkaTemplate</text><text x=\"571\" y=\"71.5\" class=\"s\" text-anchor=\"middle\">(producer)</text><line x1=\"733\" y1=\"84\" x2=\"733\" y2=\"650\" class=\"ln life\"/><rect x=\"658\" y=\"34\" width=\"150\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"733\" y=\"63\" class=\"t\" text-anchor=\"middle\">Kafka broker</text><line x1=\"895\" y1=\"84\" x2=\"895\" y2=\"650\" class=\"ln life\"/><rect x=\"820\" y=\"34\" width=\"150\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"895\" y=\"54.5\" class=\"t\" text-anchor=\"middle\">@KafkaListener</text><text x=\"895\" y=\"71.5\" class=\"s\" text-anchor=\"middle\">(consumer app)</text><path d=\"M85 118 L247 118\" class=\"ln \"/><polygon points=\"247,118 238,122.5 238,113.5\" class=\"ah \"/><text x=\"166\" y=\"111\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">1</tspan>  POST /api/orders</text><text x=\"166\" y=\"134\" class=\"m\" text-anchor=\"middle\">{ \"customerId\": 7, \"amount\": 499 }</text><path d=\"M247 170 L409 170\" class=\"ln \"/><polygon points=\"409,170 400,174.5 400,165.5\" class=\"ah \"/><text x=\"328\" y=\"163\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">2</tspan>  placeOrder(req)</text><path d=\"M409 202 L443 202 L443 218 L413 218\" class=\"ln \"/><polygon points=\"413,218 422,213.5 422,222.5\" class=\"ah \"/><text x=\"453\" y=\"214\" class=\"s\" text-anchor=\"start\"><tspan class=\"h\">3</tspan>  orderRepo.save(order)</text><text x=\"453\" y=\"229\" class=\"m\" text-anchor=\"start\">DB transaction</text><path d=\"M409 262 L571 262\" class=\"ln \"/><polygon points=\"571,262 562,266.5 562,257.5\" class=\"ah \"/><text x=\"490\" y=\"255\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">4</tspan>  send(\"order-events\", orderId, event)</text><path d=\"M571 300 L409 300\" class=\"ln good\" stroke-dasharray=\"6 4\"/><polygon points=\"409,300 418,295.5 418,304.5\" class=\"ah good\"/><text x=\"490\" y=\"293\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">5</tspan>  CompletableFuture (turant)</text><path d=\"M247 338 L85 338\" class=\"ln good\" stroke-dasharray=\"6 4\"/><polygon points=\"85,338 94,333.5 94,342.5\" class=\"ah good\"/><text x=\"166\" y=\"331\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">6</tspan>  201 Created { orderId }</text><rect x=\"501\" y=\"360\" width=\"302\" height=\"29\" rx=\"6\" class=\"bx dash\"/><text x=\"652\" y=\"378.5\" class=\"s\" text-anchor=\"middle\">Background sender thread: batch (linger.ms) → compress → send</text><path d=\"M571 423 L733 423\" class=\"ln \"/><polygon points=\"733,423 724,427.5 724,418.5\" class=\"ah \"/><text x=\"652\" y=\"416\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">7</tspan>  ProduceRequest (acks=all)</text><path d=\"M733 461 L571 461\" class=\"ln good\" stroke-dasharray=\"6 4\"/><polygon points=\"571,461 580,456.5 580,465.5\" class=\"ah good\"/><text x=\"652\" y=\"454\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">8</tspan>  ack: partition 2, offset 1042</text><path d=\"M895 499 L733 499\" class=\"ln \"/><polygon points=\"733,499 742,494.5 742,503.5\" class=\"ah \"/><text x=\"814\" y=\"492\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">9</tspan>  poll()</text><path d=\"M733 537 L895 537\" class=\"ln good\" stroke-dasharray=\"6 4\"/><polygon points=\"895,537 886,541.5 886,532.5\" class=\"ah good\"/><text x=\"814\" y=\"530\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">10</tspan>  records [OrderCreatedEvent]</text><rect x=\"501\" y=\"559\" width=\"464\" height=\"29\" rx=\"6\" class=\"bx good\"/><text x=\"733\" y=\"577.5\" class=\"s\" text-anchor=\"middle\">onOrderCreated(event): dedupe (eventId) + send email</text><path d=\"M895 622 L733 622\" class=\"ln \"/><polygon points=\"733,622 742,617.5 742,626.5\" class=\"ah \"/><text x=\"814\" y=\"615\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">11</tspan>  commit offset 1043</text></svg>",
+     "cap": "Client ko jawab Kafka ack ka wait kiye bina milta hai; consumer alag app mein apni speed se process karta hai"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Key = orderId:\u0002 ek order ke saare events same partition mein, sahi order mein.",
+      "Publisher alag class mein: service clean rehti hai aur test mein mock karna aasaan.",
+      "\u0002Dhyan:\u0002 yahan DB save aur Kafka send do alag systems hain. DB rollback ho sakta hai event jaane ke baad, ya event fail ho DB save ke baad. Critical flow ke liye \u0002transactional outbox\u0002 (scenarios section) use karo; yeh simple version hai."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "OrderController.java",
+     "x": "@RestController\n@RequestMapping(\"/api/orders\")\n@RequiredArgsConstructor\npublic class OrderController {\n    private final OrderService orderService;\n\n    @PostMapping\n    public ResponseEntity<Map<String, String>> create(@Valid @RequestBody CreateOrderRequest req) {\n        Order order = orderService.placeOrder(req);\n        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(\"orderId\", order.getId()));\n    }\n}",
+     "id": "p19-s5-c24"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "OrderService.java",
+     "x": "@Service\n@RequiredArgsConstructor\n@Slf4j\npublic class OrderService {\n    private final OrderRepository orderRepo;\n    private final OrderEventPublisher publisher;\n\n    @Transactional\n    public Order placeOrder(CreateOrderRequest req) {\n        Order order = orderRepo.save(Order.create(req.customerId(), req.amount()));\n        publisher.orderCreated(OrderCreatedEvent.of(order));\n        return order;\n    }\n}",
+     "id": "p19-s5-c25"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "OrderEventPublisher.java",
+     "x": "@Component\n@RequiredArgsConstructor\n@Slf4j\npublic class OrderEventPublisher {\n    private final KafkaTemplate<String, OrderCreatedEvent> kafka;\n\n    public void orderCreated(OrderCreatedEvent e) {\n        kafka.send(KafkaTopicConfig.ORDER_EVENTS, e.orderId(), e)        // topic, KEY, value\n             .whenComplete((result, ex) -> {\n                 if (ex == null) {\n                     RecordMetadata m = result.getRecordMetadata();\n                     log.info(\"order {} -> {}-{} @offset {}\", e.orderId(), m.topic(), m.partition(), m.offset());\n                 } else {\n                     log.error(\"order {} event NOT sent\", e.orderId(), ex);   // alert / save for re-send\n                 }\n             });\n    }\n}",
+     "id": "p19-s5-c26"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Step 6: consumer: @KafkaListener (notification-service)",
+     "tag": "VERY HIGH",
+     "id": "p19-s5-m27"
+    },
+    {
+     "t": "p",
+     "x": "Consumer app mein ek \u0001@KafkaListener\u0001 method likhte ho. Picture dikhati hai ki peeche kya hota hai: \u0001concurrency = 3\u0001 se 3 threads, har thread ka apna \u0001KafkaConsumer\u0001 aur poll loop. Method normal return hua to offset commit, exception aayi to error handler."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 940 280\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"30\" width=\"640\" height=\"220\" rx=\"14\" class=\"bx dash\"/><text x=\"340\" y=\"52\" class=\"h\" text-anchor=\"middle\">ConcurrentMessageListenerContainer (concurrency = 3)</text><rect x=\"40\" y=\"70\" width=\"190\" height=\"95\" rx=\"10\" class=\"bx teal\"/><text x=\"135\" y=\"104.5\" class=\"t\" text-anchor=\"middle\">Thread 1</text><text x=\"135\" y=\"121.5\" class=\"s\" text-anchor=\"middle\">KafkaConsumer</text><text x=\"135\" y=\"138.5\" class=\"s\" text-anchor=\"middle\">P0, P1</text><rect x=\"245\" y=\"70\" width=\"190\" height=\"95\" rx=\"10\" class=\"bx teal\"/><text x=\"340\" y=\"104.5\" class=\"t\" text-anchor=\"middle\">Thread 2</text><text x=\"340\" y=\"121.5\" class=\"s\" text-anchor=\"middle\">KafkaConsumer</text><text x=\"340\" y=\"138.5\" class=\"s\" text-anchor=\"middle\">P2, P3</text><rect x=\"450\" y=\"70\" width=\"190\" height=\"95\" rx=\"10\" class=\"bx teal\"/><text x=\"545\" y=\"104.5\" class=\"t\" text-anchor=\"middle\">Thread 3</text><text x=\"545\" y=\"121.5\" class=\"s\" text-anchor=\"middle\">KafkaConsumer</text><text x=\"545\" y=\"138.5\" class=\"s\" text-anchor=\"middle\">P4, P5</text><rect x=\"40\" y=\"185\" width=\"600\" height=\"50\" rx=\"10\" class=\"bx acc\"/><text x=\"340\" y=\"205.5\" class=\"t\" text-anchor=\"middle\">Loop: poll() → deserialize → @KafkaListener method</text><text x=\"340\" y=\"222.5\" class=\"s\" text-anchor=\"middle\">success → commit (AckMode)  ·  exception → error handler</text><path d=\"M640 200 L700 95\" class=\"ln good\"/><polygon points=\"700,95 699.4,105 691.6,100.6\" class=\"ah good\"/><path d=\"M640 215 L700 160\" class=\"ln bad\"/><polygon points=\"700,160 696.4,169.4 690.3,162.8\" class=\"ah bad\"/><rect x=\"700\" y=\"70\" width=\"220\" height=\"50\" rx=\"10\" class=\"bx good\"/><text x=\"810\" y=\"90.5\" class=\"t\" text-anchor=\"middle\">Return normally</text><text x=\"810\" y=\"107.5\" class=\"s\" text-anchor=\"middle\">→ offset commit</text><rect x=\"700\" y=\"135\" width=\"220\" height=\"50\" rx=\"10\" class=\"bx bad\"/><text x=\"810\" y=\"155.5\" class=\"t\" text-anchor=\"middle\">Exception throw</text><text x=\"810\" y=\"172.5\" class=\"s\" text-anchor=\"middle\">→ DefaultErrorHandler</text><rect x=\"700\" y=\"205\" width=\"220\" height=\"40\" rx=\"10\" class=\"bx bad\"/><text x=\"810\" y=\"229\" class=\"t\" text-anchor=\"middle\">retry (backoff) → DLT</text><path d=\"M810 185 L810 205\" class=\"ln bad\"/><polygon points=\"810,205 805.5,196 814.5,196\" class=\"ah bad\"/></svg>",
+     "cap": "@KafkaListener ke peeche: har thread ka apna KafkaConsumer aur poll loop; aap sirf method likhte ho"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Idempotent:\u0002 \u0001eventId\u0001 pehle \u0001processed_events\u0001 mein insert. Duplicate (retry / rebalance) aaya to skip. Kafka at-least-once hai, yeh line zaroor bolo.",
+      "Exception throw karo, khud catch karke chup mat raho: tabhi error handler retry / DLT karega.",
+      "\u0001id = \"orderListener\"\u0001 se baad mein container ko pause / resume kar sakte ho (\u0001KafkaListenerEndpointRegistry\u0001)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "OrderEventsListener.java",
+     "x": "@Component\n@RequiredArgsConstructor\n@Slf4j\npublic class OrderEventsListener {\n    private final ProcessedEventRepository processed;\n    private final EmailService email;\n\n    @KafkaListener(id = \"orderListener\", topics = KafkaTopicConfig.ORDER_EVENTS, groupId = \"notification-service\")\n    @Transactional\n    public void onOrderCreated(@Payload OrderCreatedEvent e,\n                               @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,\n                               @Header(KafkaHeaders.OFFSET) long offset) {\n        log.info(\"got order {} from partition {} offset {}\", e.orderId(), partition, offset);\n\n        if (!processed.markIfNew(e.eventId())) {             // INSERT ... ON CONFLICT DO NOTHING\n            log.info(\"duplicate event {} skipped\", e.eventId());\n            return;\n        }\n        email.sendOrderConfirmation(e.customerId(), e.orderId(), e.amount());   // may throw -> retry\n    }\n}",
+     "id": "p19-s5-c31"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Step 7: error handling: retry + DLT config",
+     "tag": "VERY HIGH",
+     "id": "p19-s5-m32"
+    },
+    {
+     "t": "p",
+     "x": "Bina config ke failed message 10 baar turant try hoke \u0002skip\u0002 ho jaata hai (lost!). Ek \u0001DefaultErrorHandler\u0001 bean do: backoff ke saath retry, phir DLT. Spring Boot yeh bean apne aap listener container factory mein laga deta hai. Non-blocking chahiye to \u0001@RetryableTopic\u0001 (picture wala flow, error handling section mein detail)."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 230\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"70\" width=\"130\" height=\"60\" rx=\"10\" class=\"bx acc\"/><text x=\"85\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">orders</text><text x=\"85\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">main topic</text><path d=\"M150 100 L190 100\" class=\"ln \"/><polygon points=\"190,100 181,104.5 181,95.5\" class=\"ah \"/><rect x=\"190\" y=\"70\" width=\"130\" height=\"60\" rx=\"10\" class=\"bx bad\"/><text x=\"255\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">@KafkaListener</text><text x=\"255\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">fail ✗</text><path d=\"M320 100 L360 100\" class=\"ln \"/><polygon points=\"360,100 351,104.5 351,95.5\" class=\"ah \"/><rect x=\"360\" y=\"70\" width=\"120\" height=\"60\" rx=\"10\" class=\"bx \"/><text x=\"420\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">orders-retry-0</text><text x=\"420\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">1s baad</text><path d=\"M480 100 L520 100\" class=\"ln \"/><polygon points=\"520,100 511,104.5 511,95.5\" class=\"ah \"/><rect x=\"520\" y=\"70\" width=\"120\" height=\"60\" rx=\"10\" class=\"bx \"/><text x=\"580\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">orders-retry-1</text><text x=\"580\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">2s baad</text><path d=\"M640 100 L680 100\" class=\"ln \"/><polygon points=\"680,100 671,104.5 671,95.5\" class=\"ah \"/><rect x=\"680\" y=\"70\" width=\"100\" height=\"60\" rx=\"10\" class=\"bx bad\"/><text x=\"730\" y=\"104\" class=\"t\" text-anchor=\"middle\">orders-dlt</text><path d=\"M780 100 L810 100\" class=\"ln \"/><polygon points=\"810,100 801,104.5 801,95.5\" class=\"ah \"/><rect x=\"810\" y=\"70\" width=\"100\" height=\"60\" rx=\"10\" class=\"bx good\"/><text x=\"860\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">@DltHandler</text><text x=\"860\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">alert / save</text><path d=\"M420 130 L420 175 L255 175 L255 130\" class=\"ln good\"/><polygon points=\"255,130 259.5,139 250.5,139\" class=\"ah good\"/><text x=\"340\" y=\"168\" class=\"gd\" text-anchor=\"middle\">success → done</text><text x=\"460\" y=\"215\" class=\"s\" text-anchor=\"middle\">Non-blocking retry: main partition aage chalti rehti hai; fail message alag retry topics mein delay ke saath</text></svg>",
+     "cap": "@RetryableTopic: main topic → retry topics (backoff) → DLT → @DltHandler"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Deserialization errors (\u0001ErrorHandlingDeserializer\u0001 se) by default not-retryable hain: seedha DLT.",
+      "Retries ka total time \u0001max.poll.interval.ms\u0001 (5 min) se kam rakho, warna rebalance."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "KafkaErrorConfig.java + DLT listener",
+     "x": "@Configuration\npublic class KafkaErrorConfig {\n\n    @Bean\n    DefaultErrorHandler errorHandler(KafkaTemplate<Object, Object> template) {\n        var recoverer = new DeadLetterPublishingRecoverer(template);        // -> order-events.DLT, same partition\n        var backoff = new ExponentialBackOffWithMaxRetries(3);              // 1s, 2s, 4s\n        backoff.setInitialInterval(1_000);\n        backoff.setMultiplier(2.0);\n        var handler = new DefaultErrorHandler(recoverer, backoff);\n        handler.addNotRetryableExceptions(IllegalArgumentException.class);  // bad data: straight to DLT\n        return handler;\n    }\n}\n\n@Component\n@Slf4j\nclass OrderDltListener {\n    @KafkaListener(topics = \"order-events.DLT\", groupId = \"notification-dlt\")\n    void onDlt(OrderCreatedEvent e,\n               @Header(KafkaHeaders.DLT_EXCEPTION_MESSAGE) String error,\n               @Header(KafkaHeaders.DLT_ORIGINAL_OFFSET) long originalOffset) {\n        log.error(\"order {} failed for good (offset {}): {}\", e.orderId(), originalOffset, error);\n        // save to failed_events table + alert; replay after the fix\n    }\n}",
+     "id": "p19-s5-c36"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Step 8: run karke check karo",
+     "tag": "VERY HIGH",
+     "id": "p19-s5-m37"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Kafka UI (\u0001localhost:8090\u0001) mein topic ke messages, partitions aur consumer group ka lag dikhta hai.",
+      "Failure test: EmailService mein exception daalo → logs mein 3 retries → message \u0001order-events.DLT\u0001 mein.",
+      "Integration test: \u0001@EmbeddedKafka\u0001 ya Testcontainers (error handling section)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Run and verify",
+     "x": "# 1. start Kafka, then both apps\ndocker compose up -d\n./mvnw spring-boot:run                 # order-service on :8080 (and notification-service on :8081)\n\n# 2. create an order\ncurl -X POST localhost:8080/api/orders -H \"Content-Type: application/json\" \\\n     -d '{\"customerId\": 7, \"amount\": 499}'\n# {\"orderId\":\"o-1f3c...\"}\n\n# 3. order-service log\n#   order o-1f3c... -> order-events-2 @offset 0\n# 4. notification-service log\n#   got order o-1f3c... from partition 2 offset 0\n\n# 5. see the raw message and the consumer group\ndocker exec -it <kafka-container> /opt/kafka/bin/kafka-console-consumer.sh \\\n    --bootstrap-server localhost:9092 --topic order-events --from-beginning --property print.key=true\ndocker exec -it <kafka-container> /opt/kafka/bin/kafka-consumer-groups.sh \\\n    --bootstrap-server localhost:9092 --describe --group notification-service\n# GROUP                 TOPIC         PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG\n# notification-service  order-events  2          1               1               0",
+     "id": "p19-s5-c39"
+    },
+    {
+     "t": "sub",
+     "x": "Interview-ready answer: \"How did you integrate Kafka with Spring Boot?\""
+    },
+    {
+     "t": "ol",
+     "items": [
+      "\u0002Dependency:\u0002 \u0001spring-kafka\u0001 add kiya; Spring Boot auto-configuration \u0001application.yml\u0001 se ProducerFactory, KafkaTemplate, ConsumerFactory aur listener container factory bana deta hai.",
+      "\u0002Config:\u0002 bootstrap servers env variable se; producer pe JsonSerializer, \u0001acks=all\u0001, idempotence, thoda \u0001linger.ms\u0001; consumer pe group id, \u0001ErrorHandlingDeserializer\u0001 + JsonDeserializer, trusted packages, \u0001auto-offset-reset=earliest\u0001, cooperative sticky assignor.",
+      "\u0002Topics:\u0002 \u0001NewTopic\u0001 beans (local) ya platform team / Terraform (prod); partitions expected consumers ke hisaab se, DLT bhi same partitions.",
+      "\u0002Producer:\u0002 service DB mein save karke \u0001KafkaTemplate.send(topic, key, event)\u0001; key = business id (orderId) taaki ordering bani rahe; \u0001whenComplete\u0001 mein failure log + alert; critical events ke liye outbox.",
+      "\u0002Consumer:\u0002 \u0001@KafkaListener\u0001 with concurrency (partitions tak), AckMode RECORD, aur idempotent processing (\u0001eventId\u0001 ko processed_events table mein).",
+      "\u0002Errors:\u0002 \u0001DefaultErrorHandler\u0001 with exponential backoff aur \u0001DeadLetterPublishingRecoverer\u0001; bad data not-retryable; DLT listener alert karta hai aur fix ke baad replay.",
+      "\u0002Testing aur monitoring:\u0002 \u0001@EmbeddedKafka\u0001 / Testcontainers integration tests; production mein consumer lag aur DLT count pe alerts."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"spring-kafka add karke yml mein producer aur consumer config kiya: JSON serializers, acks all, idempotence, ErrorHandlingDeserializer. Producer side service order save karke KafkaTemplate se orderId key ke saath event bhejti hai aur callback mein failure handle karti hai. Consumer side @KafkaListener concurrency 3 ke saath, eventId se idempotent processing, aur DefaultErrorHandler se exponential backoff retry phir DLT. Tests @EmbeddedKafka se, aur production mein lag aur DLT pe monitoring.\""
+    }
+   ]
+  },
+  {
+   "title": "Spring Boot: KafkaTemplate, factories, keys aur headers",
+   "id": "p19-s6",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Spring Boot mein Kafka \u0001spring-kafka\u0001 dependency se aata hai. Boot auto-configuration \u0001application.yml\u0001 padh ke \u0002ProducerFactory, KafkaTemplate, ConsumerFactory aur listener container factory\u0002 bana deta hai. Poora setup (yml, topics, producer, consumer) pichle section mein step by step hai; yahan KafkaTemplate ke interview sawaal."
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is KafkaTemplate, and is send() synchronous or asynchronous?",
+     "tag": "VERY HIGH",
+     "id": "p19-s6-m1"
+    },
+    {
+     "t": "p",
+     "x": "\u0002\u0001KafkaTemplate<K, V>\u0001\u0002 Spring ka wrapper hai \u0001KafkaProducer\u0001 ke upar (jaise \u0001JdbcTemplate\u0001 JDBC ke upar). Yeh \u0001ProducerFactory\u0001 se producer leta hai (ek shared, thread-safe producer), serialization, transactions aur Spring ke saath integration sambhalta hai."
+    },
+    {
+     "t": "p",
+     "x": "\u0002\u0001send()\u0001 asynchronous hai.\u0002 Yeh turant \u0001CompletableFuture<SendResult<K, V>>\u0001 return karta hai (Spring Kafka 3.0+; pehle \u0001ListenableFuture\u0001). Message pehle producer ke buffer mein jaata hai, batch mein background thread bhejta hai. Result mein \u0001RecordMetadata\u0001 (partition, offset) milta hai."
+    },
+    {
+     "t": "p",
+     "x": "Sync chahiye to \u0001.get(10, TimeUnit.SECONDS)\u0001: thread block hoga jab tak ack na aaye. Isse throughput bahut girta hai (har message ka round-trip), isliye sirf zarurat pe."
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "KafkaTemplate: async with callback, and blocking",
+     "x": "@Service\n@RequiredArgsConstructor\npublic class OrderEventPublisher {\n    private final KafkaTemplate<String, OrderEvent> kafka;\n\n    public void publish(OrderEvent e) {\n        kafka.send(\"order-events\", e.orderId(), e)          // key = orderId -> ordering per order\n             .whenComplete((res, ex) -> {\n                 if (ex == null)\n                     log.info(\"sent {} to {}-{}@{}\", e.orderId(), res.getRecordMetadata().topic(),\n                              res.getRecordMetadata().partition(), res.getRecordMetadata().offset());\n                 else\n                     log.error(\"send failed for {}\", e.orderId(), ex);   // see next question\n             });\n    }\n\n    public void publishAndWait(OrderEvent e) throws Exception {\n        kafka.send(\"order-events\", e.orderId(), e).get(10, TimeUnit.SECONDS);   // blocking\n    }\n}",
+     "id": "p19-s6-c5"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"KafkaTemplate KafkaProducer ka Spring wrapper hai jo ProducerFactory se shared producer leta hai. send asynchronous hai: CompletableFuture of SendResult return karta hai, jisme partition aur offset milta hai; whenComplete mein success ya failure handle karte hain. Sync chahiye to get with timeout, par usse throughput girta hai.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do you handle send failures?",
+     "tag": "VERY HIGH",
+     "id": "p19-s6-m7"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Pehle Kafka ko retry karne do:\u0002 idempotence + \u0001delivery.timeout.ms\u0001 (2 min) ke andar retriable errors apne aap retry hote hain. Aapko sirf \u0002final failure\u0002 handle karna hai.",
+      "\u0002Callback mein handle karo:\u0002 \u0001whenComplete((res, ex) -> ...)\u0001: log with key, metric / alert, aur message ko safe jagah rakho.",
+      "\u0002Important events (payments, orders): transactional outbox.\u0002 Event pehle DB ki outbox table mein (business data ke saath same transaction), phir relay Kafka mein bhejta hai aur success pe mark karta hai. Kafka down ho to bhi event DB mein safe. (Section 9 mein detail.)",
+      "\u0002Sync request mein turant jawab chahiye\u0002 (jaise API ko batana ki event gaya ya nahi): \u0001send().get(timeout)\u0001 aur exception pe 503 / retry-later.",
+      "\u0002\u0001ProducerListener\u0001\u0002 register karke sab failures ek jagah log kar sakte ho.",
+      "Non-retriable errors pe (serialization, \u0001RecordTooLargeException\u0001) retry bekaar hai: fix data / config.",
+      "\u0002Kabhi mat karo:\u0002 exception ko silently ignore, ya \u0001send()\u0001 ke baad maan lena ki message chala gaya."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Final failure: metric + log + save for re-send",
+     "x": "kafka.send(\"payout-events\", payoutId, event).whenComplete((res, ex) -> {\n    if (ex != null) {\n        meter.counter(\"kafka.send.failed\", \"topic\", \"payout-events\").increment();\n        log.error(\"payout event {} not sent\", payoutId, ex);\n        failedEventRepo.save(new FailedEvent(payoutId, \"payout-events\", toJson(event)));  // scheduler re-sends\n    }\n});",
+     "id": "p19-s6-c9"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Retriable errors Kafka khud delivery timeout tak retry karta hai. Final failure callback mein aati hai, wahan log, metric aur alert, aur event ko DB mein save karte hain taaki scheduler dobara bheje. Critical events ke liye transactional outbox use karte hain taaki DB aur Kafka kabhi out of sync na hon.\""
+    },
+    {
+     "t": "method",
+     "name": "How do you send a key and headers?",
+     "tag": "SPRING",
+     "id": "p19-s6-m11"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Key\u0002 se partition (aur ordering) decide hoti hai: business id do (orderId, userId, tenantId).",
+      "\u0002Headers\u0002 metadata ke liye: eventType, traceId / correlationId (distributed tracing), schemaVersion, source service, tenantId. Payload ko chhue bina routing / filtering.",
+      "Spring JsonSerializer apne aap \u0001__TypeId__\u0001 header daalta hai (type info). Different language consumers hon to \u0001spring.json.add.type.headers=false\u0001 aur consumer pe default type."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Key and headers: three ways to send, one way to read",
+     "x": "// 1. key: second argument\nkafka.send(\"order-events\", order.getId(), event);\n\n// 2. key + headers with ProducerRecord\nProducerRecord<String, OrderEvent> rec = new ProducerRecord<>(\"order-events\", order.getId(), event);\nrec.headers().add(\"eventType\", \"ORDER_PAID\".getBytes(StandardCharsets.UTF_8));\nrec.headers().add(\"traceId\", MDC.get(\"traceId\").getBytes(StandardCharsets.UTF_8));\nrec.headers().add(\"schemaVersion\", \"2\".getBytes(StandardCharsets.UTF_8));\nkafka.send(rec);\n\n// 3. Spring Message API\nMessage<OrderEvent> msg = MessageBuilder.withPayload(event)\n        .setHeader(KafkaHeaders.TOPIC, \"order-events\")\n        .setHeader(KafkaHeaders.KEY, order.getId())\n        .setHeader(\"eventType\", \"ORDER_PAID\")\n        .build();\nkafka.send(msg);\n\n// reading them\n@KafkaListener(topics = \"order-events\")\nvoid on(@Payload OrderEvent e, @Header(KafkaHeaders.RECEIVED_KEY) String key,\n        @Header(\"eventType\") String type, @Header(KafkaHeaders.OFFSET) long offset) { ... }",
+     "id": "p19-s6-c13"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Key send ka doosra argument hai ya ProducerRecord mein deta hoon; woh partition aur ordering decide karti hai, isliye business id jaise orderId. Headers ProducerRecord.headers().add ya MessageBuilder se: eventType, traceId, schemaVersion jaisa metadata. Consumer pe @Header se padhte hain.\""
+    },
+    {
+     "t": "method",
+     "name": "What are ProducerFactory and ConsumerFactory?",
+     "tag": "SPRING",
+     "id": "p19-s6-m15"
+    },
+    {
+     "t": "p",
+     "x": "\u0002\u0001ProducerFactory\u0001\u0002 (\u0001DefaultKafkaProducerFactory\u0001): producer configs rakhta hai aur \u0001KafkaProducer\u0001 instances banata hai. Default mein \u0002ek shared producer\u0002 sab threads ke liye (thread-safe). Transactions on hon to per-transaction producers cache karta hai. \u0001KafkaTemplate\u0001 isi se banta hai."
+    },
+    {
+     "t": "p",
+     "x": "\u0002\u0001ConsumerFactory\u0001\u0002 (\u0001DefaultKafkaConsumerFactory\u0001): consumer configs rakhta hai aur har listener container thread ke liye \u0002naya \u0001KafkaConsumer\u0001\u0002 banata hai (consumer thread-safe nahi, isliye share nahi hota)."
+    },
+    {
+     "t": "p",
+     "x": "\u0002\u0001ConcurrentKafkaListenerContainerFactory\u0001\u0002: \u0001@KafkaListener\u0001 ke liye containers banata hai; isme concurrency, ack mode, error handler, batch listener, filter set karte ho."
+    },
+    {
+     "t": "p",
+     "x": "Boot yeh sab \u0001application.yml\u0001 se auto-configure karta hai. Custom bean tab banate ho jab alag configs chahiye (jaise do clusters, ya ek topic ke liye alag deserializer)."
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Custom factories (only when the yml is not enough)",
+     "x": "@Configuration\npublic class KafkaConfig {\n    @Bean\n    ProducerFactory<String, OrderEvent> producerFactory(KafkaProperties props) {\n        Map<String, Object> cfg = props.buildProducerProperties(null);\n        cfg.put(ProducerConfig.COMPRESSION_TYPE_CONFIG, \"zstd\");\n        return new DefaultKafkaProducerFactory<>(cfg);\n    }\n\n    @Bean\n    KafkaTemplate<String, OrderEvent> kafkaTemplate(ProducerFactory<String, OrderEvent> pf) {\n        return new KafkaTemplate<>(pf);\n    }\n\n    @Bean\n    ConcurrentKafkaListenerContainerFactory<String, OrderEvent> kafkaListenerContainerFactory(\n            ConsumerFactory<String, OrderEvent> cf, DefaultErrorHandler errorHandler) {\n        var f = new ConcurrentKafkaListenerContainerFactory<String, OrderEvent>();\n        f.setConsumerFactory(cf);\n        f.setConcurrency(3);\n        f.getContainerProperties().setAckMode(ContainerProperties.AckMode.RECORD);\n        f.setCommonErrorHandler(errorHandler);\n        return f;\n    }\n}",
+     "id": "p19-s6-c20"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"ProducerFactory producer config rakhta hai aur ek shared thread-safe KafkaProducer deta hai jise KafkaTemplate use karta hai. ConsumerFactory har listener thread ke liye naya KafkaConsumer banata hai kyunki consumer thread-safe nahi. ConcurrentKafkaListenerContainerFactory listeners ke containers banata hai jisme concurrency, ack mode aur error handler set hote hain. Boot yeh sab yml se bana deta hai.\""
+    }
+   ]
+  },
+  {
+   "title": "Spring Boot: @KafkaListener, concurrency, AckMode aur annotations",
+   "id": "p19-s7",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "\u0001@KafkaListener\u0001 ke peeche ek \u0002listener container\u0002 hota hai jo poll loop chalata hai, aapka method call karta hai, aur offsets commit karta hai. Aapko loop nahi likhna padta. Sawaal: concurrency kya karta hai, commit kab hota hai (AckMode), aur annotations."
+    },
+    {
+     "t": "method",
+     "name": "⭐ How does @KafkaListener work, and what does concurrency do?",
+     "tag": "VERY HIGH",
+     "id": "p19-s7-m1"
+    },
+    {
+     "t": "p",
+     "x": "Startup pe \u0001KafkaListenerAnnotationBeanPostProcessor\u0001 har \u0001@KafkaListener\u0001 method dhoondta hai aur container factory se ek \u0002\u0001ConcurrentMessageListenerContainer\u0001\u0002 banata hai. Woh \u0001concurrency\u0001 jitne \u0002\u0001KafkaMessageListenerContainer\u0001\u0002 (har ek = ek thread + ek \u0001KafkaConsumer\u0001) chalata hai."
+    },
+    {
+     "t": "p",
+     "x": "Har thread: \u0001poll()\u0001 → har record ko deserialize karke (ya poora batch) aapke method ko deta hai → method successfully return hua to AckMode ke hisaab se commit → exception aaya to \u0002error handler\u0002 (retry / DLT)."
+    },
+    {
+     "t": "p",
+     "x": "\u0002\u0001concurrency = \"3\"\u0001\u0002 → 3 consumers same group mein → topic ke partitions unme bat jaate hain. 6 partitions = har thread ko 2. Concurrency > partitions = extra threads idle. Kai app instances (pods) hon to total consumers = pods × concurrency."
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "@KafkaListener: record and batch",
+     "x": "@Component\n@Slf4j\npublic class PayoutEventsListener {\n\n    @KafkaListener(topics = \"payout-events\", groupId = \"notification-service\", concurrency = \"3\")\n    public void onPayout(PayoutEvent e, @Header(KafkaHeaders.RECEIVED_PARTITION) int partition) {\n        log.info(\"payout {} status {} (partition {})\", e.payoutId(), e.status(), partition);\n        notificationService.notifyUser(e);          // exception -> error handler -> retry / DLT\n    }\n\n    // batch listener: whole poll at once (bulk insert)\n    @KafkaListener(topics = \"audit-events\", groupId = \"audit-writer\", batch = \"true\")\n    public void onAudit(List<AuditEvent> events) {\n        auditRepository.saveAll(events);\n    }\n}",
+     "id": "p19-s7-c5"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"@KafkaListener ke liye Spring ek ConcurrentMessageListenerContainer banata hai, jo concurrency jitne threads chalata hai, har thread ka apna KafkaConsumer. Container poll karta hai, mera method call karta hai, success pe AckMode ke hisaab se commit karta hai aur exception pe error handler ko deta hai. Concurrency 3 matlab group mein 3 consumers; partitions se zyada concurrency bekaar hai.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What are the different AckMode types?",
+     "tag": "VERY HIGH",
+     "id": "p19-s7-m7"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "AckMode",
+       "Commit kab",
+       "Note"
+      ],
+      [
+       "BATCH (default)",
+       "Poll ke saare records process hone ke baad",
+       "Achha throughput; crash pe poora batch dobara"
+      ],
+      [
+       "RECORD",
+       "Har record ke listener return hone ke baad",
+       "Kam duplicates, zyada commits"
+      ],
+      [
+       "TIME",
+       "Har ackTime ms ke baad",
+       "Periodic"
+      ],
+      [
+       "COUNT",
+       "Har ackCount records ke baad",
+       "Periodic"
+      ],
+      [
+       "COUNT_TIME",
+       "TIME ya COUNT jo pehle ho",
+       ""
+      ],
+      [
+       "MANUAL",
+       "Jab aap acknowledgment.acknowledge() bolo; agle poll pe batch mein commit",
+       "Aapka control"
+      ],
+      [
+       "MANUAL_IMMEDIATE",
+       "acknowledge() bolte hi turant commit",
+       "Sabse zyada control, slow"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Manual acknowledgment",
+     "x": "// spring.kafka.listener.ack-mode: manual_immediate\n@KafkaListener(topics = \"payments\", groupId = \"ledger\")\npublic void on(PaymentEvent e, Acknowledgment ack) {\n    ledgerService.record(e);           // idempotent DB write\n    ack.acknowledge();                 // commit only after success\n    // not calling acknowledge() -> offset not committed; nack(Duration) -> re-seek and redeliver later\n}",
+     "id": "p19-s7-c9"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Spring Kafka mein default AckMode BATCH hai: poll ke saare records process hone ke baad commit. RECORD har record ke baad commit karta hai. TIME aur COUNT periodic hain. MANUAL aur MANUAL_IMMEDIATE mein listener Acknowledgment.acknowledge call karta hai; immediate turant commit karta hai. Payments jaise flow mein hum RECORD ya MANUAL_IMMEDIATE ke saath idempotent processing rakhte hain.\""
+    },
+    {
+     "t": "method",
+     "name": "What do @EnableKafka, @KafkaHandler, @Payload, @Header, and @SendTo do?",
+     "tag": "SPRING",
+     "id": "p19-s7-m11"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Annotation",
+       "Kaam"
+      ],
+      [
+       "@EnableKafka",
+       "@KafkaListener processing on karta hai. Spring Boot mein auto-config khud laga deta hai, manually zarurat nahi"
+      ],
+      [
+       "@KafkaListener",
+       "Method (ya class) ko topic ka listener banata hai: topics, groupId, concurrency, containerFactory, batch"
+      ],
+      [
+       "@KafkaHandler",
+       "Class-level @KafkaListener ke saath: payload type ke hisaab se sahi method (OrderCreated vs OrderCancelled); isDefault = fallback"
+      ],
+      [
+       "@Payload",
+       "Parameter = message ka body (value); @Valid ke saath validation bhi"
+      ],
+      [
+       "@Header",
+       "Ek header parameter mein: KafkaHeaders.RECEIVED_KEY, RECEIVED_PARTITION, OFFSET, ya custom"
+      ],
+      [
+       "@Headers",
+       "Saare headers ek Map mein"
+      ],
+      [
+       "@SendTo",
+       "Listener ka return value doosre topic pe bhej do (reply / pipeline)"
+      ],
+      [
+       "@RetryableTopic / @DltHandler",
+       "Non-blocking retries aur dead letter handler (agla section)"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "@KafkaHandler (type-based routing) + @SendTo",
+     "x": "@Component\n@KafkaListener(topics = \"order-events\", groupId = \"order-projection\")\npublic class OrderEventsHandler {\n\n    @KafkaHandler\n    public void created(@Payload OrderCreated e) { projection.insert(e); }\n\n    @KafkaHandler\n    @SendTo(\"refund-requests\")                         // return value is published\n    public RefundRequest cancelled(@Payload OrderCancelled e, @Header(KafkaHeaders.RECEIVED_KEY) String key) {\n        return new RefundRequest(e.orderId(), e.amount());\n    }\n\n    @KafkaHandler(isDefault = true)\n    public void unknown(Object o) { log.warn(\"unknown event type {}\", o.getClass()); }\n}",
+     "id": "p19-s7-c13"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"@EnableKafka listener annotations on karta hai, Boot mein apne aap. Class pe @KafkaListener aur methods pe @KafkaHandler se payload type ke hisaab se routing hoti hai. @Payload body deta hai, @Header ek header jaise key ya partition, aur @SendTo listener ka return value doosre topic pe bhej deta hai.\""
+    }
+   ]
+  },
+  {
+   "title": "Error handling aur testing: retries, DLT, poison pills, @EmbeddedKafka",
+   "id": "p19-s8",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Listener mein exception aaya to kya hoga? Bina setup ke Spring Kafka ka \u0001DefaultErrorHandler\u0001 \u000210 baar turant\u0002 try karta hai (FixedBackOff 0 ms, 9 retries), phir log karke \u0002skip\u0002 kar deta hai: message gaya! Production mein aapko retry with backoff aur \u0002DLT (Dead Letter Topic)\u0002 chahiye."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 230\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"70\" width=\"130\" height=\"60\" rx=\"10\" class=\"bx acc\"/><text x=\"85\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">orders</text><text x=\"85\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">main topic</text><path d=\"M150 100 L190 100\" class=\"ln \"/><polygon points=\"190,100 181,104.5 181,95.5\" class=\"ah \"/><rect x=\"190\" y=\"70\" width=\"130\" height=\"60\" rx=\"10\" class=\"bx bad\"/><text x=\"255\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">@KafkaListener</text><text x=\"255\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">fail ✗</text><path d=\"M320 100 L360 100\" class=\"ln \"/><polygon points=\"360,100 351,104.5 351,95.5\" class=\"ah \"/><rect x=\"360\" y=\"70\" width=\"120\" height=\"60\" rx=\"10\" class=\"bx \"/><text x=\"420\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">orders-retry-0</text><text x=\"420\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">1s baad</text><path d=\"M480 100 L520 100\" class=\"ln \"/><polygon points=\"520,100 511,104.5 511,95.5\" class=\"ah \"/><rect x=\"520\" y=\"70\" width=\"120\" height=\"60\" rx=\"10\" class=\"bx \"/><text x=\"580\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">orders-retry-1</text><text x=\"580\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">2s baad</text><path d=\"M640 100 L680 100\" class=\"ln \"/><polygon points=\"680,100 671,104.5 671,95.5\" class=\"ah \"/><rect x=\"680\" y=\"70\" width=\"100\" height=\"60\" rx=\"10\" class=\"bx bad\"/><text x=\"730\" y=\"104\" class=\"t\" text-anchor=\"middle\">orders-dlt</text><path d=\"M780 100 L810 100\" class=\"ln \"/><polygon points=\"810,100 801,104.5 801,95.5\" class=\"ah \"/><rect x=\"810\" y=\"70\" width=\"100\" height=\"60\" rx=\"10\" class=\"bx good\"/><text x=\"860\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">@DltHandler</text><text x=\"860\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">alert / save</text><path d=\"M420 130 L420 175 L255 175 L255 130\" class=\"ln good\"/><polygon points=\"255,130 259.5,139 250.5,139\" class=\"ah good\"/><text x=\"340\" y=\"168\" class=\"gd\" text-anchor=\"middle\">success → done</text><text x=\"460\" y=\"215\" class=\"s\" text-anchor=\"middle\">Non-blocking retry: main partition aage chalti rehti hai; fail message alag retry topics mein delay ke saath</text></svg>",
+     "cap": "@RetryableTopic: main topic → retry topics (backoff) → DLT → @DltHandler"
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do you implement retries and a DLT using @RetryableTopic and @DltHandler?",
+     "tag": "VERY HIGH",
+     "id": "p19-s8-m2"
+    },
+    {
+     "t": "p",
+     "x": "\u0001@RetryableTopic\u0001 \u0002non-blocking retry\u0002 deta hai: fail hua message main topic se uthake \u0002retry topics\u0002 (\u0001orders-retry-0\u0001, \u0001orders-retry-1\u0001...) mein delay ke saath bheja jaata hai, aur saare attempts fail hone pe \u0002DLT\u0002 (\u0001orders-dlt\u0001) mein. Main partition rukti nahi, baaki messages chalte rehte hain. \u0001@DltHandler\u0001 method DLT ke messages leta hai (alert, DB mein save, manual review)."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Kis error pe retry:\u0002 temporary (timeout, 5xx, DB connection). \u0002Kis pe nahi:\u0002 validation, deserialization, business rule (dobara karne se nahi sudhrega) → \u0001exclude\u0001 / \u0001notRetryOn\u0001.",
+      "\u0002Ordering ka dhyan:\u0002 non-blocking retry mein fail message baaki se peeche chala jaata hai. Strict ordering chahiye to blocking retry (agla sawaal).",
+      "Blocking alternative: \u0001DefaultErrorHandler(new DeadLetterPublishingRecoverer(template), new ExponentialBackOff(...))\u0001 → same partition pe retry, phir \u0001<topic>.DLT\u0001 (DLPR ka default suffix).",
+      "DLT message ke headers mein original topic, partition, offset, exception class / message / stacktrace aate hain: debugging aur replay ke liye."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "@RetryableTopic + @DltHandler",
+     "x": "@Component\n@Slf4j\npublic class OrderListener {\n\n    @RetryableTopic(\n        attempts = \"4\",                                         // 1 original + 3 retries\n        backoff = @Backoff(delay = 1000, multiplier = 2.0, maxDelay = 10000),   // 1s, 2s, 4s\n        exclude = { ValidationException.class, DeserializationException.class }, // no retry: straight to DLT\n        dltStrategy = DltStrategy.FAIL_ON_ERROR,\n        autoCreateTopics = \"true\")\n    @KafkaListener(topics = \"orders\", groupId = \"fulfilment\")\n    public void on(OrderEvent e, @Header(KafkaHeaders.RECEIVED_TOPIC) String topic) {\n        log.info(\"processing {} from {}\", e.orderId(), topic);   // orders, orders-retry-0, ...\n        inventoryClient.reserve(e);                               // throws on 5xx / timeout\n    }\n\n    @DltHandler\n    public void dlt(OrderEvent e, @Header(KafkaHeaders.RECEIVED_TOPIC) String topic,\n                    @Header(KafkaHeaders.EXCEPTION_MESSAGE) String error) {\n        log.error(\"order {} moved to {}: {}\", e.orderId(), topic, error);\n        failedOrderRepo.save(FailedOrder.of(e, error));          // + alert; replay after fix\n    }\n}",
+     "id": "p19-s8-c5"
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Retry topics with backoff, non-retryable errors, DLT",
+     "x": "static int calls = 0;\nstatic void inventoryApi(String order) {                 // down for the first 2 calls of order-2\n    if (order.equals(\"order-2\") && ++calls <= 2) throw new RuntimeException(\"503 from inventory\");\n    if (order.equals(\"order-3\")) throw new IllegalArgumentException(\"invalid quantity\");   // never succeeds\n}\n\nString[] topics = {\"orders\", \"orders-retry-0\", \"orders-retry-1\", \"orders-retry-2\"};\nlong[] delay = {0, 1000, 2000, 4000};\nfor (String order : List.of(\"order-1\", \"order-2\", \"order-3\")) {\n    for (int attempt = 0; attempt <= topics.length; attempt++) {\n        if (attempt == topics.length) { System.out.println(\"   \" + order + \" -> orders-dlt -> @DltHandler (alert + save)\"); break; }\n        try {\n            inventoryApi(order);\n            System.out.println(\"   \" + order + \" OK on \" + topics[attempt] + (attempt > 0 ? \" (after \" + delay[attempt] + \" ms)\" : \"\"));\n            break;\n        } catch (IllegalArgumentException ex) {\n            System.out.println(\"   \" + order + \" \" + ex.getMessage() + \" -> not retryable, straight to DLT\");\n            attempt = topics.length - 1;\n        } catch (RuntimeException ex) {\n            System.out.println(\"   \" + order + \" failed on \" + topics[attempt] + \": \" + ex.getMessage());\n        }\n    }\n}",
+     "id": "p19-s8-c6",
+     "expected": "   order-1 OK on orders\n   order-2 failed on orders: 503 from inventory\n   order-2 failed on orders-retry-0: 503 from inventory\n   order-2 OK on orders-retry-1 (after 2000 ms)\n   order-3 invalid quantity -> not retryable, straight to DLT\n   order-3 -> orders-dlt -> @DltHandler (alert + save)"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"@RetryableTopic se non-blocking retries: fail message retry topics mein exponential backoff ke saath jaata hai, main partition chalti rehti hai, aur saare attempts ke baad DLT mein. @DltHandler DLT ke messages leta hai jahan hum alert karte hain aur DB mein save karte hain replay ke liye. Validation ya deserialization errors ko exclude karte hain taaki woh seedha DLT jaayein.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is the difference between blocking and non-blocking retries?",
+     "tag": "VERY HIGH",
+     "id": "p19-s8-m8"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Point",
+       "Blocking (DefaultErrorHandler + BackOff)",
+       "Non-blocking (@RetryableTopic)"
+      ],
+      [
+       "Kahan retry",
+       "Same partition pe, consumer seek karke dobara",
+       "Alag retry topics pe"
+      ],
+      [
+       "Baaki messages",
+       "Ruk jaate hain (partition blocked)",
+       "Chalte rehte hain"
+      ],
+      [
+       "Ordering",
+       "Bani rehti hai",
+       "Toot sakti hai"
+      ],
+      [
+       "Lambi delay",
+       "Problem: max.poll.interval.ms ka dhyan",
+       "Achha: delay topic mein"
+      ],
+      [
+       "Extra topics",
+       "Sirf DLT",
+       "Har retry level ka topic + DLT"
+      ],
+      [
+       "Kab",
+       "Ordering zaroori, chhoti / kam retries",
+       "Downstream outage, ordering zaroori nahi"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Blocking retry + DLT (DefaultErrorHandler)",
+     "x": "@Bean\nDefaultErrorHandler errorHandler(KafkaTemplate<Object, Object> template) {\n    var recoverer = new DeadLetterPublishingRecoverer(template);        // -> <topic>.DLT, same partition\n    var backoff = new ExponentialBackOffWithMaxRetries(3);\n    backoff.setInitialInterval(1000);\n    backoff.setMultiplier(2.0);\n    var handler = new DefaultErrorHandler(recoverer, backoff);\n    handler.addNotRetryableExceptions(ValidationException.class);       // straight to DLT\n    return handler;\n}",
+     "id": "p19-s8-c10"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Blocking retry same partition pe seek karke dobara try karta hai, isliye ordering bani rehti hai par us partition ke baaki messages ruk jaate hain. Non-blocking retry message ko retry topics mein delay ke saath bhejta hai, partition chalti rehti hai par ordering toot sakti hai. Ordering zaroori ho to blocking, lambe outage aur independent events ke liye non-blocking.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do you handle poison pill messages?",
+     "tag": "VERY HIGH",
+     "id": "p19-s8-m12"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Poison pill\u0002 = aisa message jo kabhi process nahi ho sakta: galat format (JSON toota, schema mismatch), deserialization fail. Problem: deserialization \u0001poll()\u0001 ke andar hi fail hota hai, listener tak pahunchta hi nahi, aur bina handling ke consumer \u0002wahi offset baar-baar\u0002 padhta rehta hai: \u0002partition atak jaata hai\u0002 aur logs bhar jaate hain."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002\u0001ErrorHandlingDeserializer\u0001\u0002 lagao (asli deserializer ko delegate karke). Fail hone pe yeh exception throw nahi karta, \u0001null\u0001 value + exception header deta hai, aur error handler use pakad leta hai.",
+      "\u0002\u0001DeserializationException\u0001 not-retryable\u0002 hai (DefaultErrorHandler mein default), to seedha DLT mein jaata hai (\u0001DeadLetterPublishingRecoverer\u0001 original raw bytes bhejta hai).",
+      "Business-level poison pill (valid JSON par invalid data): validation exception ko not-retryable banao → DLT.",
+      "DLT pe alert + dashboard. Producer ko fix karo; zarurat ho to DLT se fixed message replay.",
+      "Roktham: \u0002Schema Registry\u0002 (Avro / Protobuf) + compatibility rules, taaki producer galat schema bhej hi na paaye."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "ErrorHandlingDeserializer",
+     "x": "spring:\n  kafka:\n    consumer:\n      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer\n      properties:\n        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer\n        spring.json.trusted.packages: \"com.shop.events\"",
+     "id": "p19-s8-c15"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Poison pill woh message hai jo deserialize ya process ho hi nahi sakta; bina handling ke consumer usi offset pe atak jaata hai. Hum ErrorHandlingDeserializer lagate hain jo exception ko header mein daal deta hai, DefaultErrorHandler use not-retryable maan ke DeadLetterPublishingRecoverer se DLT mein bhej deta hai, phir alert. Roktham ke liye Schema Registry.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do you test Kafka code using @EmbeddedKafka or Testcontainers?",
+     "tag": "VERY HIGH",
+     "id": "p19-s8-m17"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Unit test:\u0002 listener / service ki logic ko Kafka ke bina test karo (method ko seedha call karo, \u0001KafkaTemplate\u0001 ko mock karo).",
+      "\u0002\u0001@EmbeddedKafka\u0001\u0002 (spring-kafka-test): JVM ke andar in-memory broker. Fast, Docker nahi chahiye. Par asli Kafka jaisa 100% nahi.",
+      "\u0002Testcontainers\u0002 (\u0001KafkaContainer\u0001 / \u0001ConfluentKafkaContainer\u0001): Docker mein asli Kafka. Production jaisa; Boot 3.1+ mein \u0001@ServiceConnection\u0001 se bootstrap servers apne aap set.",
+      "Async listener ko test karne ke liye \u0002Awaitility\u0002 (\u0001await().atMost(...)\u0001) se result ka wait, \u0001Thread.sleep\u0001 nahi.",
+      "Retry / DLT flow bhi test karo: failing message bhejo, DLT topic se consume karke assert."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "@EmbeddedKafka",
+     "x": "@SpringBootTest\n@EmbeddedKafka(partitions = 1, topics = { \"order-events\" })\n@TestPropertySource(properties = \"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}\")\nclass OrderFlowTest {\n    @Autowired KafkaTemplate<String, OrderEvent> kafka;\n    @Autowired OrderProjectionRepository repo;\n\n    @Test\n    void listenerSavesProjection() {\n        kafka.send(\"order-events\", \"o-1\", new OrderEvent(\"o-1\", \"CREATED\"));\n        await().atMost(Duration.ofSeconds(10))\n               .untilAsserted(() -> assertThat(repo.findById(\"o-1\")).isPresent());\n    }\n}",
+     "id": "p19-s8-c19"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Testcontainers (Boot 3.1+)",
+     "x": "@SpringBootTest\n@Testcontainers\nclass OrderFlowIT {\n    @Container\n    @ServiceConnection\n    static KafkaContainer kafka = new KafkaContainer(DockerImageName.parse(\"apache/kafka:3.8.0\"));\n\n    // same test body: send, then await the side effect\n}",
+     "id": "p19-s8-c20"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Logic ko unit test karte hain Kafka ke bina. Integration ke liye @EmbeddedKafka in-memory broker deta hai, fast aur bina Docker; production jaisa test chahiye to Testcontainers ka KafkaContainer with @ServiceConnection. Listener async hai isliye Awaitility se wait karke assert karte hain, aur retry/DLT flow bhi test karte hain.\""
+    }
+   ]
+  },
+  {
+   "title": "Real-time scenarios: lag, duplicates, dual write, crash, outage",
+   "id": "p19-s9",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Scenario sawaal se interviewer dekhta hai ki aapne \u0002production mein Kafka chalaya hai ya nahi\u0002. Har jawab ka format: \u0002(1) cause samjho, (2) kaise check karoge (command / metric), (3) fix, (4) future mein roktham.\u0002"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Consumer lag is increasing. How do you debug it?",
+     "tag": "VERY HIGH",
+     "id": "p19-s9-m1"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Lag\u0002 = partition ka log end offset − group ka committed offset, yaani kitne messages abhi padhne baaki hain. Lag badh raha hai matlab \u0002producer ki speed > consumer ki speed\u0002, ya consumer atka hua hai."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Fix:\u0002 processing tez karo (batch listener + bulk insert, N+1 query hatao, caching, async I/O); consumers badhao (concurrency / pods) \u0002partition count tak\u0002; zarurat ho to partitions badhao (ordering ka dhyan); rebalance loop ho to \u0001max.poll.records\u0001 kam karo; atka hua poison pill DLT mein bhejo.",
+      "\u0002Roktham:\u0002 lag pe alert (threshold + growth rate), HPA consumer lag metric pe (KEDA), capacity planning."
+     ]
+    },
+    {
+     "t": "label",
+     "x": "Kaise"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "\u0002Measure karo:\u0002 \u0001kafka-consumer-groups.sh --bootstrap-server ... --describe --group billing\u0001 → har partition ka CURRENT-OFFSET, LOG-END-OFFSET, LAG aur CONSUMER-ID. Grafana mein \u0001records-lag-max\u0001 / Burrow / Kafka exporter.",
+      "\u0002Pattern dekho:\u0002 saare partitions mein lag (consumer slow / kam consumers) ya \u0002sirf ek partition\u0002 mein (hot partition ya woh consumer atka hai, ya poison pill pe loop).",
+      "\u0002Consumer zinda hai?\u0002 CONSUMER-ID khaali = koi assign nahi. Logs mein baar-baar rebalance (\u0001max.poll.interval.ms\u0001 exceeded) to nahi?",
+      "\u0002Processing time dekho:\u0002 listener ka per-record time (metrics / APM). Aksar slow DB query, slow downstream API, ya lock.",
+      "\u0002Producer side:\u0002 traffic spike to nahi aaya (bytes-in rate)?"
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Pehle kafka-consumer-groups describe se per-partition lag dekhta hoon: saare partitions mein hai to consumer slow hai, ek mein hai to hot partition ya stuck consumer. Phir rebalance logs aur per-record processing time dekhta hoon. Fix: processing tez karna, jaise batch insert aur slow calls hatana, consumers partition count tak badhana, aur stuck poison pill ko DLT mein bhejna. Saath mein lag pe alert aur KEDA autoscaling.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ The same payment event arrives twice. What do you do?",
+     "tag": "VERY HIGH",
+     "id": "p19-s9-m7"
+    },
+    {
+     "t": "p",
+     "x": "Kafka at-least-once hai, isliye \u0002duplicate aana normal hai\u0002 (producer retry, consumer crash before commit, rebalance). Payment mein double debit / double payout nahi hona chahiye, isliye \u0002consumer ko idempotent\u0002 banate hain."
+    },
+    {
+     "t": "label",
+     "x": "Kaise"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Har event mein unique \u0002\u0001eventId\u0001\u0002 (ya business key jaise \u0001paymentId + status\u0001).",
+      "Processing aur \"processed\" mark \u0002ek hi DB transaction\u0002 mein: \u0001processed_events(event_id PRIMARY KEY)\u0001 mein insert + business update.",
+      "Duplicate aaya → unique constraint violation → skip karo aur commit (ack) kar do.",
+      "External payout API ko \u0002idempotency key\u0002 do (jaise Cashfree \u0001transferId\u0001 = paymentId), taaki retry pe provider khud duplicate reject kare.",
+      "State machine check: payment pehle se \u0001SUCCESS\u0001 hai to dobara process mat karo."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Idempotent consumer (processed_events table)",
+     "x": "@Transactional\n@KafkaListener(topics = \"payment-events\", groupId = \"ledger\")\npublic void on(PaymentEvent e) {\n    int inserted = jdbc.update(\n        \"INSERT INTO processed_events(event_id, processed_at) VALUES (?, now()) ON CONFLICT DO NOTHING\", e.eventId());\n    if (inserted == 0) { log.info(\"duplicate {} skipped\", e.eventId()); return; }\n    ledgerService.credit(e.accountId(), e.amount());      // same transaction as the insert above\n}",
+     "id": "p19-s9-c11"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Kafka at-least-once hai to duplicates expected hain. Har event ka unique eventId hota hai; consumer ek hi DB transaction mein processed_events table mein eventId insert karta hai aur business update karta hai. Duplicate pe insert conflict hota hai aur hum skip karte hain. External payout API ko idempotency key dete hain, aur status check bhi karte hain.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ The DB save succeeds but the Kafka publish fails. What do you do?",
+     "tag": "VERY HIGH",
+     "id": "p19-s9-m13"
+    },
+    {
+     "t": "p",
+     "x": "Yeh \u0002dual-write problem\u0002 hai: do alag systems (DB aur Kafka) ko ek saath atomically update nahi kar sakte. Order DB mein save hua par event nahi gaya → payment / inventory service ko pata hi nahi. Ulta (event gaya, DB rollback) aur bhi bura."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 215\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"30\" width=\"360\" height=\"150\" rx=\"14\" class=\"bx dash\"/><text x=\"200\" y=\"52\" class=\"h\" text-anchor=\"middle\">Ek DB transaction</text><rect x=\"40\" y=\"70\" width=\"150\" height=\"90\" rx=\"10\" class=\"bx good\"/><text x=\"115\" y=\"110.5\" class=\"t\" text-anchor=\"middle\">orders table</text><text x=\"115\" y=\"127.5\" class=\"s\" text-anchor=\"middle\">INSERT order</text><rect x=\"210\" y=\"70\" width=\"150\" height=\"90\" rx=\"10\" class=\"bx acc\"/><text x=\"285\" y=\"110.5\" class=\"t\" text-anchor=\"middle\">outbox table</text><text x=\"285\" y=\"127.5\" class=\"s\" text-anchor=\"middle\">INSERT event</text><path d=\"M380 115 L450 115\" class=\"ln \"/><polygon points=\"450,115 441,119.5 441,110.5\" class=\"ah \"/><rect x=\"450\" y=\"80\" width=\"190\" height=\"70\" rx=\"10\" class=\"bx teal\"/><text x=\"545\" y=\"110.5\" class=\"t\" text-anchor=\"middle\">Relay</text><text x=\"545\" y=\"127.5\" class=\"s\" text-anchor=\"middle\">poller / Debezium CDC</text><path d=\"M640 115 L710 115\" class=\"ln \"/><polygon points=\"710,115 701,119.5 701,110.5\" class=\"ah \"/><text x=\"675\" y=\"108\" class=\"s\" text-anchor=\"middle\">publish</text><rect x=\"710\" y=\"80\" width=\"190\" height=\"70\" rx=\"10\" class=\"bx acc\"/><text x=\"805\" y=\"110.5\" class=\"t\" text-anchor=\"middle\">Kafka topic</text><text x=\"805\" y=\"127.5\" class=\"s\" text-anchor=\"middle\">order-events</text><text x=\"460\" y=\"200\" class=\"s\" text-anchor=\"middle\">DB save aur event ya dono hote hain ya koi nahi; relay retry karta rehta hai (consumer idempotent)</text></svg>",
+     "cap": "Transactional outbox: dual-write problem ka fix"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Transactional Outbox pattern (standard answer):\u0002 business row aur event ek \u0002hi DB transaction\u0002 mein: \u0001orders\u0001 table + \u0001outbox\u0001 table. Ya dono save hote hain ya koi nahi.",
+      "\u0002Relay\u0002 outbox se padh ke Kafka mein bhejta hai: (a) \u0002poller\u0002 (\u0001@Scheduled\u0001, \u0001SELECT ... WHERE status='NEW' FOR UPDATE SKIP LOCKED\u0001, send, mark SENT), ya (b) \u0002CDC with Debezium\u0002 (DB ka WAL / binlog padh ke Kafka mein; polling nahi, low latency).",
+      "Relay fail ho to retry karta rehta hai: event kabhi lost nahi. Par duplicate ho sakta hai (send hua, mark se pehle crash) → \u0002consumers idempotent\u0002 (eventId).",
+      "Outbox purane rows cleanup job se hatao.",
+      "Kya \u0002nahi\u0002 karna: \u0001@Transactional\u0001 ke andar \u0001kafka.send()\u0001 karke maan lena ki safe hai (DB commit fail ho sakta hai event jaane ke baad), ya sirf retry loop."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Transactional outbox: write + relay",
+     "x": "@Transactional\npublic Order placeOrder(CreateOrder cmd) {\n    Order order = orderRepo.save(Order.from(cmd));\n    outboxRepo.save(new OutboxEvent(UUID.randomUUID(), \"order-events\", order.getId(),\n                                    \"ORDER_CREATED\", toJson(order)));   // same transaction\n    return order;\n}\n\n@Scheduled(fixedDelay = 1000)\n@Transactional\npublic void relay() {\n    for (OutboxEvent ev : outboxRepo.lockNextBatch(100)) {             // FOR UPDATE SKIP LOCKED\n        kafka.send(\"order-events\", ev.getAggregateId(), ev.getPayload()).get(5, TimeUnit.SECONDS);\n        ev.markSent();\n    }\n}",
+     "id": "p19-s9-c17"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Yeh dual-write problem hai. Hum transactional outbox use karte hain: order aur event dono ek hi DB transaction mein, outbox table mein. Phir ek relay, scheduled poller ya Debezium CDC, outbox se padh ke Kafka mein bhejta hai aur retry karta rehta hai, isliye event kabhi lost nahi hota. Duplicate ho sakta hai isliye consumers idempotent hain.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ A consumer crashes after processing but before committing. What happens?",
+     "tag": "VERY HIGH",
+     "id": "p19-s9-m19"
+    },
+    {
+     "t": "p",
+     "x": "Offset commit nahi hua, to Kafka ke hisaab se woh message \u0002process hi nahi hua\u0002. Consumer ke session timeout ke baad \u0002rebalance\u0002 hota hai, partition doosre consumer (ya restart hue same consumer) ko milta hai, aur woh \u0002last committed offset se\u0002 padhta hai → wahi message(s) \u0002dobara process\u0002 honge. Yeh at-least-once ka normal behaviour hai: loss nahi, par duplicate."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Kitne messages dobara aayenge: last commit ke baad ke saare. \u0001AckMode.BATCH\u0001 mein poora batch (500 tak), \u0001RECORD\u0001 mein sirf ek.",
+      "\u0002Handling:\u0002 consumer idempotent (eventId / upsert / status check). Isliye duplicate ka effect ek hi baar.",
+      "Duplicate window kam karne ke liye: \u0001AckMode.RECORD\u0001 / \u0001MANUAL_IMMEDIATE\u0001, chhote batches.",
+      "Graceful shutdown (SIGTERM) pe Spring container current record khatam karke commit karta hai: kill -9 / OOM mein hi aisa hota hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Offset commit nahi hua to rebalance ke baad naya consumer last committed offset se padhega, aur woh message dobara process hoga. Yeh at-least-once hai: loss nahi, duplicate. Isliye consumer idempotent rakhte hain, aur duplicate window kam karne ke liye RECORD ack mode ya chhote batches.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ One partition is overloaded. How do you fix it?",
+     "tag": "VERY HIGH",
+     "id": "p19-s9-m23"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Hot partition\u0002 tab hota hai jab \u0002key skewed\u0002 hai: ek key (jaise ek bada tenant / merchant, ya \u0001null\u0001 ki jagah constant key \"default\") ke bahut zyada messages, aur same key hamesha same partition mein jaati hai. Ek consumer pe saara load, baaki idle; us partition ka lag badhta hai."
+    },
+    {
+     "t": "label",
+     "x": "Kaise"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "\u0002Confirm karo:\u0002 per-partition bytes-in / lag (\u0001kafka-consumer-groups --describe\u0001, broker metrics). Top keys nikalo (sample consume karke).",
+      "\u0002Key design badlo:\u0002 zyada granular key (tenantId ki jagah orderId / userId) agar ordering sirf us level pe chahiye.",
+      "\u0002Key salting:\u0002 hot key ko split karo: \u0001merchantId + \"-\" + (hash(orderId) % 4)\u0001 → 4 partitions mein bat jaata hai. Ordering ab sirf sub-key ke andar; consumer side merge chahiye to dhyan.",
+      "\u0002Custom partitioner:\u0002 VIP / hot keys ko dedicated partitions, baaki hash.",
+      "\u0002Hot tenant ka alag topic\u0002 (aur alag consumers).",
+      "Consumer side: us partition ki processing tez karo (batching, parallel consumer with key ordering)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Hot partition usually skewed key se hota hai, jaise ek bada merchant. Pehle per-partition metrics aur top keys se confirm karta hoon. Fix: zyada granular key, hot key ko salt karke kuch partitions mein baantna, custom partitioner se hot keys ko dedicated partitions, ya us tenant ka alag topic. Salting mein ordering sirf sub-key level pe rehti hai, yeh trade-off bolta hoon.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do you reprocess old messages?",
+     "tag": "VERY HIGH",
+     "id": "p19-s9-m28"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Offset reset (CLI):\u0002 consumers band karo (group inactive hona chahiye), phir \u0001kafka-consumer-groups.sh --group billing --topic orders --reset-offsets --to-datetime 2026-12-01T00:00:00.000 --execute\u0001. Options: \u0001--to-earliest\u0001, \u0001--to-offset 1200\u0001, \u0001--shift-by -500\u0001, \u0001--by-duration PT2H\u0001. Pehle \u0001--dry-run\u0001 chalao.",
+      "\u0002Naya consumer group\u0002 with \u0001auto-offset-reset=earliest\u0001: purane group ko chhue bina poora replay (jaise naya read model / bug fix ke baad backfill).",
+      "\u0002Code se seek:\u0002 \u0001ConsumerSeekAware\u0001 / \u0001seekToTimestamp()\u0001 ya \u0001consumer.offsetsForTimes()\u0001 + \u0001seek()\u0001.",
+      "\u0002DLT replay:\u0002 fix deploy karke DLT ke messages ko main topic pe wapas publish karne wala chhota consumer / admin endpoint.",
+      "Shart: data \u0002retention ke andar\u0002 ho (default 7 din). Replay se pehle consumer \u0002idempotent\u0002 ho, warna side effects (email, payment) dobara honge: replay ke time notifications band karne ka flag rakho."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Consumers band karke kafka-consumer-groups reset-offsets se group ko kisi datetime, earliest ya specific offset pe le jaate hain, pehle dry-run. Ya naya consumer group earliest se, ya code mein seekToTimestamp. DLT wale messages fix ke baad main topic pe republish. Shart yeh ki data retention ke andar ho aur consumer idempotent ho.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ A downstream API is down for 30 minutes. What should your consumer do?",
+     "tag": "VERY HIGH",
+     "id": "p19-s9-m31"
+    },
+    {
+     "t": "p",
+     "x": "Galat tareeke: (1) har message 10 baar turant retry karke skip / DLT → 30 min ke saare messages DLT mein; (2) listener mein \u0001Thread.sleep\u0001 / infinite retry → \u0001max.poll.interval.ms\u0001 cross → rebalance loop. \u0002Sahi soch: messages Kafka mein safe hain, lag badhne do, API theek hone pe process karo.\u0002"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Circuit breaker (Resilience4j)\u0002 downstream call pe: lagatar failures pe circuit OPEN → API pe load band.",
+      "\u0002Container pause:\u0002 circuit open hone pe \u0001KafkaListenerEndpointRegistry.getListenerContainer(id).pause()\u0001; half-open / health check theek hone pe \u0001resume()\u0001. Pause mein consumer \u0001poll()\u0001 karta rehta hai (heartbeat + poll interval safe) par records nahi leta: \u0002koi rebalance nahi, koi loss nahi\u0002, sirf lag badhta hai.",
+      "Ya \u0002non-blocking retry topics\u0002 with lambi backoff (1 min, 5 min, 15 min) aur aakhir mein DLT; DLT ko baad mein replay.",
+      "Blocking retry with \u0001ExponentialBackOff\u0001 bhi chalta hai agar ordering zaroori hai, par max interval \u0001max.poll.interval.ms\u0001 se kam rakho.",
+      "Alert: circuit open + lag growth. API wapas aane pe lag catch-up ke liye consumers scale kar sakte ho."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Circuit breaker → pause / resume the listener",
+     "x": "@Component\n@RequiredArgsConstructor\npublic class InventoryCircuitWatcher {\n    private final KafkaListenerEndpointRegistry registry;\n\n    @EventListener\n    public void onState(CircuitBreakerOnStateTransitionEvent e) {      // from Resilience4j event publisher\n        var c = registry.getListenerContainer(\"orderListener\");\n        switch (e.getStateTransition().getToState()) {\n            case OPEN -> c.pause();                                     // stop taking records, no rebalance\n            case HALF_OPEN, CLOSED -> c.resume();\n            default -> { }\n        }\n    }\n}\n// @KafkaListener(id = \"orderListener\", topics = \"orders\") ...",
+     "id": "p19-s9-c34"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Messages Kafka mein safe hain, isliye hum unhe DLT mein nahi phenkte aur infinite retry bhi nahi karte. Downstream call pe Resilience4j circuit breaker hai; circuit open hone pe listener container pause karte hain, jisse consumer poll karta rehta hai par records nahi leta, to rebalance nahi hota. API theek hone pe resume, lag catch up. Alternative: lambi backoff wale retry topics aur DLT replay.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do you prevent message loss end to end?",
+     "tag": "VERY HIGH",
+     "id": "p19-s9-m36"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Layer",
+       "Setting / practice"
+      ],
+      [
+       "Producer",
+       "acks=all, enable.idempotence=true, retries (default), delivery.timeout.ms; send callback handle karo; critical events ke liye outbox"
+      ],
+      [
+       "Broker / topic",
+       "replication.factor=3, min.insync.replicas=2, unclean.leader.election.enable=false, brokers alag racks / AZs (broker.rack)"
+      ],
+      [
+       "Retention",
+       "Itna lamba ki consumer outage / replay cover ho (jaise 7 din+)"
+      ],
+      [
+       "Consumer",
+       "Auto commit off, process ke BAAD commit, idempotent processing"
+      ],
+      [
+       "Errors",
+       "Kabhi silently skip nahi: retry → DLT → alert → replay"
+      ],
+      [
+       "Ops",
+       "Lag, under-replicated partitions, offline partitions pe alert"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Har layer pe: producer acks all, idempotence aur callback ya outbox; broker pe replication factor 3, min ISR 2, unclean leader election off, racks alag; consumer pe auto commit off aur process ke baad commit; errors ko DLT mein bhej ke alert aur replay, kabhi silent skip nahi; aur under-replicated partitions aur lag pe monitoring.\""
+    }
+   ]
+  },
+  {
+   "title": "Design: partition count, schema evolution, bade messages",
+   "id": "p19-s10",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Design sawaal mein koi ek sahi number nahi hota. \u0002Apna reasoning bolo\u0002: throughput, parallelism, ordering, aur trade-offs."
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do you choose the number of partitions?",
+     "tag": "VERY HIGH",
+     "id": "p19-s10-m1"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Throughput se:\u0002 partitions ≥ max(target throughput / ek partition pe producer throughput, target / ek consumer ki throughput). Jaise target 60 MB/s, ek consumer 10 MB/s process karta hai → kam se kam 6.",
+      "\u0002Parallelism se:\u0002 partitions = maximum consumers jo kabhi chahiye (future scale bhi). Pods × concurrency se zyada partitions rakho.",
+      "\u0002Thoda headroom:\u0002 1-2 saal ki growth ke hisaab se, kyunki baad mein badhana ordering todta hai. Rule of thumb: 6, 12, 24 jaise numbers (consumer count ke divisors acche bante hain).",
+      "\u0002Bahut zyada partitions ka cost:\u0002 zyada open files, zyada memory, slow leader election / rebalance, zyada end-to-end latency, producer batching kharab. Har partition free nahi hai.",
+      "Kam traffic wale topics: 3-6 kaafi hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Target throughput ko ek consumer ki throughput se divide karke minimum nikalta hoon, phir maximum consumers aur 1-2 saal ki growth ke hisaab se headroom rakhta hoon, kyunki baad mein partitions badhana key ordering todta hai. Par bahut zyada partitions bhi nahi, kyunki memory, rebalance aur latency ka cost hai.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What happens to ordering if you increase the partition count?",
+     "tag": "VERY HIGH",
+     "id": "p19-s10-m4"
+    },
+    {
+     "t": "p",
+     "x": "Partitions sirf \u0002badh\u0002 sakte hain, ghat nahi sakte. Badhaane pe purana data wahin rehta hai, par naye messages ke liye \u0001hash(key) % N\u0001 ka N badal gaya → \u0002ek key ab doosre partition mein\u0002 ja sakti hai. Uske purane events purane partition mein, naye events naye mein: consumer naye partition ke events pehle padh sakta hai → \u0002us key ka order toot jaata hai\u0002 (transition ke time). Compacted topics mein ek key ki do \"latest\" values do partitions mein reh jaati hain."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Ordering zaroori nahi (ya key null) → badhana safe hai.",
+      "Ordering zaroori hai → \u0002naya topic\u0002 with zyada partitions banao, producers ko switch karo, purane topic ko drain hone do, phir consumers switch (ya dual consume with care).",
+      "Ya pehle se partitions over-provision karo."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Partition count badhane se hash mod N badal jaata hai, to ek key ke naye events naye partition mein jaate hain aur purane wahin rehte hain, isliye us key ki ordering toot sakti hai. Partitions ghata bhi nahi sakte. Ordering zaroori ho to naya topic zyada partitions ke saath banake migrate karte hain, ya shuru se headroom rakhte hain.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do you change an event schema without breaking consumers?",
+     "tag": "VERY HIGH",
+     "id": "p19-s10-m8"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Schema Registry\u0002 (Confluent / Apicurio) + Avro / Protobuf / JSON Schema: har schema version registered, producer galat schema register / bhej nahi sakta.",
+      "\u0002Compatibility mode:\u0002 \u0001BACKWARD\u0001 (default; naya consumer purana data padh sake: pehle consumers upgrade karo), \u0001FORWARD\u0001 (purana consumer naya data padh sake: pehle producers), \u0001FULL\u0001 (dono).",
+      "\u0002Safe changes:\u0002 naya \u0002optional field with default\u0002 add karna; field ko optional banana. Consumers unknown fields ignore karein (\u0001@JsonIgnoreProperties(ignoreUnknown = true)\u0001 / \u0001FAIL_ON_UNKNOWN_PROPERTIES=false\u0001).",
+      "\u0002Breaking changes:\u0002 field rename / delete, type change (string → int), required field add. Inke liye: naya field add karo, kuch time dono bhejo, consumers migrate karo, phir purana hatao (expand → migrate → contract).",
+      "Bahut bada change → \u0002naya event type / naya topic\u0002 (\u0001order-events-v2\u0001), dono kuch time chalein.",
+      "Header mein \u0001schemaVersion\u0001 / \u0001eventType\u0001 rakho taaki consumer branch kar sake."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Schema Registry ke saath Avro ya Protobuf use karte hain aur BACKWARD compatibility rakhte hain. Sirf additive changes: naya optional field with default; consumers unknown fields ignore karte hain. Rename ya delete jaise breaking changes expand-migrate-contract se, ya bilkul naye event version / topic ke saath, aur header mein schemaVersion rakhte hain.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do you handle a 10 MB message?",
+     "tag": "VERY HIGH",
+     "id": "p19-s10-m11"
+    },
+    {
+     "t": "p",
+     "x": "Kafka ka default max message ~\u00021 MB\u0002 hai. Kafka bade messages ke liye bana nahi hai: bade messages broker memory, replication aur consumer fetch ko slow karte hain."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Best: Claim-check pattern.\u0002 File / payload S3 (ya blob store) mein upload karo, Kafka mein sirf chhota event bhejo: \u0001{ \"docId\": 42, \"s3Key\": \"docs/42.pdf\", \"size\": 10485760, \"sha256\": \"...\" }\u0001. Consumer S3 se download kare. S3 lifecycle se cleanup.",
+      "\u0002Compression\u0002 (zstd): agar JSON/text hai to 10 MB shayad 1-2 MB ho jaaye.",
+      "\u0002Chunking:\u0002 message ke tukde (same key, chunk number) aur consumer jode. Complex, kam use.",
+      "\u0002Limits badhana\u0002 (aakhri option): broker \u0001message.max.bytes\u0001 / topic \u0001max.message.bytes\u0001, \u0001replica.fetch.max.bytes\u0001, producer \u0001max.request.size\u0001, consumer \u0001max.partition.fetch.bytes\u0001 aur \u0001fetch.max.bytes\u0001: sab ek saath, warna \u0001RecordTooLargeException\u0001 ya consumer atak jaata hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Kafka ka default limit lagbhag 1 MB hai aur bade messages performance kharab karte hain. Hum claim-check pattern use karte hain: payload S3 mein, Kafka mein sirf reference event with key, size aur checksum. Compression bhi madad karta hai. Limits badhana aakhri option hai, aur tab broker, topic, replica fetch, producer aur consumer sab ki limits saath mein badhani padti hain.\""
+    }
+   ]
+  },
+  {
+   "title": "Production: monitoring, security, Kafka Streams aur Kafka Connect",
+   "id": "p19-s11",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Aakhri round: production mein Kafka kaise chalaya, kya monitor kiya, kaise secure kiya, aur ecosystem (Streams, Connect). Aakhir mein poore part ki \u0002one-page revision table\u0002 hai."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Which Kafka metrics do you monitor in production?",
+     "tag": "VERY HIGH",
+     "id": "p19-s11-m1"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Tools: JMX → Prometheus (JMX exporter / Kafka exporter) → Grafana; Burrow (lag); Spring Boot Actuator + Micrometer client metrics; managed: AWS MSK CloudWatch, Confluent Cloud.",
+      "DLT message count pe bhi alert: DLT mein kuch aaya matlab koi fail hua."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Metric",
+       "Kya batata hai",
+       "Alert kab"
+      ],
+      [
+       "Consumer lag (records-lag-max, per group/partition)",
+       "Consumers peeche hain",
+       "Threshold cross ya lagatar badh raha"
+      ],
+      [
+       "UnderReplicatedPartitions",
+       "Kuch replicas peeche / down",
+       "> 0 kuch minutes"
+      ],
+      [
+       "OfflinePartitionsCount",
+       "Partition ka koi leader nahi (unavailable)",
+       "> 0 turant"
+      ],
+      [
+       "ActiveControllerCount",
+       "Cluster mein ek hi active controller",
+       "≠ 1"
+      ],
+      [
+       "IsrShrinksPerSec / IsrExpandsPerSec",
+       "ISR baar-baar badal raha (network / slow disk)",
+       "Spikes"
+      ],
+      [
+       "Request latency (Produce / FetchConsumer p99)",
+       "Broker slow",
+       "SLA se upar"
+      ],
+      [
+       "BytesInPerSec / BytesOutPerSec",
+       "Traffic, capacity planning",
+       "Sudden change"
+      ],
+      [
+       "Disk usage, network, CPU, GC",
+       "Broker health",
+       "Disk > 75%"
+      ],
+      [
+       "Producer: record-error-rate, request-latency",
+       "Send failures",
+       "> 0 errors"
+      ],
+      [
+       "Consumer: rebalance rate, commit failures",
+       "Unstable group",
+       "Baar-baar rebalance"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Sabse pehle consumer lag har group aur partition ka. Broker side under-replicated partitions, offline partitions aur active controller count, ISR shrinks, produce/fetch p99 latency, bytes in/out aur disk usage. Client side send error rate aur rebalance rate, aur DLT count. JMX se Prometheus aur Grafana, lag ke liye Burrow ya Kafka exporter.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ How do you secure Kafka using SSL, SASL, and ACLs?",
+     "tag": "VERY HIGH",
+     "id": "p19-s11-m5"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Har service ka \u0002alag principal\u0002 aur sirf zaruri topics pe READ / WRITE (least privilege); \u0001allow.everyone.if.no.acl.found=false\u0001.",
+      "Passwords / certs Secrets Manager / Vault se, code mein nahi.",
+      "Plaintext listener (9092) production mein band; audit logs on."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Layer",
+       "Kya",
+       "Kaise"
+      ],
+      [
+       "Encryption (in transit)",
+       "Client-broker aur broker-broker traffic encrypted",
+       "SSL/TLS listener: keystore / truststore"
+      ],
+      [
+       "Authentication",
+       "Client kaun hai",
+       "mTLS (client certificate), ya SASL: SCRAM-SHA-512 (user/password), OAUTHBEARER (OAuth tokens), GSSAPI (Kerberos), AWS_MSK_IAM (MSK)"
+      ],
+      [
+       "Authorization",
+       "Kaun kya kar sakta hai",
+       "ACLs: principal + resource (topic, group, cluster, transactionalId) + operation (READ, WRITE, CREATE...)"
+      ],
+      [
+       "Encryption at rest",
+       "Disk pe data",
+       "Disk / volume encryption (EBS + KMS); sensitive fields ko app level pe encrypt"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "SASL_SSL client config + ACLs",
+     "x": "# client (Spring Boot): SASL_SSL + SCRAM\nspring.kafka.security.protocol=SASL_SSL\nspring.kafka.properties.sasl.mechanism=SCRAM-SHA-512\nspring.kafka.properties.sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required username=\"billing-svc\" password=\"${KAFKA_PASSWORD}\";\nspring.kafka.ssl.trust-store-location=classpath:truststore.jks\nspring.kafka.ssl.trust-store-password=${TRUSTSTORE_PASSWORD}\n\n# ACLs: least privilege per service\nkafka-acls.sh --bootstrap-server broker:9093 --command-config admin.properties \\\n  --add --allow-principal User:billing-svc --operation Read --topic payment-events --group billing\nkafka-acls.sh ... --add --allow-principal User:payment-svc --operation Write --topic payment-events",
+     "id": "p19-s11-c8"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Teen layers: TLS se in-transit encryption, SASL ya mTLS se authentication (hum SCRAM-SHA-512 ya MSK pe IAM use karte hain), aur ACLs se authorization: har service ka alag principal aur sirf zaruri topics aur groups pe read ya write. Credentials Secrets Manager mein, plaintext listener band, aur disk encryption at rest.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is Kafka Streams, and when would you use it?",
+     "tag": "VERY HIGH",
+     "id": "p19-s11-m10"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Kafka Streams\u0002 ek Java \u0002library\u0002 hai (alag cluster nahi) jo Kafka topics pe real-time processing karti hai: filter, map, join, aggregate, windowing. Aapki Spring Boot app ke andar chalti hai, scale karne ke liye bas aur instances chalao (partitions bat jaate hain). Local state \u0002RocksDB\u0002 mein, backup changelog topic mein. Exactly-once (\u0001processing.guarantee=exactly_once_v2\u0001) support karti hai."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002KStream\u0002 = events ki stream (har record ek event). \u0002KTable\u0002 = har key ki latest state (compacted topic jaisa). \u0002GlobalKTable\u0002 = har instance pe poori table (chhoti lookup data).",
+      "Use cases: real-time aggregation (har merchant ka per-minute payment total), fraud detection (5 min mein 3 failed payments), enrichment (order stream + customer table join), event-driven materialized views.",
+      "\u0002Kab nahi:\u0002 simple consume + DB write (normal @KafkaListener kaafi), ya non-Kafka sources (tab Flink / Spark)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Kafka Streams: 3 failed payments in 5 minutes → alert",
+     "x": "@Bean\nKStream<String, Payment> failedPayments(StreamsBuilder b) {\n    KStream<String, Payment> payments = b.stream(\"payments\");\n    payments.filter((k, p) -> p.status() == Status.FAILED)\n            .groupByKey()                                              // key = userId\n            .windowedBy(TimeWindows.ofSizeWithNoGrace(Duration.ofMinutes(5)))\n            .count()\n            .toStream()\n            .filter((w, count) -> count >= 3)\n            .map((w, count) -> KeyValue.pair(w.key(), new FraudAlert(w.key(), count)))\n            .to(\"fraud-alerts\");\n    return payments;\n}",
+     "id": "p19-s11-c13"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Kafka Streams ek Java library hai jo app ke andar chalti hai aur topics pe filter, join, aggregation aur windowing karti hai, local state RocksDB mein aur changelog topic mein backup, exactly-once support ke saath. Hum ise real-time aggregation ya fraud detection jaise kaam ke liye use karte, jaise 5 minute mein 3 failed payments pe alert. Simple consume-and-save ke liye normal listener kaafi hai.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ What is Kafka Connect, and when would you use it?",
+     "tag": "VERY HIGH",
+     "id": "p19-s11-m15"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Kafka Connect\u0002 ek framework + runtime hai jo \u0002bina code likhe\u0002 external systems aur Kafka ke beech data move karta hai, config (JSON) se. \u0002Source connector\u0002 = system → Kafka (jaise DB changes). \u0002Sink connector\u0002 = Kafka → system (jaise Elasticsearch, S3, DB). Distributed mode mein workers ka cluster, offsets / config Kafka topics mein, fault tolerant."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Popular: \u0002Debezium\u0002 (CDC: PostgreSQL / MySQL ka WAL / binlog → Kafka; outbox ke liye bhi), JDBC source / sink, \u0002S3 sink\u0002 (archival / data lake), Elasticsearch sink (search), Snowflake / BigQuery sink.",
+      "\u0002SMTs (Single Message Transforms):\u0002 chhote transforms config mein (field rename, mask, route).",
+      "\u0002Kab use:\u0002 integration ka kaam jo standard hai (DB → Kafka, Kafka → S3 / ES). \u0002Kab nahi:\u0002 business logic, complex transforms (tab Streams / app).",
+      "Converters + Schema Registry se format (Avro / JSON); errors ke liye \u0001errors.tolerance\u0001 + DLQ topic."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Debezium source connector (outbox → Kafka)",
+     "x": "{\n  \"name\": \"orders-outbox-cdc\",\n  \"config\": {\n    \"connector.class\": \"io.debezium.connector.postgresql.PostgresConnector\",\n    \"database.hostname\": \"orders-db\", \"database.port\": \"5432\",\n    \"database.user\": \"debezium\", \"database.password\": \"${file:/secrets/db.properties:password}\",\n    \"database.dbname\": \"orders\", \"topic.prefix\": \"orders\",\n    \"table.include.list\": \"public.outbox\",\n    \"transforms\": \"outbox\",\n    \"transforms.outbox.type\": \"io.debezium.transforms.outbox.EventRouter\"\n  }\n}",
+     "id": "p19-s11-c18"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Kafka Connect bina code ke config se external systems aur Kafka ke beech data move karta hai: source connectors data Kafka mein laate hain, jaise Debezium CDC PostgreSQL ke WAL se, aur sink connectors Kafka se S3, Elasticsearch ya DB mein le jaate hain. Standard integration ke liye Connect, business logic ke liye apni app ya Kafka Streams.\""
+    },
+    {
+     "t": "sub",
+     "x": "One-page revision: Kafka in 15 lines"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Topic",
+       "Yaad rakhne wali line"
+      ],
+      [
+       "Basics",
+       "Distributed replicated append-only log; topic → partitions → offsets; ordering sirf partition ke andar"
+      ],
+      [
+       "Replicas",
+       "Leader + followers; ISR; leader gira → ISR se naya leader (controller)"
+      ],
+      [
+       "Fast",
+       "Sequential I/O, page cache, zero-copy, batching, compression, partitions"
+      ],
+      [
+       "KRaft",
+       "ZooKeeper hata, Raft controller quorum; Kafka 4.0 se only"
+      ],
+      [
+       "Partitioning",
+       "key → murmur2 % N; null → sticky; same key = same partition"
+      ],
+      [
+       "Durability",
+       "acks=all + RF 3 + min.insync.replicas 2 + idempotence"
+      ],
+      [
+       "Tuning",
+       "batch.size + linger.ms + lz4/zstd = throughput"
+      ],
+      [
+       "Groups",
+       "1 partition → 1 consumer per group; extra consumers idle"
+      ],
+      [
+       "Rebalance",
+       "Cooperative sticky, static membership, max.poll.records kam"
+      ],
+      [
+       "Timeouts",
+       "session.timeout = zinda?; max.poll.interval = atka?"
+      ],
+      [
+       "Commits",
+       "Process ke baad commit = at-least-once + idempotent consumer"
+      ],
+      [
+       "EOS",
+       "Transactions = Kafka-to-Kafka only; DB ke liye idempotency / outbox"
+      ],
+      [
+       "Spring",
+       "KafkaTemplate async CompletableFuture; @KafkaListener concurrency; AckMode BATCH default"
+      ],
+      [
+       "Errors",
+       "@RetryableTopic + @DltHandler; ErrorHandlingDeserializer for poison pills"
+      ],
+      [
+       "Scenarios",
+       "Lag → describe group; duplicates → eventId; dual write → outbox; outage → circuit breaker + pause"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Main Kafka ko ek durable log ki tarah dekhta hoon: producer pe acks all aur idempotence, broker pe RF 3 aur min ISR 2, consumer pe process ke baad commit aur idempotent processing, failures ke liye retry topics aur DLT, aur lag pe monitoring. Isse koi event lost nahi hota aur duplicate ka effect ek hi baar hota hai.\""
+    }
+   ]
+  }
+ ]
+}
