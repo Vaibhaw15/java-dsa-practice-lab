@@ -3027,5 +3027,257 @@
     "examples": 0
    }
   ]
+ },
+ {
+  "num": 18,
+  "title": "RESUME INTERVIEW PREP + AWS",
+  "subtitle": "Aapke resume ki har line pe interviewer kya poochega aur aap kya bologe: multi-tenant auth, Redis tokens, sessions, lockout, microservices, Cashfree, retries, performance, aur AWS (SDK, RDS, KMS, Secrets Manager, IAM, ECR, CI/CD)",
+  "intro": [
+   "Tell me about yourself, project walkthrough, aur tricky HR sawaal (job change, dates)",
+   "Resume ki har bullet: kya kiya, kaise kiya (design + code), cross-questions, bolne ki line",
+   "AWS + Spring Boot: SDK v2, credentials, Secrets Manager, RDS, KMS (envelope encryption, JWT signing), IAM policies, ECR, GitHub Actions → ECS",
+   "Runnable demos: tenant isolation, lockout policy, retry + circuit breaker, envelope encryption"
+  ],
+  "sections": [
+   {
+    "id": "p18-s0",
+    "title": "Resume walkthrough: introduction aur project kaise sunayein",
+    "methods": [
+     {
+      "id": "p18-s0-m3",
+      "name": "⭐ Tell me about yourself (aapke resume ke hisaab se script)"
+     },
+     {
+      "id": "p18-s0-m10",
+      "name": "⭐ \"Apne latest project ke baare mein batao\" (STAR format)"
+     },
+     {
+      "id": "p18-s0-m14",
+      "name": "⭐ Tricky HR sawaal: \"Indus Net sirf 5 mahine (Jun-Oct 2026)? Kyun chhoda?\""
+     },
+     {
+      "id": "p18-s0-m19",
+      "name": "Aur HR sawaal: notice period, career gap, B.Tech aur job dates overlap"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p18-s1",
+    "title": "Multi-tenant authentication + authorization (JWT, RBAC, AWS KMS)",
+    "methods": [
+     {
+      "id": "p18-s1-m3",
+      "name": "⭐ Multi-tenancy kya hai? Kaunse strategies hain? Aapne kaunsi use ki?"
+     },
+     {
+      "id": "p18-s1-m8",
+      "name": "⭐ Request se tenant kaise pehchanate the? Har query mein tenant_id kaise lagta tha?"
+     },
+     {
+      "id": "p18-s1-m15",
+      "name": "⭐ RBAC kaise design kiya? Multi-tenant mein role kiska hota hai?"
+     },
+     {
+      "id": "p18-s1-m22",
+      "name": "⭐ AWS KMS ka use auth system mein kis cheez ke liye kiya?"
+     },
+     {
+      "id": "p18-s1-m29",
+      "name": "Cross-questions: multi-tenant auth pe aur kya poochenge?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p18-s2",
+    "title": "Redis token management: access, refresh, blacklist, rotation",
+    "methods": [
+     {
+      "id": "p18-s2-m2",
+      "name": "⭐ Tokens ke liye Redis hi kyun? DB kyun nahi?"
+     },
+     {
+      "id": "p18-s2-m5",
+      "name": "⭐ Access token, refresh token, blacklist: Redis mein kaise store kiya?"
+     },
+     {
+      "id": "p18-s2-m11",
+      "name": "⭐ Refresh token rotation Redis mein kaise kiya? Race condition?"
+     },
+     {
+      "id": "p18-s2-m16",
+      "name": "⭐ Redis down ho gaya to? Memory bhar gayi to?"
+     },
+     {
+      "id": "p18-s2-m19",
+      "name": "Token lifecycle ko \"secure\" kaise banaya? (checklist)"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p18-s3",
+    "title": "Session management, audit tracking aur account security (lockout, recovery)",
+    "methods": [
+     {
+      "id": "p18-s3-m1",
+      "name": "⭐ JWT stateless hai, phir \"session management\" kaise? Multi-device kaise track kiya?"
+     },
+     {
+      "id": "p18-s3-m7",
+      "name": "⭐ Audit tracking kaise banaya? Kya-kya store kiya? Main flow slow to nahi hua?"
+     },
+     {
+      "id": "p18-s3-m13",
+      "name": "⭐ Password lockout policy aur failed login tracking kaise implement ki?"
+     },
+     {
+      "id": "p18-s3-m21",
+      "name": "⭐ Account recovery (forgot password) kaise banaya? Secure kaise?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p18-s4",
+    "title": "Master data services + microservices mein data consistency",
+    "methods": [
+     {
+      "id": "p18-s4-m1",
+      "name": "⭐ Master data kya hota hai? Alag service kyun?"
+     },
+     {
+      "id": "p18-s4-m6",
+      "name": "⭐ Data consistency across services kaise ensure ki?"
+     },
+     {
+      "id": "p18-s4-m12",
+      "name": "Services aapas mein kaise baat karti thi? Ek service down ho to?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p18-s5",
+    "title": "Channel Play: CRM APIs, Cashfree, retries, exception handling, notifications, performance",
+    "methods": [
+     {
+      "id": "p18-s5-m1",
+      "name": "⭐ Large data ke liye pagination, filtering, sorting APIs kaise banayi?"
+     },
+     {
+      "id": "p18-s5-m8",
+      "name": "⭐ Cashfree Payment Gateway integration: poora flow batao"
+     },
+     {
+      "id": "p18-s5-m16",
+      "name": "⭐ \"15% transaction failures kam kiye\": kaise? (yeh pakka poochenge)"
+     },
+     {
+      "id": "p18-s5-m20",
+      "name": "⭐ External API failures ke liye retry aur fallback kaise implement kiye?"
+     },
+     {
+      "id": "p18-s5-m27",
+      "name": "⭐ RestTemplate vs WebClient: kab kya? Aapne dono kyun use kiye?"
+     },
+     {
+      "id": "p18-s5-m32",
+      "name": "⭐ Global exception handling: @ControllerAdvice kaise design kiya?"
+     },
+     {
+      "id": "p18-s5-m37",
+      "name": "Firebase push / in-app notifications kaise banaye?"
+     },
+     {
+      "id": "p18-s5-m42",
+      "name": "⭐ \"PostgreSQL query tuning se 30% performance improve\": kya kiya?"
+     },
+     {
+      "id": "p18-s5-m49",
+      "name": "Projects (Somany Rishtey, Signify Star Program, PGHL) ke baare mein kya bolein?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p18-s6",
+    "title": "AWS + Spring Boot: SDK, credentials, Secrets Manager, RDS, KMS",
+    "methods": [
+     {
+      "id": "p18-s6-m3",
+      "name": "⭐ Spring Boot mein AWS SDK kaise integrate karte hain?"
+     },
+     {
+      "id": "p18-s6-m9",
+      "name": "⭐ SDK ko credentials kahan se milte hain? Access key kahan rakhi?"
+     },
+     {
+      "id": "p18-s6-m14",
+      "name": "⭐ AWS Secrets Manager: DB password Spring Boot mein kaise laaye?"
+     },
+     {
+      "id": "p18-s6-m22",
+      "name": "⭐ RDS (PostgreSQL) se Spring Boot kaise connect kiya? Security kaise?"
+     },
+     {
+      "id": "p18-s6-m28",
+      "name": "⭐ AWS KMS: keys kaise kaam karti hain? Envelope encryption kya hai?"
+     },
+     {
+      "id": "p18-s6-m36",
+      "name": "Cross-questions: AWS services rapid-fire"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p18-s7",
+    "title": "IAM policies, ECR, Docker aur CI/CD (GitHub Actions → ECR → ECS)",
+    "methods": [
+     {
+      "id": "p18-s7-m2",
+      "name": "⭐ IAM basics: user, group, role, policy. Role kyun, user kyun nahi?"
+     },
+     {
+      "id": "p18-s7-m6",
+      "name": "⭐ Spring Boot app (ECS task role) ki IAM policy likho: KMS + Secrets Manager + S3"
+     },
+     {
+      "id": "p18-s7-m13",
+      "name": "⭐ Amazon ECR kya hai? Image kaise push ki? Permissions?"
+     },
+     {
+      "id": "p18-s7-m20",
+      "name": "⭐ CI/CD pipeline: GitHub Actions se ECS tak poora flow (bina access keys)"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p18-s8",
+    "title": "Skills rapid-fire, behavioural sawaal aur last-day revision",
+    "methods": [
+     {
+      "id": "p18-s8-m2",
+      "name": "⭐ Behavioural: \"Sabse mushkil bug / production issue kaunsa tha?\""
+     },
+     {
+      "id": "p18-s8-m6",
+      "name": "Behavioural: conflict, deadline, galti, seekhna"
+     },
+     {
+      "id": "p18-s8-m8",
+      "name": "System design follow-up: \"Apna auth system scale karo 10x\""
+     },
+     {
+      "id": "p18-s8-m11",
+      "name": "Interview ke end mein aap kya poochein? (yeh bhi score hota hai)"
+     }
+    ],
+    "examples": 0
+   }
+  ]
  }
 ]
