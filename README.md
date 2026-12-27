@@ -24,7 +24,11 @@ The first **Run** downloads the CheerpJ runtime (a few seconds, once per visit),
   idempotency, observability) and scenario questions. Spring code is shown to copy into a project (it can't run in the browser);
   16 runnable plain-Java demos show what Spring does inside (mini IoC container, DispatcherServlet, @Transactional proxy,
   dirty checking, N+1, JWT, circuit breaker, saga, rate limiter...).
-- **376 runnable examples** (297 from the guide + 63 in Part 15 + 16 in Part 16), each with Run (Ctrl/Cmd + Enter), Reset, Copy and Mark done.
+- **Part 17: Authentication & Authorization** (not from the PDF): Spring Security + JWT in depth. 15 diagrams (filter chain,
+  login and request flows, SecurityContext, JWT structure, BCrypt, 401 vs 403, RBAC, refresh token, session vs JWT, OAuth2),
+  every core class explained, a complete project file by file (entity to controller), refresh token rotation, logout,
+  CSRF/CORS/OAuth2, an interview script and scenario questions. 4 runnable demos, including a mini Spring Security.
+- **380 runnable examples** (297 from the guide + 63 in Part 15 + 16 in Part 16 + 4 in Part 17), each with Run (Ctrl/Cmd + Enter), Reset, Copy and Mark done.
   - After a run it compares your output to the output printed in the guide ("Matches the guide").
   - **From memory** hides the code so you can rebuild it. Matching the guide's output marks it practiced.
 - **Snippet mode**: examples are usually a few statements. The runner adds the standard imports and a `main()`
@@ -58,6 +62,8 @@ same wrapper the site uses and compares to the guide's printed output: 293 of 29
 Three small fixes to the source: two lines cut off at the page edge in the PDF were restored, and one example that declares `q` twice
 renamed the second to `q2`. Those carry a note on the page.
 
-Parts 15 and 16 are written by hand in `tools/part15/` and `tools/part16/`. `node tools/build-part.mjs 15` (or `16`) turns a part
+Parts 15, 16 and 17 are written by hand in `tools/part15/`, `tools/part16/` and `tools/part17/`. `node tools/build-part.mjs 15` (or `16`, `17`) turns a part
 into `src/data/partNN.json`, compiles and runs every example with `javac`/`java` (Java 17+) to record the expected output, and adds
 the part to `index.json`. Inside the code templates, write `$~{` for a literal `${` (Spring placeholders).
+Diagrams are inline SVG drawn with `tools/svg.mjs` (boxes, arrows, sequence diagrams) and shown by the `img` block; their colours
+come from CSS variables, so they follow the light and dark themes.

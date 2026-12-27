@@ -65,7 +65,10 @@ function Block({ b }) {
         <ul className="plain numbered">
           {b.items.map((it, i) => (
             <li key={i}>
-              <Rich text={it.replace(/^\d+\.\s*/, "")} />
+              {/* one wrapper: the li is a flex row, so loose text/code pieces would each become a column */}
+              <span>
+                <Rich text={it.replace(/^\d+\.\s*/, "")} />
+              </span>
             </li>
           ))}
         </ul>
@@ -119,6 +122,18 @@ function Block({ b }) {
         </div>
       );
     }
+    case "img":
+      // Hand-drawn SVG diagrams from tools/partNN (our own content); colours come from CSS variables so they follow the theme.
+      return (
+        <figure className="diagram">
+          <div className="diagram-svg" dangerouslySetInnerHTML={{ __html: b.svg }} />
+          {b.cap && (
+            <figcaption>
+              <Rich text={b.cap} />
+            </figcaption>
+          )}
+        </figure>
+      );
     case "out":
       return (
         <div className="static-code out">

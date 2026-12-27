@@ -2753,5 +2753,279 @@
     "examples": 0
    }
   ]
+ },
+ {
+  "num": 17,
+  "title": "AUTHENTICATION & AUTHORIZATION",
+  "subtitle": "Spring Security + JWT poori detail mein: har class kya karti hai, kaun kisko call karta hai, poora project code, diagrams, aur interview mein bolne ki script",
+  "intro": [
+   "Badi tasveer: AuthN vs AuthZ, 401 vs 403, filter chain (diagrams ke saath)",
+   "Har core class: Authentication, SecurityContextHolder, UserDetails, UserDetailsService, PasswordEncoder, AuthenticationManager, AuthenticationProvider",
+   "Poora Spring Boot + JWT project (entity se controller tak har file), refresh token, logout, OAuth2",
+   "Runnable demos: mini Spring Security (login, JWT, filter chain, 401/403), authorization rules, refresh token rotation"
+  ],
+  "sections": [
+   {
+    "id": "p17-s0",
+    "title": "Badi tasveer: Authentication vs Authorization",
+    "methods": [],
+    "examples": 0
+   },
+   {
+    "id": "p17-s1",
+    "title": "Spring Security architecture: filter chain",
+    "methods": [
+     {
+      "id": "p17-s1-m3",
+      "name": "⭐ Filter kya hota hai aur Spring Security filters pe kyun bana hai?"
+     },
+     {
+      "id": "p17-s1-m8",
+      "name": "⭐ DelegatingFilterProxy aur FilterChainProxy kya hain?"
+     },
+     {
+      "id": "p17-s1-m16",
+      "name": "spring-boot-starter-security add karte hi kya hota hai?"
+     },
+     {
+      "id": "p17-s1-m21",
+      "name": "Custom filter chain mein kaise jodte hain? addFilterBefore kyun?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p17-s2",
+    "title": "Core classes: ek-ek karke (kaun kya karta hai)",
+    "methods": [
+     {
+      "id": "p17-s2-m4",
+      "name": "⭐ Authentication interface aur UsernamePasswordAuthenticationToken"
+     },
+     {
+      "id": "p17-s2-m11",
+      "name": "⭐ SecurityContextHolder aur SecurityContext kya hain?"
+     },
+     {
+      "id": "p17-s2-m18",
+      "name": "⭐ GrantedAuthority kya hai? Role aur authority mein farq?"
+     },
+     {
+      "id": "p17-s2-m24",
+      "name": "⭐ UserDetails interface: Spring ko user kaisa dikhna chahiye"
+     },
+     {
+      "id": "p17-s2-m30",
+      "name": "⭐ UserDetailsService: user kahan se aayega"
+     },
+     {
+      "id": "p17-s2-m37",
+      "name": "⭐ PasswordEncoder aur BCrypt: password kaise save hota hai"
+     },
+     {
+      "id": "p17-s2-m45",
+      "name": "⭐ AuthenticationManager aur ProviderManager"
+     },
+     {
+      "id": "p17-s2-m51",
+      "name": "⭐ AuthenticationProvider aur DaoAuthenticationProvider"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p17-s3",
+    "title": "Poora project: Spring Boot + JWT (har class ka code)",
+    "methods": [
+     {
+      "id": "p17-s3-m5",
+      "name": "1. pom.xml: dependencies"
+     },
+     {
+      "id": "p17-s3-m8",
+      "name": "2. application.yml: secret aur expiry"
+     },
+     {
+      "id": "p17-s3-m11",
+      "name": "3. Permission aur Role enums (RBAC)"
+     },
+     {
+      "id": "p17-s3-m16",
+      "name": "4. User entity aur UserRepository"
+     },
+     {
+      "id": "p17-s3-m19",
+      "name": "5. UserPrincipal + CustomUserDetailsService"
+     },
+     {
+      "id": "p17-s3-m22",
+      "name": "⭐ 6. JwtService: token banana aur verify karna"
+     },
+     {
+      "id": "p17-s3-m29",
+      "name": "⭐ 7. JwtAuthFilter: har request ka darwaaza"
+     },
+     {
+      "id": "p17-s3-m36",
+      "name": "⭐ 8. SecurityConfig: sab kuch yahan judta hai"
+     },
+     {
+      "id": "p17-s3-m43",
+      "name": "9. DTOs: request aur response"
+     },
+     {
+      "id": "p17-s3-m46",
+      "name": "⭐ 10. AuthService: register, login, refresh, logout"
+     },
+     {
+      "id": "p17-s3-m51",
+      "name": "11. AuthController"
+     },
+     {
+      "id": "p17-s3-m54",
+      "name": "⭐ 12. RestAuthEntryPoint (401) aur RestAccessDeniedHandler (403)"
+     },
+     {
+      "id": "p17-s3-m59",
+      "name": "⭐ 13. GlobalExceptionHandler: login aur @PreAuthorize ki exceptions"
+     },
+     {
+      "id": "p17-s3-m65",
+      "name": "⭐ 14. OrderController + OrderService: authorization use karna"
+     },
+     {
+      "id": "p17-s3-m68",
+      "name": "15. Test karna: curl aur MockMvc"
+     },
+     {
+      "id": "p17-s3-m73",
+      "name": "⭐ Interview-ready answer: \"JWT implementation start se end tak explain karo\""
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p17-s4",
+    "title": "Authorization deep dive: URL, method aur data level",
+    "methods": [
+     {
+      "id": "p17-s4-m2",
+      "name": "⭐ URL-based authorization: authorizeHttpRequests"
+     },
+     {
+      "id": "p17-s4-m9",
+      "name": "⭐ Method security: @PreAuthorize, @PostAuthorize, @Secured"
+     },
+     {
+      "id": "p17-s4-m15",
+      "name": "⭐ Owner check (IDOR): sabse common real bug"
+     },
+     {
+      "id": "p17-s4-m20",
+      "name": "Role hierarchy: ADMIN ko USER ke saare access kaise milein?"
+     },
+     {
+      "id": "p17-s4-m24",
+      "name": "⭐ 401 vs 403: andar kaun decide karta hai?"
+     },
+     {
+      "id": "p17-s4-m29",
+      "name": "Runnable: authorization rules, role hierarchy aur owner check"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p17-s5",
+    "title": "Refresh token, logout aur token revoke",
+    "methods": [
+     {
+      "id": "p17-s5-m2",
+      "name": "⭐ Access token vs refresh token"
+     },
+     {
+      "id": "p17-s5-m5",
+      "name": "⭐ RefreshToken entity aur service (rotation + reuse detection)"
+     },
+     {
+      "id": "p17-s5-m11",
+      "name": "⭐ JWT mein logout kaise karoge? (stateless hai to?)"
+     },
+     {
+      "id": "p17-s5-m17",
+      "name": "Frontend pe token kahan rakhein?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p17-s6",
+    "title": "Session vs JWT, CSRF, CORS aur OAuth2 / OIDC",
+    "methods": [
+     {
+      "id": "p17-s6-m1",
+      "name": "⭐ Session-based vs JWT authentication"
+     },
+     {
+      "id": "p17-s6-m4",
+      "name": "⭐ CSRF kya hai aur JWT API mein disable kyun karte hain?"
+     },
+     {
+      "id": "p17-s6-m10",
+      "name": "CORS kya hai aur Spring Security ke saath kya problem aati hai?"
+     },
+     {
+      "id": "p17-s6-m16",
+      "name": "⭐ OAuth2 aur OpenID Connect (\"Login with Google\")"
+     },
+     {
+      "id": "p17-s6-m24",
+      "name": "HS256 vs RS256: JWT kis key se sign karein?"
+     },
+     {
+      "id": "p17-s6-m27",
+      "name": "⭐ Microservices mein authentication kaise karoge?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p17-s7",
+    "title": "Mini Spring Security: poora flow ek program mein (Run karo)",
+    "methods": [],
+    "examples": 1
+   },
+   {
+    "id": "p17-s8",
+    "title": "Interview: bolne ki script, rapid-fire aur scenarios",
+    "methods": [
+     {
+      "id": "p17-s8-m6",
+      "name": "⭐ Kisi ka access token chori ho gaya. Kya karoge?"
+     },
+     {
+      "id": "p17-s8-m9",
+      "name": "Admin ne user ka role USER se ADMIN (ya ulta) kiya, par token mein purana role hai."
+     },
+     {
+      "id": "p17-s8-m12",
+      "name": "Password change / reset ke baad baaki devices ka kya?"
+     },
+     {
+      "id": "p17-s8-m15",
+      "name": "Login endpoint pe brute force / credential stuffing attack aa raha hai."
+     },
+     {
+      "id": "p17-s8-m18",
+      "name": "JWT secret leak ho gaya!"
+     },
+     {
+      "id": "p17-s8-m21",
+      "name": "\"Sab devices se logout\" feature kaise banaoge?"
+     }
+    ],
+    "examples": 0
+   }
+  ]
  }
 ]

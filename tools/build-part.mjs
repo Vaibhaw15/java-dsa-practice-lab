@@ -6,8 +6,9 @@
 // Content format (prose: `code` and **bold** become the site's inline markup):
 //   section: { title, blocks?: [raw blocks], topics?: [topic | question] }
 //   topic:    { name, star?, bonus?, idea[], steps?, pre?, code, title, cx?, mistakes?, remember }
-//   question: { n?, q, star?, tag?, a (string | string[]), pts?, table?, note? (after table), why?, how?, code?, ct?, codes?: [{x, t}],
+//   question: { n?, q, star?, tag?, a (string | string[]), fig? (img blocks after a), pts?, table?, note? (after table), why?, how?, code?, ct?, codes?: [{x, t}],
 //               run?, rt?, bad?, say?, after?: [raw blocks] }
+//   image:    { t: "img", svg, cap? }  (inline SVG drawn with tools/svg.mjs; colours come from CSS, so it follows the theme)
 import fs from "fs";
 import path from "path";
 import { spawnSync } from "child_process";
@@ -26,6 +27,7 @@ const mdBlock = (b) => {
   const o = { ...b };
   if (typeof o.x === "string" && o.t !== "code" && o.t !== "out") o.x = md(o.x);
   if (o.items) o.items = o.items.map(md);
+  if (typeof o.cap === "string") o.cap = md(o.cap);
   if (o.rows) o.rows = o.rows.map((r) => r.map((c) => c.replace(/\*\*|`/g, "")));
   return o;
 };
@@ -53,6 +55,7 @@ function questionBlocks(q) {
   else if (q.tag) m.tag = q.tag;
   out.push(m);
   arr(q.a).forEach((x) => out.push({ t: "p", x }));
+  arr(q.fig).forEach((b) => out.push(b));
   if (q.pts) out.push({ t: "ul", items: q.pts });
   if (q.table) out.push({ t: "table", rows: q.table });
   arr(q.note).forEach((x) => out.push({ t: "p", x }));
