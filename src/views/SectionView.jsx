@@ -1,34 +1,26 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import index from "../data/index.json";
 import Blocks from "../components/Blocks";
 import { pretty, plain } from "../lib/text";
-
-const loaders = import.meta.glob("../data/part*.json");
-const cache = {};
-
-export function loadPart(num) {
-  const key = `../data/part${String(num).padStart(2, "0")}.json`;
-  if (!cache[key]) cache[key] = loaders[key]().then((m) => m.default);
-  return cache[key];
-}
-
-export const flat = index.flatMap((p) => p.sections.map((s) => ({ ...s, part: p })));
+import { useLang, flatFor, loadPart } from "../lib/lang";
 
 export default function SectionView({ sectionId, anchor }) {
-  const [state, setState] = useState({ id: null, part: null });
+  const lang = useLang();
+  const flat = flatFor(lang);
+  const [state, setState] = useState({ id: null, lang: null, part: null });
   const meta = flat.find((s) => s.id === sectionId);
 
   useEffect(() => {
     if (!meta) return;
     let live = true;
-    loadPart(meta.part.num).then((part) => live && setState({ id: sectionId, part }));
+    loadPart(meta.part.num, lang).then((part) => live && setState({ id: sectionId, lang, part }));
     return () => {
       live = false;
     };
-  }, [sectionId, meta]);
+  }, [sectionId, meta, lang]);
 
-  const section = state.id === sectionId && state.part ? state.part.sections.find((s) => s.id === sectionId) : null;
+  const section =
+    state.id === sectionId && state.lang === lang && state.part ? state.part.sections.find((s) => s.id === sectionId) : null;
 
   // scroll to a method (from search) or to the top
   useEffect(() => {

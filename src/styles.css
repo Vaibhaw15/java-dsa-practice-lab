@@ -292,3 +292,10 @@ td:first-child { color: var(--text); }
 .diagram .ac { fill: var(--accent); }
 .diagram .num { fill: var(--accent); }
 .diagram .numt { fill: var(--bg); font-size: 11px; font-weight: 700; }
+
+/* ---------- content language switch (HI / EN) ---------- */
+.lang-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; height: 34px; }
+.lang-switch button { background: transparent; border: 0; color: var(--dim); font: 600 12px var(--mono); padding: 0 10px; cursor: pointer; letter-spacing: 0.04em; }
+.lang-switch button + button { border-left: 1px solid var(--border); }
+.lang-switch button.on { background: var(--accent-dim); color: var(--accent); }
+.lang-switch button:hover:not(.on) { color: var(--text); }

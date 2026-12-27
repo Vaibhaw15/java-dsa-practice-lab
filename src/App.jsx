@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Menu, Search as SearchIcon, Moon, Sun, TerminalSquare, ChevronRight, X } from "lucide-react";
-import index from "./data/index.json";
 import Home from "./views/Home";
 import SectionView from "./views/SectionView";
 import Playground from "./views/Playground";
 import Search from "./components/Search";
 import { pretty } from "./lib/text";
 import { useDone, useLocal } from "./lib/store";
+import { useIndex, useLang, setLang } from "./lib/lang";
 
 function useRoute() {
   const [h, setH] = useState(() => window.location.hash);
@@ -25,6 +25,7 @@ function useRoute() {
 
 function Sidebar({ route, open, onClose }) {
   const done = useDone();
+  const index = useIndex();
   const currentPart = route.name === "section" ? Number(route.id.match(/^p(\d+)-/)?.[1]) : null;
   const [openPart, setOpenPart] = useState(currentPart);
   useEffect(() => {
@@ -78,11 +79,15 @@ export default function App() {
   const route = useRoute();
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
+  const lang = useLang();
   const [theme, setTheme] = useLocal("theme", window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+  useEffect(() => {
+    document.documentElement.lang = lang === "en" ? "en" : "hi-Latn";
+  }, [lang]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -113,6 +118,14 @@ export default function App() {
         <button className="search-btn" onClick={() => setSearch(true)}>
           <SearchIcon size={14} /> <span>Search</span> <kbd>Ctrl K</kbd>
         </button>
+        <div className="lang-switch" role="group" aria-label="Content language">
+          <button className={lang === "hi" ? "on" : ""} onClick={() => setLang("hi")} aria-pressed={lang === "hi"} title="Hinglish (original)">
+            HI
+          </button>
+          <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")} aria-pressed={lang === "en"} title="English">
+            EN
+          </button>
+        </div>
         <button className="icon-btn" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle theme" title="Toggle theme">
           {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
         </button>

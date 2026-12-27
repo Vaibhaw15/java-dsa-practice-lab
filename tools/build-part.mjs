@@ -138,3 +138,8 @@ else index.push(idx);
 index.sort((a, b) => a.num - b.num);
 fs.writeFileSync(path.join(dataDir, "index.json"), JSON.stringify(index, null, 1) + "\n");
 console.log(`wrote ${file} and updated index.json`);
+
+// Rebuild the English edition so it picks up the new text (strings without a translation stay in Hinglish;
+// to translate new ones: node tools/i18n/extract.mjs <num>, fill tools/i18n/en/, re-run apply).
+const apply = spawnSync("node", [new URL("./i18n/apply.mjs", import.meta.url).pathname], { encoding: "utf8" });
+console.log((apply.stdout || apply.stderr).trim().split("\n").pop());

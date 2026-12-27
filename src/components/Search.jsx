@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search as SearchIcon, CornerDownLeft } from "lucide-react";
-import index from "../data/index.json";
 import { pretty, plain } from "../lib/text";
+import { useLang, indexFor } from "../lib/lang";
 
-const ENTRIES = index.flatMap((p) => [
+const entries = {};
+const entriesFor = (lang) => (entries[lang] ??= indexFor(lang).flatMap((p) => [
   ...p.sections.flatMap((s) => [
     { kind: "Section", label: pretty(s.title), sub: `Part ${p.num}: ${pretty(p.title)}`, href: `#/s/${s.id}` },
     ...s.methods.map((m) => ({
@@ -13,11 +14,12 @@ const ENTRIES = index.flatMap((p) => [
       href: `#/s/${s.id}?m=${m.id}`,
     })),
   ]),
-]);
+]));
 
 export default function Search({ open, onClose }) {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
+  const lang = useLang();
   const ref = useRef(null);
   useEffect(() => {
     if (open) {
@@ -28,10 +30,11 @@ export default function Search({ open, onClose }) {
   }, [open]);
   const results = useMemo(() => {
     const t = q.trim().toLowerCase();
+    const ENTRIES = entriesFor(lang);
     if (!t) return ENTRIES.filter((e) => e.kind === "Method").slice(0, 12);
     const words = t.split(/\s+/);
     return ENTRIES.filter((e) => words.every((w) => (e.label + " " + e.sub).toLowerCase().includes(w))).slice(0, 30);
-  }, [q]);
+  }, [q, lang]);
   if (!open) return null;
   const go = (e) => {
     location.hash = e.href;

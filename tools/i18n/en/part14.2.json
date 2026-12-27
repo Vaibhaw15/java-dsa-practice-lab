@@ -1,0 +1,13 @@
+{
+ "201": "4) Common Interview Mistakes",
+ "202": "Doing an O(n) scan even when the data is sorted (forgetting binary search / two-pointer).",
+ "203": "Using a HashMap when there is a small fixed alphabet (`int[26]` is faster).",
+ "204": " Using `Stack` / `LinkedList` when `ArrayDeque` is better.",
+ "205": "TreeSet where a HashSet is enough (log n vs O(1)).",
+ "206": "Using a PriorityQueue for full sorting (just sort).",
+ "207": "`String +=` in a loop (use StringBuilder).",
+ "208": "binarySearch on an unsorted array.",
+ "209": "Making interview code complicated with Streams.",
+ "210": "`a - b` in a Comparator.",
+ "211": "Choosing an approach without looking at the problem's constraints (size of n): O(n²) fails for n = 10^5."
+}

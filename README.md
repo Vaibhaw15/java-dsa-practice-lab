@@ -41,6 +41,8 @@ The first **Run** downloads the CheerpJ runtime (a few seconds, once per visit),
   "Full program" under the output shows exactly what was compiled. Compiler line numbers are mapped back to your editor.
   Code that already has `static void main` is compiled as written.
 - **Playground** with templates (snippet, LeetCode style, full program, fast input).
+- **HI / EN switch** in the header: the original Hinglish text or an English edition of every part (code, outputs and diagram
+  labels stay as they are). The choice is saved in your browser.
 - **Search** (Ctrl/Cmd + K), light and dark themes, progress per part. Your edits and progress are saved in your browser.
 
 ## In-browser Java runner
@@ -72,3 +74,12 @@ into `src/data/partNN.json`, compiles and runs every example with `javac`/`java`
 the part to `index.json`. Inside the code templates, write `$~{` for a literal `${` (Spring placeholders).
 Diagrams are inline SVG drawn with `tools/svg.mjs` (boxes, arrows, sequence diagrams) and shown by the `img` block; their colours
 come from CSS variables, so they follow the light and dark themes.
+
+## English edition
+
+`node tools/i18n/extract.mjs` writes every prose string of each part to `tools/i18n/src/partNN.json` (`code` and **bold** as
+readable markup). The English text lives in `tools/i18n/en/partNN*.json` under the same keys (a part may be split over
+several files); `node tools/i18n/check.mjs` checks that every key is there and that code spans and bold markers survived.
+`node tools/i18n/apply.mjs` builds `src/data/en/` (it runs at the end of `build-part.mjs` too). Strings are matched by their
+Hinglish text, so translations keep working after a part is rebuilt, and anything untranslated falls back to Hinglish.
+
