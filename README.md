@@ -16,7 +16,15 @@ The first **Run** downloads the CheerpJ runtime (a few seconds, once per visit),
 ## What's in it
 
 - **All 14 parts**: methods, syntax, parameters, tips, "common mistakes" and "remember" boxes, revision tables, coding problems.
-- **297 runnable examples**, each with Run (Ctrl/Cmd + Enter), Reset, Copy and Mark done.
+- **Part 15: Interview Coding Prep** (not from the PDF): the most-asked interview programs (class design, strings, arrays, numbers,
+  Java 8 streams, multithreading, DSA, design patterns, SOLID). Each topic has the idea, steps, runnable code, complexity,
+  common mistakes and a "Yaad kaise rakhein" memory trick. ⭐ marks the must-do topics.
+- **Part 16: Spring Boot Interview Q&A** (not from the PDF): 200 questions in 5 levels (basics, core, REST, JPA/Hibernate,
+  security/caching/microservices/testing) plus 4+ years topics (internals, transactions, locking, performance, saga/outbox,
+  idempotency, observability) and scenario questions. Spring code is shown to copy into a project (it can't run in the browser);
+  16 runnable plain-Java demos show what Spring does inside (mini IoC container, DispatcherServlet, @Transactional proxy,
+  dirty checking, N+1, JWT, circuit breaker, saga, rate limiter...).
+- **376 runnable examples** (297 from the guide + 63 in Part 15 + 16 in Part 16), each with Run (Ctrl/Cmd + Enter), Reset, Copy and Mark done.
   - After a run it compares your output to the output printed in the guide ("Matches the guide").
   - **From memory** hides the code so you can rebuild it. Matching the guide's output marks it practiced.
 - **Snippet mode**: examples are usually a few statements. The runner adds the standard imports and a `main()`
@@ -49,3 +57,7 @@ are recognised by their fonts and box colours). `node tools/verify-examples.mjs`
 same wrapper the site uses and compares to the guide's printed output: 293 of 297 match exactly and the other 4 print nothing in the guide.
 Three small fixes to the source: two lines cut off at the page edge in the PDF were restored, and one example that declares `q` twice
 renamed the second to `q2`. Those carry a note on the page.
+
+Parts 15 and 16 are written by hand in `tools/part15/` and `tools/part16/`. `node tools/build-part.mjs 15` (or `16`) turns a part
+into `src/data/partNN.json`, compiles and runs every example with `javac`/`java` (Java 17+) to record the expected output, and adds
+the part to `index.json`. Inside the code templates, write `$~{` for a literal `${` (Spring placeholders).

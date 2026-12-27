@@ -16,8 +16,12 @@
 const PRELUDE = "import java.util.*;import java.util.stream.*;import java.util.function.*;import java.io.*;";
 
 const MAIN_RE = /\bstatic\s+void\s+main\s*\(/;
-const TYPE_RE = /^(?:(?:public|private|protected|abstract|final|static|sealed|non-sealed|strictfp)\s+)*(?:class|interface|enum|record|@interface)\s+\w/;
-const MEMBER_RE = /^(?:(?:public|private|protected|final|synchronized)\s+)*static\s+/;
+// Leading annotations on the same line are allowed: "@Component class Repo {", "@Retention(...) @interface X {}".
+const ANNOTATIONS = String.raw`(?:@(?!interface\b)[\w.]+(?:\([^)]*\))?\s+)*`;
+const TYPE_RE = new RegExp(
+  "^" + ANNOTATIONS + String.raw`(?:(?:public|private|protected|abstract|final|static|sealed|non-sealed|strictfp)\s+)*(?:class|interface|enum|record|@interface)\s+\w`
+);
+const MEMBER_RE = new RegExp("^" + ANNOTATIONS + String.raw`(?:(?:public|private|protected|final|synchronized)\s+)*static\s+`);
 const IMPORT_RE = /^import\s+[\w.*]+;/;
 
 export function detectClassName(code) {

@@ -1,0 +1,4016 @@
+{
+ "num": 15,
+ "title": "INTERVIEW CODING PREP",
+ "subtitle": "Most-asked Java interview programs: class design, strings, arrays, numbers, streams, threads, DSA, design patterns, SOLID. Har topic: samjho, code chalao, yaad rakhne ka trick",
+ "intro": [
+  "⭐ = sabse zyada poocha jaata hai: pehle yeh karo",
+  "Har topic: idea, steps, runnable code, complexity, common mistakes, yaad kaise rakhein",
+  "Class design, Strings, Arrays, Numbers, Java 8 Streams, Multithreading, DSA",
+  "Design patterns, SOLID, baaki patterns ki definitions, last-day revision sheet"
+ ],
+ "sections": [
+  {
+   "title": "Kaise practice karein (yaad rakhne ka system)",
+   "id": "p15-s0",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Yeh part interview ke \u0002most-asked programs\u0002 ka collection hai. Har program ka code chalta hai, aur neeche likha output guide ka output hai. Aapka code wahi print kare to green \u0002Matches the guide\u0002 badge aata hai."
+    },
+    {
+     "t": "sub",
+     "x": "4 step ka tareeka (har topic ke liye)"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0002Samjho:\u0002 \"Samjho (idea)\" padho. Idea ek line mein bol sako, tabhi aage badho.",
+      "2. \u0002Chalao:\u0002 Run dabao, output dekho. Ek-do cheez badal ke dobara chalao (input badlo, edge case daalo).",
+      "3. \u0002Bina dekhe likho:\u0002 \u0001From memory\u0001 button dabao, code chhupa jayega. Khud likho aur Run karo. Output match hua to topic practiced mark ho jayega.",
+      "4. \u0002Dohrao:\u0002 Aaj, 3 din baad, 7 din baad phir \u0001From memory\u0001 se likho (spaced repetition). Teesri baar mein code dimaag mein baith jaata hai."
+     ]
+    },
+    {
+     "t": "sub",
+     "x": "Code yaad nahi karna, pattern yaad karna hai"
+    },
+    {
+     "t": "p",
+     "x": "Zyada tar programs 6-7 patterns se bante hain. Pattern pakad liya to code khud ban jaata hai:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Pattern",
+       "Kab",
+       "Example programs"
+      ],
+      [
+       "Two pointers (l, r)",
+       "Reverse, palindrome, sorted array",
+       "Reverse string, palindrome, merge sorted, zeros end"
+      ],
+      [
+       "Count / frequency (int[26] ya HashMap)",
+       "\"Kitni baar\", duplicate, anagram",
+       "Char count, first non-repeating, anagram, duplicates"
+      ],
+      [
+       "HashMap lookup (complement)",
+       "\"Pair dhundho\" O(n) mein",
+       "Two Sum"
+      ],
+      [
+       "Running variable (max, sum)",
+       "Ek pass mein answer",
+       "Second largest, Kadane, missing number"
+      ],
+      [
+       "Reverse trick",
+       "Rotate",
+       "Array rotate, words reverse"
+      ],
+      [
+       "Slow / fast pointer",
+       "Linked list",
+       "Loop detect, middle of list"
+      ],
+      [
+       "Stack",
+       "Brackets, last-in first-out",
+       "Balanced brackets"
+      ]
+     ]
+    },
+    {
+     "t": "sub",
+     "x": "Interview mein bolne ka order"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Question dohrao aur ek example lo (input -> output).",
+      "2. Pehle brute force batao aur uski complexity.",
+      "3. Phir better approach (pattern ka naam lo: \"HashMap se O(n) kar sakte hain\").",
+      "4. Code likho, phir ek chhote example pe dry run karo.",
+      "5. Edge cases bolo: empty, null, ek element, duplicates, negative numbers."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "⭐ wale topics pehle khatam karo: yeh lagbhag har interview mein aate hain. Baaki topics doosre round ke liye."
+    }
+   ]
+  },
+  {
+   "title": "Class design",
+   "id": "p15-s1",
+   "blocks": [
+    {
+     "t": "method",
+     "name": "⭐ Immutable class",
+     "tag": "VERY HIGH",
+     "id": "p15-s1-m0"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Immutable object ek baar ban gaya to uski value \u0002kabhi nahi badalti\u0002. \u0001String\u0001, \u0001Integer\u0001, \u0001LocalDate\u0001 sab immutable hain."
+    },
+    {
+     "t": "p",
+     "x": "Fayde: thread-safe (lock ki zaroorat nahi), HashMap key ke liye safe, cache kar sakte hain."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Class ko \u0001final\u0001 banao (koi subclass bana ke badal na sake).",
+      "2. Saare fields \u0001private final\u0001.",
+      "3. Setter \u0002nahi\u0002.",
+      "4. Constructor mein mutable cheez (List, Date, array) ki \u0002copy\u0002 lo.",
+      "5. Getter mein bhi copy ya unmodifiable view do. \"Badalna\" ho to naya object return karo (\u0001withSalary()\u0001)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Immutable Employee",
+     "x": "final class Employee {\n    private final String name;\n    private final int salary;\n    private final List<String> skills;\n\n    Employee(String name, int salary, List<String> skills) {\n        this.name = name;\n        this.salary = salary;\n        this.skills = List.copyOf(skills);      // defensive copy (unmodifiable)\n    }\n\n    String getName() { return name; }\n    int getSalary() { return salary; }\n    List<String> getSkills() { return skills; }  // already unmodifiable\n\n    Employee withSalary(int newSalary) {         // \"change\" = naya object\n        return new Employee(name, newSalary, skills);\n    }\n\n    public String toString() { return name + \" \" + salary + \" \" + skills; }\n}\n\nList<String> s = new ArrayList<>(List.of(\"Java\", \"SQL\"));\nEmployee e = new Employee(\"Ravi\", 50000, s);\ns.add(\"Hacking\");                       // bahar ki list badli\nSystem.out.println(e);                  // object pe koi asar nahi\n\nEmployee e2 = e.withSalary(60000);\nSystem.out.println(e + \" | \" + e2);\n\ntry {\n    e.getSkills().add(\"Spring\");\n} catch (UnsupportedOperationException ex) {\n    System.out.println(\"Cannot modify skills\");\n}",
+     "id": "p15-s1-c6",
+     "expected": "Ravi 50000 [Java, SQL]\nRavi 50000 [Java, SQL] | Ravi 60000 [Java, SQL]\nCannot modify skills"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Har \"change\" naya object banata hai. Copy O(n) hai (n = list size)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "List seedha assign kar di (\u0001this.skills = skills\u0001): bahar wala list badal ke object badal sakta hai.",
+      "Getter mein original mutable list return kar di.",
+      "Class \u0001final\u0001 nahi banayi: subclass method override karke mutable bana sakta hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Final Private, Setter Nahi, Copy Andar, Copy Bahar.\"\u0002 Java 16+ mein \u0001record Employee(String name, int salary) {}\u0001 bhi immutable hai (par List field ki copy phir bhi khud karni padti hai)."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Singleton (thread-safe + enum)",
+     "tag": "VERY HIGH",
+     "id": "p15-s1-m11"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Poore application mein class ka \u0002sirf ek object\u0002. Jaise: DB connection pool, logger, config."
+    },
+    {
+     "t": "p",
+     "x": "Teen tareeke yaad rakho: \u0002double-checked locking\u0002, \u0002Bill Pugh holder class\u0002, \u0002enum\u0002 (sabse best)."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Constructor \u0001private\u0001 (bahar se \u0001new\u0001 band).",
+      "2. \u0001static\u0001 field mein ek hi instance.",
+      "3. \u0001static getInstance()\u0001 se do.",
+      "4. Thread-safe: \u0001volatile\u0001 + do baar null check + \u0001synchronized\u0001 block. Ya holder class. Ya enum."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "3 thread-safe singletons",
+     "x": "class DbConnection {                       // 1) Double-checked locking\n    private static volatile DbConnection instance;\n    private DbConnection() { System.out.println(\"DbConnection created\"); }\n\n    static DbConnection getInstance() {\n        if (instance == null) {                    // check 1: har baar lock na lena pade\n            synchronized (DbConnection.class) {\n                if (instance == null) {            // check 2: doosra thread bana to nahi chuka?\n                    instance = new DbConnection();\n                }\n            }\n        }\n        return instance;\n    }\n}\n\nclass Config {                                // 2) Bill Pugh holder: lazy, lock nahi\n    private Config() { System.out.println(\"Config created\"); }\n    private static class Holder {\n        static final Config INSTANCE = new Config();   // pehli getInstance() pe load hota hai\n    }\n    static Config getInstance() { return Holder.INSTANCE; }\n}\n\nenum AppLogger {                              // 3) Enum: reflection + serialization safe\n    INSTANCE;\n    void log(String msg) { System.out.println(\"LOG: \" + msg); }\n}\n\nThread t1 = new Thread(() -> DbConnection.getInstance());\nThread t2 = new Thread(() -> DbConnection.getInstance());\nt1.start(); t2.start();\nt1.join(); t2.join();\nSystem.out.println(DbConnection.getInstance() == DbConnection.getInstance());\nSystem.out.println(Config.getInstance() == Config.getInstance());\nAppLogger.INSTANCE.log(\"app started\");",
+     "id": "p15-s1-c17",
+     "expected": "DbConnection created\ntrue\nConfig created\ntrue\nLOG: app started"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "getInstance() O(1). Double-checked locking mein lock sirf pehli baar lagta hai."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001volatile\u0001 bhool gaye: doosra thread aadha-bana (partially constructed) object dekh sakta hai.",
+      "Sirf ek null check: do thread ek saath andar aake do object bana dete hain.",
+      "Reflection (\u0001setAccessible(true)\u0001) aur serialization normal singleton tod dete hain. Enum ko nahi tod sakte."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Private constructor, static instance, static getter.\"\u0002 Thread-safe ke liye: \u0002\"V-2-S\"\u0002 = Volatile, 2 null check, Synchronized. Best answer: \"enum Singleton { INSTANCE; }\" (Effective Java, Joshua Bloch)."
+    },
+    {
+     "t": "method",
+     "name": "⭐ equals() aur hashCode()",
+     "tag": "VERY HIGH",
+     "id": "p15-s1-m22"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0001==\u0001 reference compare karta hai (same object?). \u0001equals()\u0001 content compare karta hai (same value?)."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Contract:\u0002 do object \u0001equals\u0001 hain to unka \u0001hashCode\u0001 \u0002same hona hi chahiye\u0002. Ulta zaroori nahi (same hash, alag object ho sakte hain: collision)."
+    },
+    {
+     "t": "p",
+     "x": "HashMap / HashSet pehle \u0001hashCode\u0001 se bucket dhundhte hain, phir \u0001equals\u0001 se match. Sirf equals override kiya to HashSet duplicates rakh lega."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001this == o\u0001 to true.",
+      "2. \u0001o == null\u0001 ya class alag to false.",
+      "3. Cast karo aur important fields compare karo.",
+      "4. \u0001hashCode()\u0001 mein wahi fields: \u0001Objects.hash(x, y)\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "equals + hashCode contract",
+     "x": "class Point {\n    final int x, y;\n    Point(int x, int y) { this.x = x; this.y = y; }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;                          // same reference\n        if (o == null || getClass() != o.getClass()) return false;\n        Point p = (Point) o;\n        return x == p.x && y == p.y;                         // fields compare\n    }\n\n    @Override\n    public int hashCode() {\n        return Objects.hash(x, y);                           // wahi fields jo equals mein\n    }\n}\n\nclass BadPoint {                                             // sirf equals, hashCode nahi\n    final int x, y;\n    BadPoint(int x, int y) { this.x = x; this.y = y; }\n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof BadPoint)) return false;\n        BadPoint p = (BadPoint) o;\n        return x == p.x && y == p.y;\n    }\n}\n\nPoint a = new Point(1, 2), b = new Point(1, 2);\nSystem.out.println(a == b);               // false: alag objects\nSystem.out.println(a.equals(b));          // true: same content\n\nSet<Point> good = new HashSet<>(List.of(a));\ngood.add(b);\nSystem.out.println(\"Point set size = \" + good.size());\n\nSet<BadPoint> bad = new HashSet<>();\nbad.add(new BadPoint(1, 2));\nbad.add(new BadPoint(1, 2));\nSystem.out.println(\"BadPoint set size = \" + bad.size());\nSystem.out.println(bad.contains(new BadPoint(1, 2)));",
+     "id": "p15-s1-c29",
+     "expected": "false\ntrue\nPoint set size = 1\nBadPoint set size = 2\nfalse"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Achha hashCode -> HashMap get/put O(1). Sab objects ka same hash -> O(n) (ya tree bucket mein O(log n))."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001equals(Point p)\u0001 likh diya (overload ho gaya, override nahi). Parameter hamesha \u0001Object\u0001 hota hai. \u0001@Override\u0001 lagao, compiler pakad lega.",
+      "equals mein jo field use ki, hashCode mein nahi (ya ulta).",
+      "Mutable field se hash banaya aur object HashSet mein daalne ke baad field badal di: object \"kho\" jaata hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"equals badla to hashCode badlo: dono jodi mein aate hain.\"\u0002 Equal -> same hash (must). Same hash -> equal (zaroori nahi). Order: \u0002same? null? class? fields?\u0002"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Employee sorting (Comparable, Comparator)",
+     "tag": "VERY HIGH",
+     "id": "p15-s1-m34"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Comparable:\u0002 class ke andar \u0001compareTo()\u0001. Ek hi \"natural order\" (jaise id se). \u0001Collections.sort(list)\u0001."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Comparator:\u0002 bahar alag object \u0001compare(a, b)\u0001. Kitne bhi orders (salary, name, dept). Java 8: \u0001Comparator.comparing(...)\u0001."
+    },
+    {
+     "t": "p",
+     "x": "Return: negative = a pehle, 0 = barabar, positive = b pehle."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Natural order: \u0001implements Comparable<Employee>\u0001 aur \u0001compareTo\u0001 mein \u0001Integer.compare(id, o.id)\u0001.",
+      "2. Custom: \u0001Comparator.comparing(Employee::getName)\u0001.",
+      "3. Ulta: \u0001.reversed()\u0001. Tie todne ke liye: \u0001.thenComparing(...)\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Comparable vs Comparator",
+     "x": "class Employee implements Comparable<Employee> {\n    int id; String name; String dept; int salary;\n    Employee(int id, String name, String dept, int salary) {\n        this.id = id; this.name = name; this.dept = dept; this.salary = salary;\n    }\n    String getName() { return name; }\n    String getDept() { return dept; }\n    int getSalary() { return salary; }\n\n    @Override\n    public int compareTo(Employee o) {          // natural order: id\n        return Integer.compare(this.id, o.id);\n    }\n    public String toString() { return id + \"-\" + name + \"-\" + salary; }\n}\n\nList<Employee> list = new ArrayList<>(List.of(\n    new Employee(3, \"Ravi\", \"IT\", 60000),\n    new Employee(1, \"Anita\", \"HR\", 45000),\n    new Employee(4, \"Mohan\", \"IT\", 60000),\n    new Employee(2, \"Zara\", \"Sales\", 70000)));\n\nCollections.sort(list);                                     // Comparable\nSystem.out.println(\"By id:      \" + list);\n\nlist.sort(Comparator.comparing(Employee::getName));          // Comparator\nSystem.out.println(\"By name:    \" + list);\n\nlist.sort(Comparator.comparingInt(Employee::getSalary).reversed()\n        .thenComparing(Employee::getName));                 // salary desc, phir name\nSystem.out.println(\"Salary desc:\" + list);\n\nlist.sort(new Comparator<Employee>() {                       // purana (Java 7) tareeka\n    public int compare(Employee a, Employee b) {\n        return a.getDept().compareTo(b.getDept());\n    }\n});\nSystem.out.println(\"By dept:    \" + list);",
+     "id": "p15-s1-c41",
+     "expected": "By id:      [1-Anita-45000, 2-Zara-70000, 3-Ravi-60000, 4-Mohan-60000]\nBy name:    [1-Anita-45000, 4-Mohan-60000, 3-Ravi-60000, 2-Zara-70000]\nSalary desc:[2-Zara-70000, 4-Mohan-60000, 3-Ravi-60000, 1-Anita-45000]\nBy dept:    [1-Anita-45000, 4-Mohan-60000, 3-Ravi-60000, 2-Zara-70000]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Sorting O(n log n). \u0001list.sort\u0001 stable hai: barabar elements ka purana order bana rehta hai."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001return a.salary - b.salary;\u0001 bade/negative numbers pe overflow ho sakta hai. \u0001Integer.compare\u0001 use karo.",
+      "\u0001comparing(...).reversed()\u0001 lambda ke saath type nahi samajhta: \u0001(Employee e) -> e.salary\u0001 likho ya method reference use karo.",
+      "Comparable mein sirf ek order hota hai. Doosra order chahiye to Comparator."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002Comparable = \"able\" = khud compare karne ki ability (andar, compareTo, ek order). Comparator = \"ator\" = bahar ka operator (compare, kai orders).\u0002 Negative = pehla pehle."
+    },
+    {
+     "t": "method",
+     "name": "Custom exception",
+     "tag": "HIGH",
+     "id": "p15-s1-m46"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Apni business problem ke liye apna exception: \u0001InsufficientBalanceException\u0001. Message saaf hota hai aur alag se catch kar sakte hain."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Checked\u0002 (\u0001extends Exception\u0001): compiler \u0001throws\u0001 / \u0001try-catch\u0001 force karta hai. Recoverable cheezon ke liye."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Unchecked\u0002 (\u0001extends RuntimeException\u0001): force nahi. Programming galti / invalid input ke liye."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001class XyzException extends Exception\u0001 (ya RuntimeException).",
+      "2. Constructor jo \u0001super(message)\u0001 call kare (cause bhi le sakta hai: \u0001super(msg, cause)\u0001).",
+      "3. Method mein \u0001throw new XyzException(...)\u0001, signature mein \u0001throws XyzException\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Checked + unchecked custom exception",
+     "x": "class InsufficientBalanceException extends Exception {      // checked\n    private final double shortBy;\n    InsufficientBalanceException(String msg, double shortBy) {\n        super(msg);\n        this.shortBy = shortBy;\n    }\n    double getShortBy() { return shortBy; }\n}\n\nclass InvalidAmountException extends RuntimeException {        // unchecked\n    InvalidAmountException(String msg) { super(msg); }\n}\n\nclass Account {\n    private double balance;\n    Account(double balance) { this.balance = balance; }\n\n    void withdraw(double amount) throws InsufficientBalanceException {\n        if (amount <= 0) throw new InvalidAmountException(\"Amount must be positive: \" + amount);\n        if (amount > balance)\n            throw new InsufficientBalanceException(\"Balance is \" + balance, amount - balance);\n        balance -= amount;\n        System.out.println(\"Withdrawn \" + amount + \", left \" + balance);\n    }\n}\n\nAccount acc = new Account(1000);\ntry {\n    acc.withdraw(300);\n    acc.withdraw(900);\n} catch (InsufficientBalanceException e) {\n    System.out.println(\"Error: \" + e.getMessage() + \", short by \" + e.getShortBy());\n}\ntry {\n    acc.withdraw(-5);\n} catch (InvalidAmountException | InsufficientBalanceException e) {\n    System.out.println(\"Error: \" + e.getMessage());\n}",
+     "id": "p15-s1-c53",
+     "expected": "Withdrawn 300.0, left 700.0\nError: Balance is 700.0, short by 200.0\nError: Amount must be positive: -5.0"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Exception banana mehenga hai (stack trace bharna). Normal flow control ke liye exception mat use karo."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001catch (Exception e) {}\u0001 khaali chhod diya: error nigal liya, debug impossible.",
+      "Original exception chhupa diya. Wrap karte waqt cause pass karo: \u0001new MyException(\"msg\", e)\u0001.",
+      "Har cheez ke liye checked exception: caller pareshan ho jaata hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Exception = check karo (checked), Runtime = run pe dikhega (unchecked).\"\u0002 Recover kar sakte ho? checked. Programmer ki galti? unchecked."
+    },
+    {
+     "t": "method",
+     "name": "Builder / Factory ka code",
+     "tag": "HIGH",
+     "id": "p15-s1-m58"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Builder:\u0002 bahut saare (optional) parameters ho to constructor \u0001new User(\"a\", null, 0, true, null)\u0001 padhna mushkil. Builder se: \u0001User.builder(\"Ravi\").age(25).city(\"Pune\").build()\u0001."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Static factory method:\u0002 constructor ki jagah naam wala static method: \u0001User.guest()\u0001, \u0001List.of()\u0001, \u0001Integer.valueOf()\u0001. Naam se matlab samajh aata hai, cache bhi kar sakte hain."
+    },
+    {
+     "t": "p",
+     "x": "Pura Factory pattern aur Builder ka detail: \u0002Design patterns\u0002 section mein."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Main class ke fields \u0001final\u0001, constructor \u0001private\u0001 jo Builder leta hai.",
+      "2. \u0001static class Builder\u0001: wahi fields, har setter \u0001this\u0001 return kare (chaining).",
+      "3. \u0001build()\u0001 mein validation karke \u0001new User(this)\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Builder + static factory",
+     "x": "class User {\n    private final String name;      // required\n    private final int age;          // optional\n    private final String city;      // optional\n\n    private User(Builder b) { this.name = b.name; this.age = b.age; this.city = b.city; }\n\n    static Builder builder(String name) { return new Builder(name); }\n    static User guest() { return builder(\"guest\").build(); }       // static factory method\n\n    static class Builder {\n        private final String name;\n        private int age;\n        private String city = \"Unknown\";\n        Builder(String name) { this.name = name; }\n        Builder age(int age) { this.age = age; return this; }       // return this = chaining\n        Builder city(String city) { this.city = city; return this; }\n        User build() {\n            if (age < 0) throw new IllegalStateException(\"age < 0\");\n            return new User(this);\n        }\n    }\n    public String toString() { return name + \"(\" + age + \", \" + city + \")\"; }\n}\n\nUser u1 = User.builder(\"Ravi\").age(25).city(\"Pune\").build();\nUser u2 = User.builder(\"Anita\").build();\nSystem.out.println(u1);\nSystem.out.println(u2);\nSystem.out.println(User.guest());",
+     "id": "p15-s1-c65",
+     "expected": "Ravi(25, Pune)\nAnita(0, Unknown)\nguest(0, Unknown)"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(1). Extra Builder object banta hai, par code padhne mein bahut aasan."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Builder ke setter \u0001this\u0001 return nahi karte: chaining nahi hogi.",
+      "\u0001build()\u0001 mein validation nahi: adhoora object ban jaata hai.",
+      "Main class ka public constructor bhi chhod diya: builder bypass ho jaata hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002Builder = \"order dena\": \u0001.size().cheese().build()\u0001.\u0002 \u0002Factory = \"dukaan\": naam bolo, object lo.\u0002 Builder: \u0001return this\u0001. Factory: \u0001static\u0001 method."
+    }
+   ]
+  },
+  {
+   "title": "Strings",
+   "id": "p15-s2",
+   "blocks": [
+    {
+     "t": "method",
+     "name": "⭐ Reverse a string (bina reverse() ke)",
+     "tag": "VERY HIGH",
+     "id": "p15-s2-m0"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "String immutable hai, isliye \u0001char[]\u0001 banao, \u0002do pointer\u0002 (shuru \u0001l\u0001, aakhir \u0001r\u0001) se swap karo, beech tak."
+    },
+    {
+     "t": "p",
+     "x": "Doosra tareeka: aakhir se loop chala ke \u0001StringBuilder\u0001 mein append."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001char[] c = s.toCharArray()\u0001; \u0001l = 0\u0001, \u0001r = length - 1\u0001.",
+      "2. Jab tak \u0001l < r\u0001: swap \u0001c[l]\u0001, \u0001c[r]\u0001; \u0001l++\u0001, \u0001r--\u0001.",
+      "3. \u0001new String(c)\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Reverse: two pointers, loop, recursion",
+     "x": "static String reverse(String s) {\n    char[] c = s.toCharArray();\n    int l = 0, r = c.length - 1;\n    while (l < r) {                    // two pointers, beech tak\n        char t = c[l];\n        c[l] = c[r];\n        c[r] = t;\n        l++; r--;\n    }\n    return new String(c);\n}\n\nstatic String reverseLoop(String s) {\n    StringBuilder sb = new StringBuilder();\n    for (int i = s.length() - 1; i >= 0; i--) sb.append(s.charAt(i));\n    return sb.toString();\n}\n\nstatic String reverseRec(String s) {    // recursion (interview follow-up)\n    if (s.length() <= 1) return s;\n    return reverseRec(s.substring(1)) + s.charAt(0);\n}\n\nSystem.out.println(reverse(\"interview\"));\nSystem.out.println(reverseLoop(\"Java 17\"));\nSystem.out.println(reverseRec(\"abc\"));\nSystem.out.println(\"[\" + reverse(\"\") + \"]\");",
+     "id": "p15-s2-c6",
+     "expected": "weivretni\n71 avaJ\ncba\n[]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(n) space (char array). Recursion O(n²) hai (har substring nayi string)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Loop mein \u0001result = result + ch\u0001 (String concat): har baar nayi string, O(n²). \u0001StringBuilder\u0001 use karo.",
+      "\u0001i >= 0\u0001 ki jagah \u0001i > 0\u0001: pehla character chhoot jaata hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Do pointer, beech mein milo, swap karo.\"\u0002 Yahi template palindrome, array reverse, rotate mein bhi aata hai."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Palindrome",
+     "tag": "VERY HIGH",
+     "id": "p15-s2-m11"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Aage se aur peeche se same: \u0001madam\u0001, \u0001racecar\u0001, \u0001121\u0001."
+    },
+    {
+     "t": "p",
+     "x": "Reverse banane ki zaroorat nahi: do pointer se compare karo, pehla mismatch -> false."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001l = 0\u0001, \u0001r = n - 1\u0001.",
+      "2. \u0001charAt(l) != charAt(r)\u0001 -> false. Warna \u0001l++\u0001, \u0001r--\u0001.",
+      "3. Sentence wala version: letter/digit ke alawa sab skip karo, lowercase mein compare karo."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Palindrome: string, sentence, number",
+     "x": "static boolean isPalindrome(String s) {\n    int l = 0, r = s.length() - 1;\n    while (l < r) {\n        if (s.charAt(l) != s.charAt(r)) return false;\n        l++; r--;\n    }\n    return true;\n}\n\n// \"A man, a plan, a canal: Panama\" -> sirf letters/digits, case ignore\nstatic boolean isPalindromeSentence(String s) {\n    int l = 0, r = s.length() - 1;\n    while (l < r) {\n        while (l < r && !Character.isLetterOrDigit(s.charAt(l))) l++;\n        while (l < r && !Character.isLetterOrDigit(s.charAt(r))) r--;\n        if (Character.toLowerCase(s.charAt(l)) != Character.toLowerCase(s.charAt(r))) return false;\n        l++; r--;\n    }\n    return true;\n}\n\nstatic boolean isPalindromeNumber(int x) {\n    if (x < 0) return false;\n    int orig = x, rev = 0;\n    while (x > 0) { rev = rev * 10 + x % 10; x /= 10; }\n    return orig == rev;\n}\n\nSystem.out.println(isPalindrome(\"madam\"));\nSystem.out.println(isPalindrome(\"hello\"));\nSystem.out.println(isPalindromeSentence(\"A man, a plan, a canal: Panama\"));\nSystem.out.println(isPalindromeNumber(12321));",
+     "id": "p15-s2-c17",
+     "expected": "true\nfalse\ntrue\ntrue"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(1) extra space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001s == new StringBuilder(s).reverse().toString()\u0001: \u0001==\u0001 reference compare karta hai. \u0001equals\u0001 use karo.",
+      "Case ignore karna bhool gaye (\u0001Madam\u0001).",
+      "Andar ke \u0001while\u0001 mein \u0001l < r\u0001 check nahi: index bahar chala jaata hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Reverse mat banao, dono taraf se milao.\"\u0002 Same two-pointer template, bas swap ki jagah compare."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Character count (frequency)",
+     "tag": "VERY HIGH",
+     "id": "p15-s2-m22"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Har character kitni baar aaya. Do tareeke:"
+    },
+    {
+     "t": "p",
+     "x": "Sirf \u0001a-z\u0001 ho to \u0002\u0001int[26]\u0001\u0002 (index = \u0001ch - 'a'\u0001). Sabse tez."
+    },
+    {
+     "t": "p",
+     "x": "Koi bhi character ho to \u0002\u0001HashMap<Character, Integer>\u0001\u0002, \u0001merge(ch, 1, Integer::sum)\u0001. Order chahiye to \u0001LinkedHashMap\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Har char pe loop.",
+      "2. Array: \u0001freq[ch - 'a']++\u0001. Map: \u0001map.merge(ch, 1, Integer::sum)\u0001.",
+      "3. Print karo jo 0 se zyada hain."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Frequency: int[26], LinkedHashMap, stream",
+     "x": "String s = \"programming\";\n\nint[] freq = new int[26];                      // 1) array (sirf a-z)\nfor (char ch : s.toCharArray()) freq[ch - 'a']++;\nfor (int i = 0; i < 26; i++)\n    if (freq[i] > 0) System.out.print((char) ('a' + i) + \"=\" + freq[i] + \" \");\nSystem.out.println();\n\nMap<Character, Integer> map = new LinkedHashMap<>();   // 2) map (insertion order)\nfor (char ch : s.toCharArray()) map.merge(ch, 1, Integer::sum);\nSystem.out.println(map);\n\nMap<Character, Long> st = s.chars()                    // 3) stream\n        .mapToObj(c -> (char) c)\n        .collect(Collectors.groupingBy(c -> c, TreeMap::new, Collectors.counting()));\nSystem.out.println(st);",
+     "id": "p15-s2-c29",
+     "expected": "a=1 g=2 i=1 m=2 n=1 o=1 p=1 r=2 \n{p=1, r=2, o=1, g=2, a=1, m=2, i=1, n=1}\n{a=1, g=2, i=1, m=2, n=1, o=1, p=1, r=2}"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time. Array O(1) space (26 fixed), map O(k) (k = alag characters)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Uppercase / space pe \u0001ch - 'a'\u0001 negative ya 26+ ho jaata hai -> ArrayIndexOutOfBounds. Pehle \u0001toLowerCase()\u0001 ya map use karo.",
+      "\u0001map.put(ch, map.get(ch) + 1)\u0001 pehli baar null deta hai -> NullPointerException. \u0001getOrDefault(ch, 0) + 1\u0001 ya \u0001merge\u0001."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Ginti = int[26] ya merge(ch, 1, Integer::sum).\"\u0002 Yeh ek counting template anagram, duplicates, first non-repeating sab mein lagta hai."
+    },
+    {
+     "t": "method",
+     "name": "⭐ First non-repeating character",
+     "tag": "VERY HIGH",
+     "id": "p15-s2-m34"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Pehla character jo sirf \u0002ek baar\u0002 aaya. \u0001swiss\u0001 -> \u0001w\u0001."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Do pass:\u0002 pehle pass mein count karo, doosre pass mein string ke order mein pehla count==1 dhundho."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Pass 1: \u0001freq[ch]++\u0001.",
+      "2. Pass 2: string pe dobara loop, pehla \u0001freq == 1\u0001 return.",
+      "3. Koi nahi mila to \u0001'_'\u0001 ya -1."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "First non-repeating: two passes",
+     "x": "static char firstUnique(String s) {\n    int[] freq = new int[256];                       // ASCII\n    for (char ch : s.toCharArray()) freq[ch]++;      // pass 1: count\n    for (char ch : s.toCharArray())                  // pass 2: string ke order mein\n        if (freq[ch] == 1) return ch;\n    return '_';\n}\n\nstatic Character firstUniqueMap(String s) {\n    Map<Character, Integer> m = new LinkedHashMap<>(); // order yaad rakhta hai\n    for (char ch : s.toCharArray()) m.merge(ch, 1, Integer::sum);\n    for (Map.Entry<Character, Integer> e : m.entrySet())\n        if (e.getValue() == 1) return e.getKey();\n    return null;\n}\n\nSystem.out.println(firstUnique(\"swiss\"));\nSystem.out.println(firstUnique(\"leetcode\"));\nSystem.out.println(firstUnique(\"aabb\"));\nSystem.out.println(firstUniqueMap(\"aabbcdc\"));",
+     "id": "p15-s2-c40",
+     "expected": "w\nl\n_\nd"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(1) space (256 fixed)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Doosra pass \u0001HashMap\u0001 pe chalaya: HashMap order nahi rakhta, galat answer. String pe chalao ya \u0001LinkedHashMap\u0001.",
+      "Ek hi pass mein answer dene ki koshish: aage aane wala duplicate abhi pata nahi."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Pehle gino, phir string ke order mein dhundho.\"\u0002 Order chahiye = LinkedHashMap."
+    },
+    {
+     "t": "method",
+     "name": "Anagram",
+     "tag": "HIGH",
+     "id": "p15-s2-m45"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Same letters, same ginti, alag order: \u0001listen\u0001 / \u0001silent\u0001."
+    },
+    {
+     "t": "p",
+     "x": "Tareeka 1: dono ko sort karo, compare karo (O(n log n))."
+    },
+    {
+     "t": "p",
+     "x": "Tareeka 2 (better): \u0001int[26]\u0001: pehli string se \u0001++\u0001, doosri se \u0001--\u0001. Sab 0 = anagram (O(n))."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Length alag -> false.",
+      "2. \u0001count[a.charAt(i) - 'a']++\u0001, \u0001count[b.charAt(i) - 'a']--\u0001.",
+      "3. Koi bhi count != 0 -> false."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Anagram: count array + sort",
+     "x": "static boolean isAnagram(String a, String b) {\n    if (a.length() != b.length()) return false;\n    int[] count = new int[26];\n    for (int i = 0; i < a.length(); i++) {\n        count[a.charAt(i) - 'a']++;\n        count[b.charAt(i) - 'a']--;\n    }\n    for (int c : count) if (c != 0) return false;\n    return true;\n}\n\nstatic boolean isAnagramSort(String a, String b) {\n    char[] x = a.replace(\" \", \"\").toLowerCase().toCharArray();\n    char[] y = b.replace(\" \", \"\").toLowerCase().toCharArray();\n    Arrays.sort(x);\n    Arrays.sort(y);\n    return Arrays.equals(x, y);\n}\n\nSystem.out.println(isAnagram(\"listen\", \"silent\"));\nSystem.out.println(isAnagram(\"rat\", \"car\"));\nSystem.out.println(isAnagramSort(\"Dormitory\", \"Dirty room\"));",
+     "id": "p15-s2-c52",
+     "expected": "true\nfalse\ntrue"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Count: O(n) time, O(1) space. Sort: O(n log n)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Length check bhool gaye.",
+      "Sorted arrays ko \u0001x == y\u0001 ya \u0001x.equals(y)\u0001 se compare kiya (reference). \u0001Arrays.equals(x, y)\u0001 chahiye."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Ek string se jodo (++), doosri se ghatao (--), sab zero = anagram.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "Duplicate characters",
+     "tag": "HIGH",
+     "id": "p15-s2-m57"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Kaunse characters ek se zyada baar aaye. Counting template, phir \u0001count > 1\u0001 wale print."
+    },
+    {
+     "t": "p",
+     "x": "Sirf \"duplicate hai ya nahi\" chahiye to \u0001HashSet\u0001: \u0001add()\u0001 false de to duplicate."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001LinkedHashMap\u0001 mein count (space skip).",
+      "2. Jinka count > 1, unhe print."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Duplicate characters: map + set",
+     "x": "String s = \"programming language\";\n\nMap<Character, Integer> m = new LinkedHashMap<>();\nfor (char ch : s.toCharArray())\n    if (ch != ' ') m.merge(ch, 1, Integer::sum);\nm.forEach((ch, c) -> { if (c > 1) System.out.print(ch + \"=\" + c + \" \"); });\nSystem.out.println();\n\nSet<Character> seen = new HashSet<>(), dup = new LinkedHashSet<>();\nfor (char ch : s.toCharArray())\n    if (ch != ' ' && !seen.add(ch)) dup.add(ch);      // add false = pehle se tha\nSystem.out.println(\"Duplicates: \" + dup);",
+     "id": "p15-s2-c63",
+     "expected": "r=2 g=4 a=3 m=2 n=2 \nDuplicates: [r, m, g, a, n]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(k) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Nested loop (har char ke liye poori string): O(n²). Map/set se O(n).",
+      "Space ko bhi duplicate gin liya."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"\u0001set.add()\u0001 false = duplicate.\"\u0002 Count chahiye to map, sirf haan/na chahiye to set."
+    },
+    {
+     "t": "method",
+     "name": "Sentence ke words reverse",
+     "tag": "HIGH",
+     "id": "p15-s2-m68"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0001\"Java is fun\"\u0001 -> \u0001\"fun is Java\"\u0001. Words ka order ulta, word ke andar letters nahi."
+    },
+    {
+     "t": "p",
+     "x": "\u0001trim().split(\"\\\\s+\")\u0001 (ek ya zyada space pe todo), phir aakhir se jodo."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001String[] w = s.trim().split(\"\\\\s+\")\u0001.",
+      "2. \u0001i = w.length - 1\u0001 se \u00010\u0001 tak StringBuilder mein append, beech mein space.",
+      "3. Follow-up: har word ke letters reverse karo (order same)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Reverse words + reverse each word",
+     "x": "static String reverseWords(String s) {\n    String[] w = s.trim().split(\"\\\\s+\");          // extra spaces bhi handle\n    StringBuilder sb = new StringBuilder();\n    for (int i = w.length - 1; i >= 0; i--) {\n        sb.append(w[i]);\n        if (i > 0) sb.append(' ');\n    }\n    return sb.toString();\n}\n\nstatic String reverseEachWord(String s) {          // \"Java is fun\" -> \"avaJ si nuf\"\n    StringBuilder out = new StringBuilder();\n    for (String w : s.split(\" \")) {\n        out.append(new StringBuilder(w).reverse()).append(' ');\n    }\n    return out.toString().trim();\n}\n\nSystem.out.println(reverseWords(\"Java is fun\"));\nSystem.out.println(\"[\" + reverseWords(\"  the sky   is blue \") + \"]\");\nSystem.out.println(reverseEachWord(\"Java is fun\"));\n\nList<String> words = Arrays.asList(\"I love Java\".split(\" \"));\nCollections.reverse(words);                         // short tareeka\nSystem.out.println(String.join(\" \", words));",
+     "id": "p15-s2-c74",
+     "expected": "fun is Java\n[blue is sky the]\navaJ si nuf\nJava love I"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(n) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001split(\" \")\u0001 ek se zyada space pe khaali strings deta hai. \u0001\\\\s+\u0001 aur pehle \u0001trim()\u0001.",
+      "Aakhir mein extra space chhoot jaata hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Todo (split), ulta chalo, jodo (join).\"\u0002 Words ulte = split + ulta loop. Letters ulte = har word pe reverse."
+    },
+    {
+     "t": "method",
+     "name": "Vowels aur consonants count",
+     "tag": "HIGH",
+     "id": "p15-s2-m79"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Har character: letter hai? to vowel (\u0001aeiou\u0001) ya consonant. Digit, space, symbol ko gino mat."
+    },
+    {
+     "t": "p",
+     "x": "\u0001\"aeiou\".indexOf(ch) != -1\u0001 vowel check ka aasan tareeka."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001toLowerCase()\u0001.",
+      "2. \u0001Character.isLetter(ch)\u0001 nahi to skip.",
+      "3. Vowel -> \u0001v++\u0001, warna \u0001c++\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Vowels / consonants",
+     "x": "String s = \"Hello World 2024!\";\nint vowels = 0, consonants = 0;\nfor (char ch : s.toLowerCase().toCharArray()) {\n    if (!Character.isLetter(ch)) continue;          // digit, space, ! skip\n    if (\"aeiou\".indexOf(ch) != -1) vowels++;\n    else consonants++;\n}\nSystem.out.println(\"Vowels = \" + vowels + \", Consonants = \" + consonants);\n\nlong v = s.toLowerCase().chars().filter(c -> \"aeiou\".indexOf(c) != -1).count();  // stream\nSystem.out.println(\"Vowels (stream) = \" + v);",
+     "id": "p15-s2-c85",
+     "expected": "Vowels = 3, Consonants = 7\nVowels (stream) = 3"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(1) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Uppercase vowel (\u0001E\u0001, \u0001O\u0001) miss kar diye.",
+      "Space aur digits ko consonant gin liya."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Pehle letter hai? Phir vowel hai?\"\u0002 Do sawaal, isi order mein."
+    },
+    {
+     "t": "method",
+     "name": "String compression + rotation check",
+     "tag": "BONUS",
+     "id": "p15-s2-m90"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Compression:\u0002 \u0001aaabbc\u0001 -> \u0001a3b2c1\u0001. Consecutive same characters gino (run-length encoding)."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Rotation:\u0002 \u0001waterbottle\u0001 kya \u0001erbottlewat\u0001 ka rotation hai? Trick: \u0001(s1 + s1).contains(s2)\u0001 aur length same."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Compression: \u0001count = 1\u0001, agla same to \u0001count++\u0001, warna append \u0001ch + count\u0001, reset.",
+      "2. Rotation: length same aur \u0001(a + a).contains(b)\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Compression + rotation",
+     "x": "static String compress(String s) {\n    StringBuilder sb = new StringBuilder();\n    int count = 1;\n    for (int i = 1; i <= s.length(); i++) {\n        if (i < s.length() && s.charAt(i) == s.charAt(i - 1)) count++;\n        else {\n            sb.append(s.charAt(i - 1)).append(count);\n            count = 1;\n        }\n    }\n    return sb.toString();\n}\n\nstatic boolean isRotation(String a, String b) {\n    return a.length() == b.length() && (a + a).contains(b);\n}\n\nSystem.out.println(compress(\"aaabbc\"));\nSystem.out.println(compress(\"abcd\"));\nSystem.out.println(isRotation(\"waterbottle\", \"erbottlewat\"));\nSystem.out.println(isRotation(\"abcd\", \"acbd\"));",
+     "id": "p15-s2-c96",
+     "expected": "a3b2c1\na1b1c1d1\ntrue\nfalse"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Compression O(n). Rotation O(n) (contains average case)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Compression mein aakhri group append karna bhool gaye (isliye loop \u0001i <= length\u0001 tak)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002Rotation = \"khud se jodo, andar dhundho\".\u0002 Compression = \"jab tak same, gino\"."
+    }
+   ]
+  },
+  {
+   "title": "Arrays",
+   "id": "p15-s3",
+   "blocks": [
+    {
+     "t": "method",
+     "name": "⭐ Second largest element",
+     "tag": "VERY HIGH",
+     "id": "p15-s3-m0"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Sort karke \u0001a[n-2]\u0001 galat ho sakta hai (duplicates: \u0001{5, 5, 3}\u0001) aur O(n log n) hai."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Ek pass:\u0002 do variable \u0001first\u0001, \u0001second\u0001. Bada mila to \u0001second = first\u0001, \u0001first = naya\u0001. Beech wala mila to sirf \u0001second\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001first = second = Integer.MIN_VALUE\u0001.",
+      "2. \u0001x > first\u0001: \u0001second = first; first = x\u0001.",
+      "3. Warna \u0001x > second && x != first\u0001: \u0001second = x\u0001.",
+      "4. \u0001second\u0001 abhi bhi MIN_VALUE -> second largest nahi hai."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Second largest in one pass",
+     "x": "static int secondLargest(int[] a) {\n    int first = Integer.MIN_VALUE, second = Integer.MIN_VALUE;\n    for (int x : a) {\n        if (x > first) {\n            second = first;              // purana first neeche khisko\n            first = x;\n        } else if (x > second && x != first) {\n            second = x;                  // beech wala\n        }\n    }\n    return second;                       // MIN_VALUE = nahi mila\n}\n\nSystem.out.println(secondLargest(new int[]{12, 35, 1, 10, 34, 1}));\nSystem.out.println(secondLargest(new int[]{5, 5, 3}));\nSystem.out.println(secondLargest(new int[]{7, 7, 7}) == Integer.MIN_VALUE ? \"No second largest\" : \"found\");\n\nint sl = Arrays.stream(new int[]{12, 35, 1, 10, 34, 1})       // stream version\n        .boxed().distinct().sorted(Comparator.reverseOrder()).skip(1).findFirst().orElse(-1);\nSystem.out.println(sl);",
+     "id": "p15-s3-c6",
+     "expected": "34\n3\nNo second largest\n34"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(1) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001x != first\u0001 check nahi: \u0001{5, 5, 3}\u0001 mein second = 5 aa jayega.",
+      "\u0001first = 0\u0001 se shuru kiya: saare negative numbers pe galat."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Bada aaya to purana neeche khisko.\"\u0002 (\u0001second = first; first = x\u0001). Same logic second highest salary mein."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Duplicates hatana (remove duplicates)",
+     "tag": "VERY HIGH",
+     "id": "p15-s3-m11"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Sorted array, in-place\u0002 (LeetCode 26): duplicates saath mein hote hain. Ek pointer \u0001k\u0001 jahan agla unique likhna hai."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Unsorted:\u0002 \u0001LinkedHashSet\u0001 (order bhi bachta hai) ya stream \u0001distinct()\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001k = 1\u0001.",
+      "2. \u0001i = 1..n-1\u0001: \u0001a[i] != a[k-1]\u0001 to \u0001a[k++] = a[i]\u0001.",
+      "3. Pehle \u0001k\u0001 elements unique hain."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Remove duplicates: in-place + set + stream",
+     "x": "static int removeDuplicatesSorted(int[] a) {\n    if (a.length == 0) return 0;\n    int k = 1;                                   // agla unique kahan likhna hai\n    for (int i = 1; i < a.length; i++)\n        if (a[i] != a[k - 1]) a[k++] = a[i];\n    return k;\n}\n\nint[] a = {1, 1, 2, 2, 2, 3, 4, 4};\nint k = removeDuplicatesSorted(a);\nSystem.out.println(k + \" -> \" + Arrays.toString(Arrays.copyOf(a, k)));\n\nint[] b = {4, 2, 4, 1, 2, 9};                      // unsorted\nSet<Integer> set = new LinkedHashSet<>();\nfor (int x : b) set.add(x);\nSystem.out.println(set);\n\nSystem.out.println(Arrays.toString(Arrays.stream(b).distinct().toArray()));",
+     "id": "p15-s3-c17",
+     "expected": "4 -> [1, 2, 3, 4]\n[4, 2, 1, 9]\n[4, 2, 1, 9]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "In-place: O(n) time, O(1) space. Set: O(n) time, O(n) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Unsorted array pe sorted wala two-pointer chala diya.",
+      "\u0001HashSet\u0001 use kiya aur order maang liya: \u0001LinkedHashSet\u0001 chahiye."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"k = likhne ki jagah, i = padhne ki jagah.\"\u0002 Read pointer aage, write pointer sirf naye pe aage."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Two Sum",
+     "tag": "VERY HIGH",
+     "id": "p15-s3-m22"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Do numbers dhundho jinka sum \u0001target\u0001 ho, unke index return karo."
+    },
+    {
+     "t": "p",
+     "x": "Brute force: har pair O(n²). \u0002Better: HashMap\u0002 mein dekhe hue number -> index. Har \u0001x\u0001 ke liye check karo \u0001target - x\u0001 (complement) map mein hai?"
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001Map<Integer, Integer> seen\u0001.",
+      "2. Har \u0001i\u0001: \u0001need = target - a[i]\u0001.",
+      "3. \u0001seen\u0001 mein \u0001need\u0001 hai -> \u0001{seen.get(need), i}\u0001.",
+      "4. Warna \u0001seen.put(a[i], i)\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Two Sum: HashMap + two pointers",
+     "x": "static int[] twoSum(int[] a, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();   // number -> index\n    for (int i = 0; i < a.length; i++) {\n        int need = target - a[i];\n        if (seen.containsKey(need)) return new int[]{seen.get(need), i};\n        seen.put(a[i], i);                          // check ke BAAD daalo\n    }\n    return new int[]{-1, -1};\n}\n\nstatic int[] twoSumSorted(int[] a, int target) {   // sorted array: two pointers, O(1) space\n    int l = 0, r = a.length - 1;\n    while (l < r) {\n        int s = a[l] + a[r];\n        if (s == target) return new int[]{l, r};\n        if (s < target) l++; else r--;\n    }\n    return new int[]{-1, -1};\n}\n\nSystem.out.println(Arrays.toString(twoSum(new int[]{2, 7, 11, 15}, 9)));\nSystem.out.println(Arrays.toString(twoSum(new int[]{3, 2, 4}, 6)));\nSystem.out.println(Arrays.toString(twoSum(new int[]{3, 3}, 6)));\nSystem.out.println(Arrays.toString(twoSumSorted(new int[]{1, 3, 4, 6, 9}, 10)));",
+     "id": "p15-s3-c28",
+     "expected": "[0, 1]\n[1, 2]\n[0, 1]\n[0, 4]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "HashMap: O(n) time, O(n) space. Sorted two pointers: O(n) time, O(1) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Pehle \u0001put\u0001, phir check: \u0001{3, 2, 4}\u0001, target 6 mein 3 khud se jud jayega (index 0, 0).",
+      "Unsorted array pe two-pointer (pehle sort karoge to original index kho jaate hain)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Jo chahiye (target - x) wo pehle dekha hai?\"\u0002 Dekha hai -> mil gaya. Nahi -> yaad rakh lo (map mein daalo)."
+    },
+    {
+     "t": "method",
+     "name": "Missing number",
+     "tag": "HIGH",
+     "id": "p15-s3-m33"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u00011..n\u0001 mein se ek number gayab. \u0002Sum formula:\u0002 \u0001n(n+1)/2 - array ka sum\u0001."
+    },
+    {
+     "t": "p",
+     "x": "Overflow se bachna ho to \u0002XOR\u0002: \u0001x ^ x = 0\u0001, isliye \u00011..n\u0001 aur array ke sab XOR karo, bacha hua = missing."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001n = a.length + 1\u0001 (ek kam hai).",
+      "2. \u0001expected = (long) n * (n + 1) / 2\u0001.",
+      "3. \u0001missing = expected - sum\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Missing number: sum + XOR",
+     "x": "static int missingSum(int[] a) {\n    int n = a.length + 1;\n    long expected = (long) n * (n + 1) / 2;     // long: overflow se bacho\n    long sum = 0;\n    for (int x : a) sum += x;\n    return (int) (expected - sum);\n}\n\nstatic int missingXor(int[] a) {\n    int n = a.length + 1, x = 0;\n    for (int i = 1; i <= n; i++) x ^= i;        // 1..n\n    for (int v : a) x ^= v;                     // pairs cancel (v ^ v = 0)\n    return x;\n}\n\nint[] a = {1, 2, 4, 5, 6};\nSystem.out.println(missingSum(a));\nSystem.out.println(missingXor(a));\nSystem.out.println(missingSum(new int[]{2, 3, 1, 5}));",
+     "id": "p15-s3-c39",
+     "expected": "3\n3\n4"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(1) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001n = a.length\u0001 le liya (ek number gayab hai, to \u0001n = length + 1\u0001).",
+      "\u0001n * (n + 1)\u0001 int mein overflow (n bada ho to). \u0001long\u0001 use karo."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Hona chahiye minus hai = gayab.\"\u0002 XOR: \"jodi apne aap kat jaati hai\"."
+    },
+    {
+     "t": "method",
+     "name": "Zeros end mein le jana (move zeros)",
+     "tag": "HIGH",
+     "id": "p15-s3-m44"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Non-zero ka order same rakhna hai, zeros aakhir mein. \u0002Write pointer\u0002 \u0001k\u0001: har non-zero ko \u0001a[k++]\u0001 pe likho, baaki jagah 0."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001k = 0\u0001.",
+      "2. Har \u0001x != 0\u0001: \u0001a[k++] = x\u0001.",
+      "3. \u0001k\u0001 se aakhir tak \u00010\u0001 bhar do."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Move zeros: write pointer",
+     "x": "static void moveZeros(int[] a) {\n    int k = 0;\n    for (int x : a) if (x != 0) a[k++] = x;     // non-zero aage, order same\n    while (k < a.length) a[k++] = 0;            // baaki zeros\n}\n\nstatic void moveZerosSwap(int[] a) {            // ek pass, swap se\n    int k = 0;\n    for (int i = 0; i < a.length; i++) {\n        if (a[i] != 0) {\n            int t = a[i]; a[i] = a[k]; a[k] = t;\n            k++;\n        }\n    }\n}\n\nint[] a = {0, 1, 0, 3, 12};\nmoveZeros(a);\nSystem.out.println(Arrays.toString(a));\n\nint[] b = {4, 0, 0, 5, 0, 7};\nmoveZerosSwap(b);\nSystem.out.println(Arrays.toString(b));",
+     "id": "p15-s3-c49",
+     "expected": "[1, 3, 12, 0, 0]\n[4, 5, 7, 0, 0, 0]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(1) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Naya array bana liya (in-place maanga tha).",
+      "Sort kar diya: non-zero ka order bigad gaya."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Achhe wale aage likho, baaki zero bhar do.\"\u0002 Same write-pointer jo remove duplicates mein tha."
+    },
+    {
+     "t": "method",
+     "name": "Do sorted arrays merge",
+     "tag": "HIGH",
+     "id": "p15-s3-m54"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Dono sorted hain, to har step pe dono ke \u0002chhote\u0002 wale ko result mein daalo (merge sort ka merge step)."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001i\u0001, \u0001j\u0001, \u0001k\u0001 = 0.",
+      "2. \u0001a[i] <= b[j]\u0001 to \u0001res[k++] = a[i++]\u0001, warna \u0001b[j++]\u0001.",
+      "3. Jo array bacha, uske baaki elements copy kar do."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Merge two sorted arrays",
+     "x": "static int[] merge(int[] a, int[] b) {\n    int[] res = new int[a.length + b.length];\n    int i = 0, j = 0, k = 0;\n    while (i < a.length && j < b.length)\n        res[k++] = (a[i] <= b[j]) ? a[i++] : b[j++];\n    while (i < a.length) res[k++] = a[i++];      // bacha hua a\n    while (j < b.length) res[k++] = b[j++];      // bacha hua b\n    return res;\n}\n\n// LeetCode 88: nums1 mein jagah hai, peeche se bharo (extra array nahi)\nstatic void mergeInPlace(int[] a, int m, int[] b, int n) {\n    int i = m - 1, j = n - 1, k = m + n - 1;\n    while (j >= 0) a[k--] = (i >= 0 && a[i] > b[j]) ? a[i--] : b[j--];\n}\n\nSystem.out.println(Arrays.toString(merge(new int[]{1, 3, 5, 7}, new int[]{2, 4, 6, 8, 10})));\nint[] x = {1, 2, 3, 0, 0, 0};\nmergeInPlace(x, 3, new int[]{2, 5, 6}, 3);\nSystem.out.println(Arrays.toString(x));",
+     "id": "p15-s3-c59",
+     "expected": "[1, 2, 3, 4, 5, 6, 7, 8, 10]\n[1, 2, 2, 3, 5, 6]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n + m) time. In-place version O(1) extra space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Bache hue elements copy karna bhool gaye.",
+      "Dono ko jod ke \u0001Arrays.sort\u0001: O((n+m) log(n+m)), sorted hone ka fayda nahi uthaya."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Dono ke sir (head) dekho, chhota uthao.\"\u0002 In-place: \"peeche se, bada uthao\"."
+    },
+    {
+     "t": "method",
+     "name": "Array rotate",
+     "tag": "HIGH",
+     "id": "p15-s3-m64"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Right rotate by k: \u0001{1,2,3,4,5,6,7}\u0001, k=3 -> \u0001{5,6,7,1,2,3,4}\u0001."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Reverse trick (O(1) space):\u0002 poora reverse, phir pehle k reverse, phir baaki reverse."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001k = k % n\u0001 (k bada ho sakta hai).",
+      "2. reverse(0, n-1).",
+      "3. reverse(0, k-1).",
+      "4. reverse(k, n-1)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Rotate: reverse trick",
+     "x": "static void reverse(int[] a, int l, int r) {\n    while (l < r) { int t = a[l]; a[l] = a[r]; a[r] = t; l++; r--; }\n}\n\nstatic void rotateRight(int[] a, int k) {\n    int n = a.length;\n    k %= n;\n    reverse(a, 0, n - 1);        // 7 6 5 4 3 2 1\n    reverse(a, 0, k - 1);        // 5 6 7 | 4 3 2 1\n    reverse(a, k, n - 1);        // 5 6 7 | 1 2 3 4\n}\n\nstatic void rotateLeft(int[] a, int k) {\n    rotateRight(a, a.length - k % a.length);\n}\n\nint[] a = {1, 2, 3, 4, 5, 6, 7};\nrotateRight(a, 3);\nSystem.out.println(Arrays.toString(a));\n\nint[] b = {1, 2, 3, 4, 5};\nrotateLeft(b, 2);\nSystem.out.println(Arrays.toString(b));\n\nint[] c = {1, 2, 3};\nrotateRight(c, 4);               // k > n\nSystem.out.println(Arrays.toString(c));",
+     "id": "p15-s3-c70",
+     "expected": "[5, 6, 7, 1, 2, 3, 4]\n[3, 4, 5, 1, 2]\n[3, 1, 2]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(1) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001k % n\u0001 bhool gaye: k > n pe index bahar.",
+      "Ek-ek step k baar rotate kiya: O(n·k)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Poora ulta, phir dono hisse ulte.\"\u0002 (Right rotate: pehle k. Left rotate: n - k.)"
+    },
+    {
+     "t": "method",
+     "name": "Maximum subarray sum (Kadane)",
+     "tag": "HIGH",
+     "id": "p15-s3-m75"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Lagataar (contiguous) elements ka sabse bada sum."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Kadane:\u0002 har element pe socho: purane sum mein judun ya yahan se naya shuru karun? \u0001cur = max(x, cur + x)\u0001. \u0001best = max(best, cur)\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001cur = best = a[0]\u0001.",
+      "2. \u0001i = 1..\u0001: \u0001cur = max(a[i], cur + a[i])\u0001.",
+      "3. \u0001best = max(best, cur)\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Kadane's algorithm",
+     "x": "static int maxSubArray(int[] a) {\n    int cur = a[0], best = a[0];\n    for (int i = 1; i < a.length; i++) {\n        cur = Math.max(a[i], cur + a[i]);   // judo ya naya shuru\n        best = Math.max(best, cur);\n    }\n    return best;\n}\n\nstatic void maxSubArrayWithIndex(int[] a) {   // follow-up: kaunsa subarray?\n    int cur = a[0], best = a[0], start = 0, bs = 0, be = 0;\n    for (int i = 1; i < a.length; i++) {\n        if (a[i] > cur + a[i]) { cur = a[i]; start = i; }\n        else cur += a[i];\n        if (cur > best) { best = cur; bs = start; be = i; }\n    }\n    System.out.println(\"sum \" + best + \" from \" + bs + \" to \" + be + \" \" + Arrays.toString(Arrays.copyOfRange(a, bs, be + 1)));\n}\n\nint[] a = {-2, 1, -3, 4, -1, 2, 1, -5, 4};\nSystem.out.println(maxSubArray(a));\nSystem.out.println(maxSubArray(new int[]{-3, -1, -2}));   // sab negative\nmaxSubArrayWithIndex(a);",
+     "id": "p15-s3-c81",
+     "expected": "6\n-1\nsum 6 from 3 to 6 [4, -1, 2, 1]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(1) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001cur = 0, best = 0\u0001 se shuru: sab negative hon to 0 aa jaata hai (galat, answer -1 hai)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Bojh (negative sum) ban gaya to chhod do, naya shuru karo.\"\u0002 \u0001cur = max(x, cur + x)\u0001."
+    },
+    {
+     "t": "method",
+     "name": "Majority element (Boyer-Moore voting)",
+     "tag": "BONUS",
+     "id": "p15-s3-m86"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Woh element jo \u0001n/2\u0001 se zyada baar aaye. HashMap se O(n) space, \u0002voting\u0002 se O(1)."
+    },
+    {
+     "t": "p",
+     "x": "Candidate rakho, same mila to vote++, alag to vote--. Vote 0 to naya candidate."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001count == 0\u0001 to \u0001cand = x\u0001.",
+      "2. \u0001count += (x == cand) ? 1 : -1\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Boyer-Moore voting",
+     "x": "static int majority(int[] a) {\n    int cand = 0, count = 0;\n    for (int x : a) {\n        if (count == 0) cand = x;\n        count += (x == cand) ? 1 : -1;\n    }\n    return cand;          // majority guarantee na ho to dobara gin ke verify karo\n}\n\nSystem.out.println(majority(new int[]{2, 2, 1, 1, 1, 2, 2}));\nSystem.out.println(majority(new int[]{3, 3, 4}));",
+     "id": "p15-s3-c92",
+     "expected": "2\n3"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(1) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Majority na ho sakta ho to doosre pass mein count verify nahi kiya."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Election: alag vote ek-doosre ko kaat dete hain, majority bach jaati hai.\"\u0002"
+    }
+   ]
+  },
+  {
+   "title": "Numbers",
+   "id": "p15-s4",
+   "blocks": [
+    {
+     "t": "method",
+     "name": "⭐ Fibonacci",
+     "tag": "VERY HIGH",
+     "id": "p15-s4-m0"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u00010, 1, 1, 2, 3, 5, 8...\u0001 har number = pichhle do ka sum."
+    },
+    {
+     "t": "p",
+     "x": "Iterative (best, O(n), O(1)). Recursive (simple par O(2ⁿ)). Memoization (recursion + cache = O(n))."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001a = 0, b = 1\u0001.",
+      "2. Loop: print \u0001a\u0001; \u0001next = a + b; a = b; b = next\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Fibonacci: iterative, recursive, memo",
+     "x": "static long fibRec(int n) {                 // O(2^n): same kaam baar-baar\n    if (n <= 1) return n;\n    return fibRec(n - 1) + fibRec(n - 2);\n}\n\nstatic long[] memo = new long[100];\nstatic long fibMemo(int n) {                // O(n): ek baar nikala, yaad rakha\n    if (n <= 1) return n;\n    if (memo[n] != 0) return memo[n];\n    return memo[n] = fibMemo(n - 1) + fibMemo(n - 2);\n}\n\nint n = 10;\nlong a = 0, b = 1;                          // iterative series\nfor (int i = 0; i < n; i++) {\n    System.out.print(a + \" \");\n    long next = a + b;\n    a = b;\n    b = next;\n}\nSystem.out.println();\nSystem.out.println(\"fibRec(10) = \" + fibRec(10));\nSystem.out.println(\"fibMemo(50) = \" + fibMemo(50));",
+     "id": "p15-s4-c6",
+     "expected": "0 1 1 2 3 5 8 13 21 34 \nfibRec(10) = 55\nfibMemo(50) = 12586269025"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Iterative O(n) / O(1). Recursive O(2ⁿ). Memo O(n) time, O(n) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Recursion mein base case \u0001n <= 1\u0001 nahi: StackOverflowError.",
+      "\u0001int\u0001 use kiya: fib(47) se int overflow. \u0001long\u0001 (ya bade ke liye \u0001BigInteger\u0001)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Pichhle do jodo, aage khisko\"\u0002 (\u0001a, b = b, a + b\u0001). Interview mein bolo: \"recursion O(2ⁿ) hai, memo se O(n)\"."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Prime number",
+     "tag": "VERY HIGH",
+     "id": "p15-s4-m11"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Prime: sirf 1 aur khud se divide. 2 sabse chhota prime."
+    },
+    {
+     "t": "p",
+     "x": "\u0002√n tak check kaafi hai:\u0002 agar \u0001n = a × b\u0001 aur dono √n se bade hon to \u0001a × b > n\u0001. Isliye ek factor √n se chhota hoga."
+    },
+    {
+     "t": "p",
+     "x": "1 se N tak saare prime chahiye: \u0002Sieve of Eratosthenes\u0002."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001n < 2\u0001 -> false.",
+      "2. \u0001i = 2; i * i <= n; i++\u0001: \u0001n % i == 0\u0001 -> false.",
+      "3. Loop khatam -> true."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Prime check + sieve",
+     "x": "static boolean isPrime(int n) {\n    if (n < 2) return false;\n    for (int i = 2; (long) i * i <= n; i++)     // sirf sqrt(n) tak\n        if (n % i == 0) return false;\n    return true;\n}\n\nstatic List<Integer> sieve(int n) {             // 2..n ke saare primes\n    boolean[] composite = new boolean[n + 1];\n    List<Integer> primes = new ArrayList<>();\n    for (int i = 2; i <= n; i++) {\n        if (composite[i]) continue;\n        primes.add(i);\n        for (long j = (long) i * i; j <= n; j += i) composite[(int) j] = true;   // multiples kaato\n    }\n    return primes;\n}\n\nSystem.out.println(isPrime(29) + \" \" + isPrime(1) + \" \" + isPrime(49) + \" \" + isPrime(2));\nSystem.out.println(sieve(50));",
+     "id": "p15-s4-c18",
+     "expected": "true false false true\n[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "isPrime: O(√n). Sieve: O(n log log n)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "1 ko prime maan liya.",
+      "\u0001i < n\u0001 tak loop: O(n), bade n pe slow.",
+      "\u0001i * i\u0001 int overflow: \u0001(long) i * i\u0001 likho."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Root tak dhundo, factor nahi mila to prime.\"\u0002 Sieve: \"har prime apne multiples kaat deta hai\"."
+    },
+    {
+     "t": "method",
+     "name": "Factorial",
+     "tag": "HIGH",
+     "id": "p15-s4-m23"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0001n! = 1 × 2 × ... × n\u0001, \u00010! = 1\u0001."
+    },
+    {
+     "t": "p",
+     "x": "20! tak \u0001long\u0001 mein aata hai. Usse bada ho to \u0001BigInteger\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001res = 1\u0001.",
+      "2. \u0001i = 2..n\u0001: \u0001res *= i\u0001.",
+      "3. Recursive: \u0001n * fact(n - 1)\u0001, base \u0001n <= 1\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Factorial: loop, recursion, BigInteger",
+     "x": "static long fact(int n) {\n    long res = 1;\n    for (int i = 2; i <= n; i++) res *= i;\n    return res;\n}\n\nstatic long factRec(int n) {\n    return n <= 1 ? 1 : n * factRec(n - 1);\n}\n\nstatic java.math.BigInteger bigFact(int n) {\n    java.math.BigInteger r = java.math.BigInteger.ONE;\n    for (int i = 2; i <= n; i++) r = r.multiply(java.math.BigInteger.valueOf(i));\n    return r;\n}\n\nSystem.out.println(fact(5) + \" \" + factRec(0) + \" \" + fact(20));\nSystem.out.println(\"25! = \" + bigFact(25));",
+     "id": "p15-s4-c29",
+     "expected": "120 1 2432902008176640000\n25! = 15511210043330985984000000"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time. Recursive O(n) stack space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001int\u0001 mein 13! overflow. \u0001long\u0001 20! tak.",
+      "\u0001res = 0\u0001 se shuru: hamesha 0."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Guna (multiply) 1 se shuru, jod (sum) 0 se.\"\u0002 0! = 1."
+    },
+    {
+     "t": "method",
+     "name": "Armstrong number",
+     "tag": "HIGH",
+     "id": "p15-s4-m34"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Har digit ki power (digits ki ginti) ka sum = number khud. \u0001153 = 1³ + 5³ + 3³\u0001. \u00019474 = 9⁴ + 4⁴ + 7⁴ + 4⁴\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Digits gino: \u0001String.valueOf(n).length()\u0001.",
+      "2. \u0001n % 10\u0001 se aakhri digit, \u0001n / 10\u0001 se hatao.",
+      "3. Har digit ki power jodo, original se compare."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Armstrong number",
+     "x": "static boolean isArmstrong(int n) {\n    int digits = String.valueOf(n).length();\n    int sum = 0, x = n;\n    while (x > 0) {\n        int d = x % 10;                         // aakhri digit\n        sum += (int) Math.pow(d, digits);\n        x /= 10;                                // aakhri digit hatao\n    }\n    return sum == n;\n}\n\nSystem.out.println(isArmstrong(153) + \" \" + isArmstrong(9474) + \" \" + isArmstrong(123));\nfor (int i = 1; i <= 1000; i++) if (isArmstrong(i)) System.out.print(i + \" \");\nSystem.out.println();",
+     "id": "p15-s4-c39",
+     "expected": "true true false\n1 2 3 4 5 6 7 8 9 153 370 371 407"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(d) per number (d = digits)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Hamesha cube (power 3) liya: 4 digit numbers pe galat.",
+      "Original \u0001n\u0001 ko loop mein badal diya, phir compare kis se karoge? Copy \u0001x\u0001 use karo."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"% 10 se digit nikalo, / 10 se hatao.\"\u0002 Yeh digit-loop reverse number, digit sum, palindrome number sab mein same hai."
+    },
+    {
+     "t": "method",
+     "name": "Bina third variable ke swap",
+     "tag": "HIGH",
+     "id": "p15-s4-m44"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Arithmetic:\u0002 \u0001a = a + b; b = a - b; a = a - b;\u0001"
+    },
+    {
+     "t": "p",
+     "x": "\u0002XOR:\u0002 \u0001a = a ^ b; b = a ^ b; a = a ^ b;\u0001 (overflow ka dar nahi)."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Sum (ya XOR) a mein rakho.",
+      "2. Usme se b hatao -> purana a, b mein.",
+      "3. Usme se naya b hatao -> purana b, a mein."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Swap without temp",
+     "x": "int a = 10, b = 20;\na = a + b;      // 30\nb = a - b;      // 10\na = a - b;      // 20\nSystem.out.println(\"a = \" + a + \", b = \" + b);\n\nint x = 5, y = 9;\nx = x ^ y;\ny = x ^ y;      // (x^y)^y = x\nx = x ^ y;      // (x^y)^x = y\nSystem.out.println(\"x = \" + x + \", y = \" + y);\n\nint p = 3, q = 7;\np = p + q - (q = p);   // one-liner (sirf jaanne ke liye)\nSystem.out.println(\"p = \" + p + \", q = \" + q);",
+     "id": "p15-s4-c50",
+     "expected": "a = 20, b = 10\nx = 9, y = 5\np = 7, q = 3"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(1)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Arithmetic version bade numbers pe overflow kar sakta hai (Java mein wrap hoke phir bhi sahi aata hai, par interview mein XOR bolo).",
+      "XOR swap same variable pe (\u0001a ^= a\u0001) value 0 kar deta hai (array mein \u0001i == j\u0001)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Jodo, ghatao, ghatao\"\u0002 (ya \"XOR teen baar\")."
+    },
+    {
+     "t": "method",
+     "name": "Reverse number, GCD, LCM",
+     "tag": "BONUS",
+     "id": "p15-s4-m55"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Reverse:\u0002 \u0001rev = rev * 10 + n % 10\u0001."
+    },
+    {
+     "t": "p",
+     "x": "\u0002GCD (Euclid):\u0002 \u0001gcd(a, b) = gcd(b, a % b)\u0001, \u0001b == 0\u0001 pe \u0001a\u0001. \u0002LCM\u0002 = \u0001a / gcd × b\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Reverse: digit loop.",
+      "2. GCD: jab tak b != 0: \u0001(a, b) = (b, a % b)\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Reverse, GCD, LCM, digit sum",
+     "x": "static int reverse(int n) {\n    int rev = 0;\n    while (n != 0) { rev = rev * 10 + n % 10; n /= 10; }\n    return rev;\n}\nstatic int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }\nstatic long lcm(int a, int b) { return (long) a / gcd(a, b) * b; }\n\nSystem.out.println(reverse(12345) + \" \" + reverse(-120));\nSystem.out.println(gcd(48, 18) + \" \" + lcm(4, 6));\nint s = 0; for (int x = 9875; x > 0; x /= 10) s += x % 10;\nSystem.out.println(\"digit sum = \" + s);",
+     "id": "p15-s4-c61",
+     "expected": "54321 -21\n6 12\ndigit sum = 29"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Reverse O(digits). GCD O(log min(a, b))."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "LCM \u0001a * b / gcd\u0001 overflow kar sakta hai: pehle divide karo."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002GCD: \"bade ko chhote se divide karo, remainder ke saath dohrao\".\u0002"
+    }
+   ]
+  },
+  {
+   "title": "Java 8 streams",
+   "id": "p15-s5",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Stream = data ki pipeline: \u0002source -> intermediate (filter, map, sorted, distinct) -> terminal (collect, count, forEach)\u0002. Terminal operation ke bina kuch nahi chalta (lazy)."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Kaam",
+       "Method"
+      ],
+      [
+       "Chhaanto",
+       "filter(x -> ...)"
+      ],
+      [
+       "Badlo",
+       "map(x -> ...)"
+      ],
+      [
+       "List of lists ko flat",
+       "flatMap(List::stream)"
+      ],
+      [
+       "Duplicate hatao / sort",
+       "distinct(), sorted(), sorted(Comparator...)"
+      ],
+      [
+       "Pehle k chhodo / lo",
+       "skip(k), limit(k)"
+      ],
+      [
+       "List / Set / Map banao",
+       "collect(Collectors.toList() / toSet() / toMap())"
+      ],
+      [
+       "Group karo",
+       "Collectors.groupingBy(key, downstream)"
+      ],
+      [
+       "Do hisse (true/false)",
+       "Collectors.partitioningBy(condition)"
+      ],
+      [
+       "String jodo",
+       "Collectors.joining(\", \", \"[\", \"]\")"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "\u0002\"Source, beech ke kaam, aakhri kaam.\"\u0002 Stream ek baar hi use hoti hai: dobara chahiye to nayi banao."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Even numbers filter",
+     "tag": "VERY HIGH",
+     "id": "p15-s5-m3"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0001filter\u0001 sirf woh elements rakhta hai jinke liye condition true. \u0001map\u0001 har element badalta hai."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001list.stream()\u0001.",
+      "2. \u0001.filter(n -> n % 2 == 0)\u0001.",
+      "3. \u0001.collect(Collectors.toList())\u0001 ya \u0001.toList()\u0001 (Java 16+)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "filter + map",
+     "x": "List<Integer> nums = List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);\n\nList<Integer> evens = nums.stream()\n        .filter(n -> n % 2 == 0)\n        .collect(Collectors.toList());\nSystem.out.println(evens);\n\nList<Integer> squaresOfOdd = nums.stream()\n        .filter(n -> n % 2 != 0)\n        .map(n -> n * n)\n        .toList();\nSystem.out.println(squaresOfOdd);\n\nint sumEven = nums.stream().filter(n -> n % 2 == 0).mapToInt(Integer::intValue).sum();\nSystem.out.println(\"sum of evens = \" + sumEven);\n\nSystem.out.println(IntStream.rangeClosed(1, 20).filter(n -> n % 2 == 0).boxed().toList());",
+     "id": "p15-s5-c8",
+     "expected": "[2, 4, 6, 8, 10]\n[1, 9, 25, 49, 81]\nsum of evens = 30\n[2, 4, 6, 8, 10, 12, 14, 16, 18, 20]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001.toList()\u0001 unmodifiable list deta hai: \u0001add\u0001 karoge to exception.",
+      "Terminal operation bhool gaye: kuch nahi chala."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002filter = chhalni (chhaanto), map = machine (badlo).\u0002"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Frequency count (groupingBy + counting)",
+     "tag": "VERY HIGH",
+     "id": "p15-s5-m13"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0001groupingBy(Function.identity(), Collectors.counting())\u0001: har alag value ek key, value = ginti (\u0001Long\u0001)."
+    },
+    {
+     "t": "p",
+     "x": "Order chahiye to beech mein map factory do: \u0001LinkedHashMap::new\u0001 ya \u0001TreeMap::new\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Words: \u0001Arrays.stream(s.split(\" \"))\u0001. Characters: \u0001s.chars().mapToObj(c -> (char) c)\u0001.",
+      "2. \u0001collect(groupingBy(x -> x, LinkedHashMap::new, counting()))\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Word / char frequency with streams",
+     "x": "String text = \"apple banana apple cherry banana apple\";\nMap<String, Long> wordCount = Arrays.stream(text.split(\" \"))\n        .collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()));\nSystem.out.println(wordCount);\n\nMap<Character, Long> charCount = \"mississippi\".chars()\n        .mapToObj(c -> (char) c)\n        .collect(Collectors.groupingBy(c -> c, TreeMap::new, Collectors.counting()));\nSystem.out.println(charCount);\n\nString mostFrequent = wordCount.entrySet().stream()            // sabse zyada wala\n        .max(Map.Entry.comparingByValue()).get().getKey();\nSystem.out.println(\"most frequent = \" + mostFrequent);\n\nCharacter firstUnique = \"swiss\".chars().mapToObj(c -> (char) c)  // first non-repeating\n        .collect(Collectors.groupingBy(c -> c, LinkedHashMap::new, Collectors.counting()))\n        .entrySet().stream().filter(e -> e.getValue() == 1)\n        .map(Map.Entry::getKey).findFirst().orElse(null);\nSystem.out.println(\"first unique = \" + firstUnique);",
+     "id": "p15-s5-c19",
+     "expected": "{apple=3, banana=2, cherry=1}\n{i=4, m=1, p=2, s=4}\nmost frequent = apple\nfirst unique = w"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001counting()\u0001 \u0001Long\u0001 deta hai, \u0001Integer\u0001 nahi: \u0001Map<String, Integer>\u0001 likhoge to compile error.",
+      "\u0001s.chars()\u0001 IntStream deta hai: \u0001(char) c\u0001 cast bhoole to numbers print honge."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"groupingBy(khud, counting)\" = frequency.\u0002 Order chahiye to beech mein \u0001LinkedHashMap::new\u0001."
+    },
+    {
+     "t": "method",
+     "name": "⭐ groupingBy department",
+     "tag": "VERY HIGH",
+     "id": "p15-s5-m24"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0001groupingBy(Emp::dept)\u0001 -> \u0001Map<String, List<Emp>>\u0001."
+    },
+    {
+     "t": "p",
+     "x": "Doosra argument (downstream) batata hai har group ka kya banana hai: \u0001counting()\u0001, \u0001averagingInt()\u0001, \u0001mapping(name, toList())\u0001, \u0001maxBy()\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001collect(groupingBy(Emp::dept, TreeMap::new, downstream))\u0001.",
+      "2. Downstream chuno: count, average, names, max."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "groupingBy with downstream collectors",
+     "x": "record Emp(String name, String dept, int salary) {}\n\nList<Emp> emps = List.of(\n    new Emp(\"Ravi\", \"IT\", 60000), new Emp(\"Anita\", \"HR\", 45000),\n    new Emp(\"Mohan\", \"IT\", 80000), new Emp(\"Zara\", \"Sales\", 70000),\n    new Emp(\"Kiran\", \"HR\", 50000), new Emp(\"Amit\", \"IT\", 80000));\n\nMap<String, Long> countByDept = emps.stream()\n        .collect(Collectors.groupingBy(Emp::dept, TreeMap::new, Collectors.counting()));\nSystem.out.println(\"count:   \" + countByDept);\n\nMap<String, Double> avgByDept = emps.stream()\n        .collect(Collectors.groupingBy(Emp::dept, TreeMap::new, Collectors.averagingInt(Emp::salary)));\nSystem.out.println(\"average: \" + avgByDept);\n\nMap<String, List<String>> namesByDept = emps.stream()\n        .collect(Collectors.groupingBy(Emp::dept, TreeMap::new,\n                 Collectors.mapping(Emp::name, Collectors.toList())));\nSystem.out.println(\"names:   \" + namesByDept);\n\nMap<String, Optional<Emp>> topByDept = emps.stream()\n        .collect(Collectors.groupingBy(Emp::dept, TreeMap::new,\n                 Collectors.maxBy(Comparator.comparingInt(Emp::salary))));\ntopByDept.forEach((d, e) -> System.out.println(\"top \" + d + \" = \" + e.get().name()));\n\nMap<Boolean, List<String>> rich = emps.stream()                   // partitioningBy\n        .collect(Collectors.partitioningBy(e -> e.salary() >= 60000,\n                 Collectors.mapping(Emp::name, Collectors.toList())));\nSystem.out.println(\"salary >= 60000: \" + rich);",
+     "id": "p15-s5-c30",
+     "expected": "count:   {HR=2, IT=3, Sales=1}\naverage: {HR=47500.0, IT=73333.33333333333, Sales=70000.0}\nnames:   {HR=[Anita, Kiran], IT=[Ravi, Mohan, Amit], Sales=[Zara]}\ntop HR = Kiran\ntop IT = Mohan\ntop Sales = Zara\nsalary >= 60000: {false=[Anita, Kiran], true=[Ravi, Mohan, Zara, Amit]}"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) (TreeMap ke saath O(n log k))."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Simple \u0001groupingBy\u0001 HashMap deta hai: order random dikhta hai. Sorted keys chahiye to \u0001TreeMap::new\u0001.",
+      "\u0001maxBy\u0001 \u0001Optional\u0001 deta hai: \u0001.get()\u0001 ya \u0001collectingAndThen\u0001 chahiye."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"groupingBy(kis se, kaunsa map, har group ka kya)\".\u0002 Teen arguments: key, map factory, downstream."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Second highest salary",
+     "tag": "VERY HIGH",
+     "id": "p15-s5-m35"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Salaries nikalo, \u0001distinct()\u0001 (do log same salary pe ho sakte hain), descending sort, \u0001skip(1)\u0001, \u0001findFirst()\u0001."
+    },
+    {
+     "t": "p",
+     "x": "N-th highest: \u0001skip(n - 1)\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001map(Emp::salary).distinct()\u0001.",
+      "2. \u0001sorted(Comparator.reverseOrder())\u0001.",
+      "3. \u0001skip(1).findFirst()\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Second / N-th highest salary",
+     "x": "record Emp(String name, String dept, int salary) {}\n\nList<Emp> emps = List.of(\n    new Emp(\"Ravi\", \"IT\", 60000), new Emp(\"Anita\", \"HR\", 45000),\n    new Emp(\"Mohan\", \"IT\", 80000), new Emp(\"Zara\", \"Sales\", 70000),\n    new Emp(\"Kiran\", \"HR\", 50000), new Emp(\"Amit\", \"IT\", 80000));\n\nOptional<Integer> second = emps.stream()\n        .map(Emp::salary)\n        .distinct()                                   // 80000 do baar hai\n        .sorted(Comparator.reverseOrder())\n        .skip(1)\n        .findFirst();\nSystem.out.println(\"2nd highest salary = \" + second.orElse(-1));\n\nint n = 3;\nSystem.out.println(n + \"rd highest = \" + emps.stream().map(Emp::salary).distinct()\n        .sorted(Comparator.reverseOrder()).skip(n - 1).findFirst().orElse(-1));\n\nList<String> whoEarnsSecond = emps.stream()           // kaun kamata hai?\n        .filter(e -> e.salary() == second.get())\n        .map(Emp::name).toList();\nSystem.out.println(\"earned by \" + whoEarnsSecond);\n\nEmp highest = emps.stream().max(Comparator.comparingInt(Emp::salary)).get();\nSystem.out.println(\"highest: \" + highest.name() + \" \" + highest.salary());",
+     "id": "p15-s5-c41",
+     "expected": "2nd highest salary = 70000\n3rd highest = 60000\nearned by [Zara]\nhighest: Mohan 80000"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n log n) (sort)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001distinct()\u0001 bhool gaye: do log 80000 pe hon to second highest bhi 80000 aa jayega.",
+      "\u0001get()\u0001 khaali Optional pe NoSuchElementException. \u0001orElse\u0001 use karo."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Nikalo, unique, ulta sort, ek chhodo, pehla lo.\"\u0002 (map, distinct, sorted reverse, skip 1, findFirst). SQL wala bhi yaad rakho: \u0001SELECT MAX(salary) FROM emp WHERE salary < (SELECT MAX(salary) FROM emp)\u0001."
+    },
+    {
+     "t": "method",
+     "name": "List se duplicates nikalna",
+     "tag": "HIGH",
+     "id": "p15-s5-m46"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0001distinct()\u0001 duplicates hata deta hai (pehli baar wala order rakhta hai). Duplicate \u0002kaun se\u0002 hain dhundne ke liye: \u0001Set.add()\u0001 false wale, ya frequency > 1."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Unique: \u0001.distinct().toList()\u0001.",
+      "2. Duplicates: \u0001filter(x -> !seen.add(x))\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "distinct + find duplicates",
+     "x": "List<Integer> list = List.of(5, 3, 5, 1, 3, 7, 5);\n\nSystem.out.println(\"unique: \" + list.stream().distinct().toList());\n\nSet<Integer> seen = new HashSet<>();\nSet<Integer> dups = list.stream().filter(x -> !seen.add(x)).collect(Collectors.toCollection(LinkedHashSet::new));\nSystem.out.println(\"duplicates: \" + dups);\n\nList<Integer> dups2 = list.stream()\n        .collect(Collectors.groupingBy(x -> x, LinkedHashMap::new, Collectors.counting()))\n        .entrySet().stream().filter(e -> e.getValue() > 1).map(Map.Entry::getKey).toList();\nSystem.out.println(\"duplicates (count > 1): \" + dups2);",
+     "id": "p15-s5-c51",
+     "expected": "unique: [5, 3, 1, 7]\nduplicates: [5, 3]\nduplicates (count > 1): [5, 3]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Custom class pe \u0001distinct()\u0001 tab hi kaam karta hai jab \u0001equals\u0001/\u0001hashCode\u0001 override ho."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002distinct = hatao, \u0001!set.add\u0001 = pakdo.\u0002"
+    },
+    {
+     "t": "method",
+     "name": "List se Map (toMap)",
+     "tag": "HIGH",
+     "id": "p15-s5-m56"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0001Collectors.toMap(keyFn, valueFn)\u0001. \u0002Duplicate key pe exception\u0002 (IllegalStateException), isliye teesra argument merge function do: \u0001(a, b) -> a\u0001."
+    },
+    {
+     "t": "p",
+     "x": "Chautha argument map type: \u0001LinkedHashMap::new\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001toMap(Emp::name, Emp::salary)\u0001.",
+      "2. Duplicate keys possible? \u0001(old, nu) -> old\u0001 ya \u0001Integer::sum\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "toMap with merge function",
+     "x": "record Emp(String name, String dept, int salary) {}\n\nList<Emp> emps = List.of(\n    new Emp(\"Ravi\", \"IT\", 60000), new Emp(\"Anita\", \"HR\", 45000),\n    new Emp(\"Mohan\", \"IT\", 80000), new Emp(\"Zara\", \"Sales\", 70000),\n    new Emp(\"Kiran\", \"HR\", 50000), new Emp(\"Amit\", \"IT\", 80000));\n\nMap<String, Integer> nameToSalary = emps.stream()\n        .collect(Collectors.toMap(Emp::name, Emp::salary, (a, b) -> a, LinkedHashMap::new));\nSystem.out.println(nameToSalary);\n\nMap<String, Integer> deptTotal = emps.stream()          // duplicate key (dept) -> merge = sum\n        .collect(Collectors.toMap(Emp::dept, Emp::salary, Integer::sum, TreeMap::new));\nSystem.out.println(deptTotal);\n\nList<String> words = List.of(\"java\", \"go\", \"kotlin\", \"c\");\nMap<String, Integer> lengths = words.stream()\n        .collect(Collectors.toMap(w -> w, String::length, (a, b) -> a, LinkedHashMap::new));\nSystem.out.println(lengths);\n\ntry {\n    emps.stream().collect(Collectors.toMap(Emp::dept, Emp::name));\n} catch (IllegalStateException e) {\n    System.out.println(\"Error: duplicate key without merge function\");\n}",
+     "id": "p15-s5-c62",
+     "expected": "{Ravi=60000, Anita=45000, Mohan=80000, Zara=70000, Kiran=50000, Amit=80000}\n{HR=95000, IT=220000, Sales=70000}\n{java=4, go=2, kotlin=6, c=1}\nError: duplicate key without merge function"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Merge function nahi diya aur key repeat hui: \u0001IllegalStateException: Duplicate key\u0001.",
+      "Value null hui to \u0001toMap\u0001 NullPointerException deta hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002toMap(key, value, takraav pe kya, kaunsa map).\u0002 Duplicate ho sakta hai? Teesra argument zaroor do."
+    },
+    {
+     "t": "method",
+     "name": "joining",
+     "tag": "HIGH",
+     "id": "p15-s5-m67"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0001Collectors.joining(delimiter, prefix, suffix)\u0001 strings ko jodta hai. Sirf strings pe chalta hai, numbers ho to pehle \u0001map(String::valueOf)\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001map(...)\u0001 se String banao.",
+      "2. \u0001collect(joining(\", \"))\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "joining",
+     "x": "List<String> names = List.of(\"Ravi\", \"Anita\", \"Mohan\");\nSystem.out.println(names.stream().collect(Collectors.joining(\", \")));\nSystem.out.println(names.stream().collect(Collectors.joining(\" | \", \"[\", \"]\")));\n\nList<Integer> nums = List.of(1, 2, 3, 4);\nSystem.out.println(nums.stream().map(String::valueOf).collect(Collectors.joining(\"-\")));\n\nSystem.out.println(names.stream().map(n -> n.substring(0, 1)).collect(Collectors.joining()));\nSystem.out.println(String.join(\" & \", names));               // bina stream",
+     "id": "p15-s5-c72",
+     "expected": "Ravi, Anita, Mohan\n[Ravi | Anita | Mohan]\n1-2-3-4\nRAM\nRavi & Anita & Mohan"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(total length)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Integer stream pe seedha \u0001joining()\u0001: compile error. Pehle \u0001map(String::valueOf)\u0001."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002joining(beech mein, shuru mein, aakhir mein).\u0002"
+    },
+    {
+     "t": "method",
+     "name": "flatMap + sort map by value + top N",
+     "tag": "BONUS",
+     "id": "p15-s5-m77"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0001flatMap\u0001: list of lists ko ek list banata hai."
+    },
+    {
+     "t": "p",
+     "x": "Map ko value se sort: \u0001entrySet().stream().sorted(Map.Entry.comparingByValue())\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001flatMap(List::stream)\u0001.",
+      "2. \u0001sorted(Map.Entry.<K, V>comparingByValue().reversed())\u0001.",
+      "3. \u0001limit(n)\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "flatMap, sort by value, reduce",
+     "x": "List<List<Integer>> nested = List.of(List.of(1, 2), List.of(3, 4), List.of(5));\nSystem.out.println(nested.stream().flatMap(List::stream).toList());\n\nList<String> sentences = List.of(\"java is fun\", \"streams are fun\");\nSystem.out.println(sentences.stream().flatMap(s -> Arrays.stream(s.split(\" \"))).distinct().toList());\n\nMap<String, Integer> marks = Map.of(\"Ravi\", 72, \"Anita\", 91, \"Mohan\", 85, \"Zara\", 64);\nmarks.entrySet().stream()\n        .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())\n        .limit(2)\n        .forEach(e -> System.out.println(e.getKey() + \" \" + e.getValue()));\n\nSystem.out.println(Stream.of(5, 2, 8, 1).reduce(0, Integer::sum));",
+     "id": "p15-s5-c83",
+     "expected": "[1, 2, 3, 4, 5]\n[java, is, fun, streams, are]\nAnita 91\nMohan 85\n16"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Sort O(n log n)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001comparingByValue().reversed()\u0001 pe type error: \u0001Map.Entry.<String, Integer>comparingByValue()\u0001 likho."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002flatMap = \"dibbe khol ke sab ek line mein\".\u0002"
+    }
+   ]
+  },
+  {
+   "title": "Multithreading",
+   "id": "p15-s6",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Basic words: \u0002Thread\u0002 = kaam karne wala. \u0002synchronized\u0002 = ek time pe ek hi thread andar. \u0002wait()\u0002 = lock chhod ke so jao. \u0002notify()/notifyAll()\u0002 = soye hue ko jagao. \u0001wait\u0001/\u0001notify\u0001 hamesha \u0001synchronized\u0001 ke andar, aur \u0001wait\u0001 hamesha \u0001while\u0001 loop mein (spurious wakeup)."
+    },
+    {
+     "t": "remember",
+     "x": "\u0002\"while (condition galat) wait(); kaam karo; notifyAll();\"\u0002 Yeh ek template odd-even aur producer-consumer dono hai."
+    },
+    {
+     "t": "method",
+     "name": "Odd-even do threads se",
+     "tag": "HIGH",
+     "id": "p15-s6-m2"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Ek thread odd print kare, doosra even, bari-bari: 1 2 3 4 ..."
+    },
+    {
+     "t": "p",
+     "x": "Shared counter + ek lock. Jiski baari nahi, woh \u0001wait()\u0001. Print karke \u0001n++\u0001 aur \u0001notifyAll()\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001synchronized void print(boolean odd)\u0001.",
+      "2. \u0001while (n <= max)\u0001: meri baari nahi (\u0001(n % 2 == 1) != odd\u0001) to \u0001wait()\u0001.",
+      "3. Baari hai: print, \u0001n++\u0001, \u0001notifyAll()\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Odd-even with wait / notifyAll",
+     "x": "class OddEvenPrinter {\n    private int n = 1;\n    private final int max;\n    OddEvenPrinter(int max) { this.max = max; }\n\n    synchronized void print(boolean odd) throws InterruptedException {\n        while (n <= max) {\n            if ((n % 2 == 1) != odd) {      // meri baari nahi\n                wait();                     // lock chhodo, so jao\n                continue;                   // jaago to dobara check\n            }\n            System.out.println(Thread.currentThread().getName() + \": \" + n);\n            n++;\n            notifyAll();                    // doosre ko jagao\n        }\n    }\n}\n\nOddEvenPrinter p = new OddEvenPrinter(10);\nThread odd = new Thread(() -> { try { p.print(true); } catch (InterruptedException e) {} }, \"Odd\");\nThread even = new Thread(() -> { try { p.print(false); } catch (InterruptedException e) {} }, \"Even\");\nodd.start();\neven.start();\nodd.join();\neven.join();\nSystem.out.println(\"Done\");",
+     "id": "p15-s6-c8",
+     "expected": "Odd: 1\nEven: 2\nOdd: 3\nEven: 4\nOdd: 5\nEven: 6\nOdd: 7\nEven: 8\nOdd: 9\nEven: 10\nDone"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(max). Har number pe ek context switch."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001wait()\u0001 ko \u0001if\u0001 mein rakha: thread galat time pe jaag sakta hai (spurious wakeup). \u0001while\u0001 chahiye.",
+      "\u0001synchronized\u0001 ke bahar \u0001wait()\u0001: IllegalMonitorStateException.",
+      "\u0001notify()\u0001 ki jagah \u0001notifyAll()\u0001 safe hai jab ek se zyada thread wait kar rahe hon."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Baari nahi to so jao, baari hai to likho aur jagao.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "Deadlock",
+     "tag": "HIGH",
+     "id": "p15-s6-m13"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Do thread ek-doosre ke lock ka intezaar karte hain, koi aage nahi badhta. T1 ke paas A hai aur B chahiye, T2 ke paas B hai aur A chahiye."
+    },
+    {
+     "t": "p",
+     "x": "4 conditions (Coffman): \u0002mutual exclusion, hold and wait, no preemption, circular wait\u0002. Ek bhi tod do, deadlock nahi hoga."
+    },
+    {
+     "t": "p",
+     "x": "Fix: \u0002sab thread locks ek hi order mein lein\u0002 (circular wait tootega), ya \u0001tryLock(timeout)\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Deadlock code: T1 \u0001lock(A) -> lock(B)\u0001, T2 \u0001lock(B) -> lock(A)\u0001.",
+      "2. Fix: dono \u0001lock(A) -> lock(B)\u0001 (ya id ke order mein).",
+      "3. Detect: \u0001jstack <pid>\u0001 ya thread dump \"Found one Java-level deadlock\" dikhata hai."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Deadlock code (isse yahan mat chalao: page atak jayega)",
+     "x": "Object A = new Object(), B = new Object();\n\nThread t1 = new Thread(() -> {\n    synchronized (A) {\n        sleep(100);                 // T2 ko B lene ka time\n        synchronized (B) { System.out.println(\"T1 got both\"); }   // B ka intezaar...\n    }\n});\nThread t2 = new Thread(() -> {\n    synchronized (B) {\n        sleep(100);\n        synchronized (A) { System.out.println(\"T2 got both\"); }   // A ka intezaar...\n    }\n});\nt1.start(); t2.start();             // dono hamesha ke liye ruk jaate hain",
+     "id": "p15-s6-c20"
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Deadlock fix: lock ordering",
+     "x": "class Account {\n    final int id;\n    int balance;\n    Account(int id, int balance) { this.id = id; this.balance = balance; }\n}\n\nstatic void transfer(Account from, Account to, int amt) {\n    Account first = from.id < to.id ? from : to;     // FIX: hamesha chhota id pehle lock\n    Account second = from.id < to.id ? to : from;\n    synchronized (first) {\n        synchronized (second) {\n            from.balance -= amt;\n            to.balance += amt;\n        }\n    }\n}\n\nAccount a = new Account(1, 1000), b = new Account(2, 1000);\nThread t1 = new Thread(() -> { for (int i = 0; i < 1000; i++) transfer(a, b, 1); });   // A -> B\nThread t2 = new Thread(() -> { for (int i = 0; i < 1000; i++) transfer(b, a, 1); });   // B -> A\nt1.start(); t2.start();\nt1.join(); t2.join();\nSystem.out.println(\"a = \" + a.balance + \", b = \" + b.balance + \", total = \" + (a.balance + b.balance));\nSystem.out.println(\"No deadlock: locks always taken in the same order\");",
+     "id": "p15-s6-c21",
+     "expected": "a = 1000, b = 1000, total = 2000\nNo deadlock: locks always taken in the same order"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Lock ordering ka extra cost lagbhag zero."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001from\u0001 ka lock pehle, \u0001to\u0001 ka baad mein: ulti direction ke transfers deadlock karte hain.",
+      "Lock ke andar \u0001sleep\u0001/network call: lock zyada der pakda rehta hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Sab ek hi line mein (order mein) lock lo, gol ghera (circular wait) nahi banega.\"\u0002 4 conditions: \u0002\"Mera, Pakda, Chheen nahi sakte, Gol\"\u0002 (mutual exclusion, hold & wait, no preemption, circular wait)."
+    },
+    {
+     "t": "method",
+     "name": "Producer-consumer",
+     "tag": "HIGH",
+     "id": "p15-s6-m26"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Producer items banata hai, consumer khata hai, beech mein \u0002limited size ka buffer\u0002."
+    },
+    {
+     "t": "p",
+     "x": "Buffer full -> producer \u0001wait()\u0001. Buffer khaali -> consumer \u0001wait()\u0001. Har add/remove ke baad \u0001notifyAll()\u0001."
+    },
+    {
+     "t": "p",
+     "x": "Asli code mein \u0001BlockingQueue\u0001 (\u0001put\u0001 / \u0001take\u0001 khud wait karte hain)."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001put\u0001: \u0001while (q.size() == cap) wait();\u0001 add; \u0001notifyAll()\u0001.",
+      "2. \u0001take\u0001: \u0001while (q.isEmpty()) wait();\u0001 remove; \u0001notifyAll()\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Producer-consumer: wait/notify + BlockingQueue",
+     "x": "import java.util.concurrent.*;\n\nclass Buffer {\n    private final Queue<Integer> q = new LinkedList<>();\n    private final int cap;\n    Buffer(int cap) { this.cap = cap; }\n\n    synchronized void put(int x) throws InterruptedException {\n        while (q.size() == cap) wait();      // full: producer ruko\n        q.add(x);\n        notifyAll();                         // consumer ko jagao\n    }\n\n    synchronized int take() throws InterruptedException {\n        while (q.isEmpty()) wait();          // khaali: consumer ruko\n        int x = q.poll();\n        notifyAll();                         // producer ko jagao\n        return x;\n    }\n}\n\nBuffer buf = new Buffer(2);\nThread producer = new Thread(() -> {\n    try { for (int i = 1; i <= 5; i++) buf.put(i); } catch (InterruptedException e) {}\n});\nThread consumer = new Thread(() -> {\n    try { for (int i = 1; i <= 5; i++) System.out.println(\"Consumed \" + buf.take()); } catch (InterruptedException e) {}\n});\nproducer.start(); consumer.start();\nproducer.join(); consumer.join();\n\nBlockingQueue<String> bq = new ArrayBlockingQueue<>(2);       // ready-made\nThread p2 = new Thread(() -> {\n    try { for (String s : List.of(\"a\", \"b\", \"c\", \"STOP\")) bq.put(s); } catch (InterruptedException e) {}\n});\np2.start();\nString item;\nwhile (!(item = bq.take()).equals(\"STOP\")) System.out.println(\"BlockingQueue took \" + item);\np2.join();",
+     "id": "p15-s6-c33",
+     "expected": "Consumed 1\nConsumed 2\nConsumed 3\nConsumed 4\nConsumed 5\nBlockingQueue took a\nBlockingQueue took b\nBlockingQueue took c"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "put/take O(1)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001if (q.isEmpty()) wait();\u0001 (while chahiye).",
+      "Lock ke bahar \u0001q.size()\u0001 check: race condition.",
+      "\u0001notify()\u0001 se galat thread jag sakta hai (producer ne producer ko jagaya). \u0001notifyAll()\u0001 safe."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Full to producer so jaye, khaali to consumer so jaye, har kaam ke baad sabko jagao.\"\u0002 Real life: \u0001BlockingQueue.put / take\u0001."
+    },
+    {
+     "t": "method",
+     "name": "Race condition: synchronized vs AtomicInteger + ExecutorService",
+     "tag": "BONUS",
+     "id": "p15-s6-m38"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0001count++\u0001 atomic nahi hai (read, add, write). Do thread ek saath karein to updates kho jaate hain."
+    },
+    {
+     "t": "p",
+     "x": "Fix: \u0001synchronized\u0001 method ya \u0001AtomicInteger.incrementAndGet()\u0001 (lock-free)."
+    },
+    {
+     "t": "p",
+     "x": "Threads khud banane ki jagah \u0002ExecutorService\u0002 (thread pool) + \u0001Callable\u0001 / \u0001Future\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001AtomicInteger c = new AtomicInteger()\u0001.",
+      "2. \u0001ExecutorService ex = Executors.newFixedThreadPool(2)\u0001.",
+      "3. \u0001Future<Integer> f = ex.submit(callable)\u0001; \u0001f.get()\u0001; \u0001ex.shutdown()\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "synchronized, AtomicInteger, ExecutorService",
+     "x": "import java.util.concurrent.*;\nimport java.util.concurrent.atomic.*;\n\nclass Counter {\n    private int c = 0;\n    synchronized void inc() { c++; }          // ek time pe ek thread\n    int get() { return c; }\n}\n\nCounter safe = new Counter();\nAtomicInteger atomic = new AtomicInteger();\nRunnable job = () -> {\n    for (int i = 0; i < 1000; i++) { safe.inc(); atomic.incrementAndGet(); }\n};\nThread t1 = new Thread(job), t2 = new Thread(job);\nt1.start(); t2.start(); t1.join(); t2.join();\nSystem.out.println(\"synchronized = \" + safe.get() + \", atomic = \" + atomic.get());\n\nExecutorService ex = Executors.newFixedThreadPool(2);\nFuture<Integer> f1 = ex.submit(() -> IntStream.rangeClosed(1, 50).sum());\nFuture<Integer> f2 = ex.submit(() -> IntStream.rangeClosed(51, 100).sum());\nSystem.out.println(\"sum 1..100 = \" + (f1.get() + f2.get()));\nex.shutdown();",
+     "id": "p15-s6-c45",
+     "expected": "synchronized = 2000, atomic = 2000\nsum 1..100 = 5050"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Atomic: lock-free CAS, high contention pe bhi tez."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001volatile int count\u0001 se \u0001count++\u0001 safe nahi hota (volatile sirf visibility deta hai, atomicity nahi).",
+      "\u0001ex.shutdown()\u0001 bhool gaye: program khatam nahi hota."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002volatile = sabko dikhe (visibility). synchronized / Atomic = ek ek karke (atomicity).\u0002"
+    }
+   ]
+  },
+  {
+   "title": "DSA",
+   "id": "p15-s7",
+   "blocks": [
+    {
+     "t": "method",
+     "name": "⭐ Linked list reverse",
+     "tag": "VERY HIGH",
+     "id": "p15-s7-m0"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Teen pointer: \u0002prev, curr, next\u0002. Har node ka arrow ulta karo."
+    },
+    {
+     "t": "p",
+     "x": "Order: next bachao, arrow ulta, prev aage, curr aage."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001prev = null\u0001, \u0001curr = head\u0001.",
+      "2. \u0001next = curr.next; curr.next = prev; prev = curr; curr = next;\u0001",
+      "3. \u0001return prev\u0001 (naya head)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Reverse linked list: iterative + recursive",
+     "x": "class Node {\n    int val; Node next;\n    Node(int v) { val = v; }\n}\n\nstatic Node build(int... a) {\n    Node dummy = new Node(0), t = dummy;\n    for (int x : a) { t.next = new Node(x); t = t.next; }\n    return dummy.next;\n}\n\nstatic void print(Node h) {\n    StringBuilder sb = new StringBuilder();\n    for (; h != null; h = h.next) sb.append(h.val).append(h.next != null ? \" -> \" : \"\");\n    System.out.println(sb);\n}\n\nstatic Node reverse(Node head) {\n    Node prev = null, curr = head;\n    while (curr != null) {\n        Node next = curr.next;   // 1. agla bachao\n        curr.next = prev;        // 2. arrow ulta\n        prev = curr;             // 3. prev aage\n        curr = next;             // 4. curr aage\n    }\n    return prev;\n}\n\nstatic Node reverseRec(Node head) {\n    if (head == null || head.next == null) return head;\n    Node newHead = reverseRec(head.next);\n    head.next.next = head;       // agla node mujhe point kare\n    head.next = null;\n    return newHead;\n}\n\nNode h = build(1, 2, 3, 4, 5);\nprint(h);\nh = reverse(h);\nprint(h);\nprint(reverseRec(h));",
+     "id": "p15-s7-c6",
+     "expected": "1 -> 2 -> 3 -> 4 -> 5\n5 -> 4 -> 3 -> 2 -> 1\n1 -> 2 -> 3 -> 4 -> 5"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Iterative O(n) / O(1). Recursive O(n) / O(n) stack."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001next\u0001 bachaye bina \u0001curr.next = prev\u0001: baaki list kho gayi.",
+      "\u0001return curr\u0001 (woh null hai). \u0001prev\u0001 return karo.",
+      "Recursive mein \u0001head.next = null\u0001 bhool gaye: cycle ban jaata hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Bachao, palto, badho, badho\"\u0002 (next = curr.next; curr.next = prev; prev = curr; curr = next)."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Balanced brackets",
+     "tag": "VERY HIGH",
+     "id": "p15-s7-m11"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Khulne wala \u0001( [ {\u0001 stack pe daalo. Band wala aaye to stack ka top uska jodi hona chahiye."
+    },
+    {
+     "t": "p",
+     "x": "Aakhir mein stack khaali = balanced."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001Deque<Character> st = new ArrayDeque<>()\u0001.",
+      "2. Opening -> \u0001push\u0001.",
+      "3. Closing -> stack khaali ya top match nahi -> false; warna \u0001pop\u0001.",
+      "4. \u0001return st.isEmpty()\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Balanced brackets with a stack",
+     "x": "static boolean isBalanced(String s) {\n    Deque<Character> st = new ArrayDeque<>();\n    for (char c : s.toCharArray()) {\n        if (c == '(' || c == '[' || c == '{') st.push(c);\n        else if (c == ')' || c == ']' || c == '}') {\n            if (st.isEmpty()) return false;              // band pehle aa gaya\n            char open = st.pop();\n            if ((c == ')' && open != '(') || (c == ']' && open != '[') || (c == '}' && open != '{'))\n                return false;\n        }\n    }\n    return st.isEmpty();                                 // koi khula reh gaya?\n}\n\nstatic boolean isBalancedTrick(String s) {               // push the expected closing bracket\n    Deque<Character> st = new ArrayDeque<>();\n    for (char c : s.toCharArray()) {\n        if (c == '(') st.push(')');\n        else if (c == '[') st.push(']');\n        else if (c == '{') st.push('}');\n        else if (st.isEmpty() || st.pop() != c) return false;\n    }\n    return st.isEmpty();\n}\n\nfor (String t : List.of(\"{[()]}\", \"([)]\", \"((\", \"())\", \"a(b)c{d}\"))\n    System.out.println(t + \" -> \" + isBalanced(t));\nSystem.out.println(isBalancedTrick(\"{[]}()\"));",
+     "id": "p15-s7-c17",
+     "expected": "{[()]} -> true\n([)] -> false\n(( -> false\n()) -> false\na(b)c{d} -> true\ntrue"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(n) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Aakhir mein \u0001st.isEmpty()\u0001 check nahi: \u0001\"((\"\u0001 true aa jayega.",
+      "Khaali stack pe \u0001pop()\u0001: exception. Pehle check.",
+      "\u0001Stack\u0001 class (purani, synchronized). \u0001ArrayDeque\u0001 better."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Khula to daalo, band to milao, aakhir mein khaali.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "Binary search",
+     "tag": "HIGH",
+     "id": "p15-s7-m22"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Sorted\u0002 array mein har step pe aadha hissa hata do. \u0001mid\u0001 ka element target se chhota to right jao, bada to left."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001l = 0, r = n - 1\u0001.",
+      "2. \u0001while (l <= r)\u0001: \u0001mid = l + (r - l) / 2\u0001.",
+      "3. Mila -> return. \u0001a[mid] < t\u0001 -> \u0001l = mid + 1\u0001. Warna \u0001r = mid - 1\u0001.",
+      "4. Nahi mila -> -1."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Binary search: iterative, first occurrence, recursive",
+     "x": "static int binarySearch(int[] a, int t) {\n    int l = 0, r = a.length - 1;\n    while (l <= r) {\n        int mid = l + (r - l) / 2;          // (l + r) / 2 overflow kar sakta hai\n        if (a[mid] == t) return mid;\n        if (a[mid] < t) l = mid + 1;\n        else r = mid - 1;\n    }\n    return -1;\n}\n\nstatic int firstOccurrence(int[] a, int t) { // follow-up: duplicates mein pehla\n    int l = 0, r = a.length - 1, ans = -1;\n    while (l <= r) {\n        int mid = l + (r - l) / 2;\n        if (a[mid] >= t) { if (a[mid] == t) ans = mid; r = mid - 1; }\n        else l = mid + 1;\n    }\n    return ans;\n}\n\nstatic int binaryRec(int[] a, int t, int l, int r) {\n    if (l > r) return -1;\n    int mid = l + (r - l) / 2;\n    if (a[mid] == t) return mid;\n    return a[mid] < t ? binaryRec(a, t, mid + 1, r) : binaryRec(a, t, l, mid - 1);\n}\n\nint[] a = {2, 5, 8, 12, 16, 23, 38, 56};\nSystem.out.println(binarySearch(a, 23) + \" \" + binarySearch(a, 7));\nSystem.out.println(firstOccurrence(new int[]{1, 2, 2, 2, 3}, 2));\nSystem.out.println(binaryRec(a, 56, 0, a.length - 1));\nSystem.out.println(Arrays.binarySearch(a, 12));",
+     "id": "p15-s7-c27",
+     "expected": "5 -1\n1\n7\n3"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(log n)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001while (l < r)\u0001 se ek element wala case chhoot jaata hai.",
+      "\u0001l = mid\u0001 ya \u0001r = mid\u0001 (bina ±1): infinite loop.",
+      "Unsorted array pe binary search."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Beech dekho, aadha phenko.\"\u0002 \u0001l <= r\u0001, \u0001mid = l + (r - l) / 2\u0001, \u0001mid ± 1\u0001."
+    },
+    {
+     "t": "method",
+     "name": "Bubble sort",
+     "tag": "HIGH",
+     "id": "p15-s7-m32"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Padosi compare karo, bada right mein swap. Har pass mein sabse bada aakhir mein \"bubble\" ho jaata hai."
+    },
+    {
+     "t": "p",
+     "x": "Optimization: kisi pass mein ek bhi swap nahi hua = already sorted, ruk jao."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001i = 0..n-2\u0001 (passes).",
+      "2. \u0001j = 0..n-2-i\u0001: \u0001a[j] > a[j+1]\u0001 to swap.",
+      "3. \u0001swapped == false\u0001 -> break."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Bubble sort with early exit",
+     "x": "static void bubbleSort(int[] a) {\n    int n = a.length;\n    for (int i = 0; i < n - 1; i++) {\n        boolean swapped = false;\n        for (int j = 0; j < n - 1 - i; j++) {      // aakhri i already sahi jagah\n            if (a[j] > a[j + 1]) {\n                int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;\n                swapped = true;\n            }\n        }\n        System.out.println(\"pass \" + (i + 1) + \": \" + Arrays.toString(a));\n        if (!swapped) break;                        // sorted, ruko\n    }\n}\n\nint[] a = {5, 1, 4, 2, 8};\nbubbleSort(a);\nSystem.out.println(\"sorted: \" + Arrays.toString(a));",
+     "id": "p15-s7-c38",
+     "expected": "pass 1: [1, 4, 2, 5, 8]\npass 2: [1, 2, 4, 5, 8]\npass 3: [1, 2, 4, 5, 8]\nsorted: [1, 2, 4, 5, 8]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Worst/average O(n²), best O(n) (already sorted + swapped flag). Space O(1). Stable."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Inner loop \u0001j < n - 1\u0001 (bina \u0001- i\u0001): faltu comparisons.",
+      "\u0001j < n\u0001 likha: \u0001a[j + 1]\u0001 index bahar."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Padosi se ladho, bada peeche bhejo. Koi lada nahi to ruk jao.\"\u0002 Interview follow-up: selection sort (minimum aage), insertion sort (taash ke patte)."
+    },
+    {
+     "t": "method",
+     "name": "Linked list mein loop detect",
+     "tag": "HIGH",
+     "id": "p15-s7-m43"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Floyd's cycle (kachhua-khargosh):\u0002 slow 1 step, fast 2 step. Loop hai to kabhi na kabhi mil jayenge. fast null pe pahuncha to loop nahi."
+    },
+    {
+     "t": "p",
+     "x": "Loop kahan shuru: milne ke baad slow ko head pe le jao, dono 1-1 step chalo, jahan milein wahi start."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001slow = fast = head\u0001.",
+      "2. \u0001while (fast != null && fast.next != null)\u0001: \u0001slow = slow.next; fast = fast.next.next;\u0001",
+      "3. \u0001slow == fast\u0001 -> loop hai."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Floyd's cycle detection",
+     "x": "class Node {\n    int val; Node next;\n    Node(int v) { val = v; }\n}\n\nstatic boolean hasCycle(Node head) {\n    Node slow = head, fast = head;\n    while (fast != null && fast.next != null) {\n        slow = slow.next;          // kachhua: 1 step\n        fast = fast.next.next;     // khargosh: 2 step\n        if (slow == fast) return true;\n    }\n    return false;\n}\n\nstatic Node cycleStart(Node head) {\n    Node slow = head, fast = head;\n    while (fast != null && fast.next != null) {\n        slow = slow.next; fast = fast.next.next;\n        if (slow == fast) {\n            slow = head;                               // ek ko head pe bhejo\n            while (slow != fast) { slow = slow.next; fast = fast.next; }\n            return slow;\n        }\n    }\n    return null;\n}\n\nNode[] n = new Node[6];\nfor (int i = 0; i < 6; i++) n[i] = new Node(i + 1);\nfor (int i = 0; i < 5; i++) n[i].next = n[i + 1];   // 1->2->3->4->5->6\nSystem.out.println(\"cycle? \" + hasCycle(n[0]));\nn[5].next = n[2];                                   // 6 -> 3: loop\nSystem.out.println(\"cycle? \" + hasCycle(n[0]));\nSystem.out.println(\"loop starts at \" + cycleStart(n[0]).val);",
+     "id": "p15-s7-c49",
+     "expected": "cycle? false\ncycle? true\nloop starts at 3"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(n) time, O(1) space. (HashSet se bhi kar sakte ho: O(n) space.)"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001fast.next != null\u0001 check nahi: NullPointerException.",
+      "Values compare (\u0001slow.val == fast.val\u0001) kiya: references compare karne hain."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Kachhua aur khargosh: gol track pe khargosh peeche se aake pakad lega.\"\u0002 Ek 1 step, ek 2 step."
+    },
+    {
+     "t": "method",
+     "name": "LRU cache",
+     "tag": "HIGH",
+     "id": "p15-s7-m54"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Fixed capacity cache. Full hone pe \u0002Least Recently Used\u0002 (sabse purana use hua) nikalo. \u0001get\u0001 aur \u0001put\u0001 dono \u0002O(1)\u0002."
+    },
+    {
+     "t": "p",
+     "x": "\u0002HashMap\u0002 (key -> node, O(1) lookup) + \u0002Doubly linked list\u0002 (order: head ke paas latest, tail ke paas purana)."
+    },
+    {
+     "t": "p",
+     "x": "Shortcut: \u0001LinkedHashMap(cap, 0.75f, true)\u0001 + \u0001removeEldestEntry\u0001 override."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001get\u0001: map mein nahi -> -1. Hai -> node ko front pe le jao, value do.",
+      "2. \u0001put\u0001: hai to value update + front. Nahi to naya node front pe; size > cap to tail ke paas wala hatao (map se bhi).",
+      "3. Dummy head/tail rakho: null checks khatam."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "LRU cache: HashMap + doubly linked list",
+     "x": "class LRUCache {\n    class Node {\n        int key, val; Node prev, next;\n        Node(int k, int v) { key = k; val = v; }\n    }\n    private final int cap;\n    private final Map<Integer, Node> map = new HashMap<>();\n    private final Node head = new Node(0, 0), tail = new Node(0, 0);   // dummies\n\n    LRUCache(int cap) { this.cap = cap; head.next = tail; tail.prev = head; }\n\n    private void remove(Node n) { n.prev.next = n.next; n.next.prev = n.prev; }\n    private void addFront(Node n) {\n        n.next = head.next; n.prev = head;\n        head.next.prev = n; head.next = n;\n    }\n\n    int get(int key) {\n        Node n = map.get(key);\n        if (n == null) return -1;\n        remove(n); addFront(n);                  // abhi use hua -> front\n        return n.val;\n    }\n\n    void put(int key, int val) {\n        if (map.containsKey(key)) remove(map.get(key));\n        Node n = new Node(key, val);\n        addFront(n);\n        map.put(key, n);\n        if (map.size() > cap) {                  // purana (tail ke paas) nikalo\n            Node lru = tail.prev;\n            remove(lru);\n            map.remove(lru.key);\n        }\n    }\n}\n\nclass LRU2<K, V> extends LinkedHashMap<K, V> {   // shortcut\n    private final int cap;\n    LRU2(int cap) { super(cap, 0.75f, true); this.cap = cap; }   // true = access order\n    @Override\n    protected boolean removeEldestEntry(Map.Entry<K, V> e) { return size() > cap; }\n}\n\nLRUCache c = new LRUCache(2);\nc.put(1, 1); c.put(2, 2);\nSystem.out.println(c.get(1));      // 1 (ab 1 latest)\nc.put(3, 3);                       // 2 nikla\nSystem.out.println(c.get(2));      // -1\nc.put(4, 4);                       // 1 nikla\nSystem.out.println(c.get(1) + \" \" + c.get(3) + \" \" + c.get(4));\n\nLRU2<String, Integer> l = new LRU2<>(2);\nl.put(\"a\", 1); l.put(\"b\", 2); l.get(\"a\"); l.put(\"c\", 3);\nSystem.out.println(l.keySet());",
+     "id": "p15-s7-c61",
+     "expected": "1\n-1\n-1 3 4\n[a, c]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "get / put O(1). Space O(capacity)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Evict karte waqt map se key hatana bhool gaye (isliye node mein \u0001key\u0001 bhi rakhte hain).",
+      "Singly linked list: beech se node hatana O(n) ho jaata hai.",
+      "\u0001get\u0001 pe node front pe nahi kiya: LRU order galat."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Map = dhundna tez, List = order. Naya/use hua aage, purana peeche se bahar.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "Middle of linked list + merge two sorted lists",
+     "tag": "BONUS",
+     "id": "p15-s7-m66"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Middle:\u0002 slow 1 step, fast 2 step. fast aakhir pe = slow beech mein."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Merge:\u0002 dummy node, dono mein se chhota jodo (array merge jaisa)."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Middle: \u0001while (fast != null && fast.next != null)\u0001.",
+      "2. Merge: dummy + tail pointer."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Middle + merge sorted lists",
+     "x": "class Node {\n    int val; Node next;\n    Node(int v, Node n) { val = v; next = n; }\n}\n\nstatic Node middle(Node h) {\n    Node slow = h, fast = h;\n    while (fast != null && fast.next != null) { slow = slow.next; fast = fast.next.next; }\n    return slow;\n}\n\nstatic Node merge(Node a, Node b) {\n    Node dummy = new Node(0, null), t = dummy;\n    while (a != null && b != null) {\n        if (a.val <= b.val) { t.next = a; a = a.next; }\n        else { t.next = b; b = b.next; }\n        t = t.next;\n    }\n    t.next = (a != null) ? a : b;\n    return dummy.next;\n}\n\nNode list = new Node(1, new Node(2, new Node(3, new Node(4, new Node(5, null)))));\nSystem.out.println(\"middle = \" + middle(list).val);\n\nNode m = merge(new Node(1, new Node(4, new Node(6, null))), new Node(2, new Node(3, new Node(7, null))));\nfor (; m != null; m = m.next) System.out.print(m.val + \" \");\nSystem.out.println();",
+     "id": "p15-s7-c72",
+     "expected": "middle = 3\n1 2 3 4 6 7"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "Dono O(n), O(1) space."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Merge mein bacha hua list jodna bhool gaye."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002Middle = \"khargosh aakhir pe, kachhua beech mein\". Merge = \"dummy se shuru, chhota jodo\".\u0002"
+    }
+   ]
+  },
+  {
+   "title": "Design patterns",
+   "id": "p15-s8",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Teen family yaad rakho: \u0002Creational\u0002 (object kaise banana: Singleton, Factory, Builder), \u0002Structural\u0002 (objects ko kaise jodna: Decorator, Adapter, Proxy), \u0002Behavioral\u0002 (objects baat kaise karein: Strategy, Observer)."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Pattern",
+       "Ek line mein",
+       "Java / Spring mein kahan"
+      ],
+      [
+       "Singleton",
+       "Ek hi object",
+       "Runtime.getRuntime(), Spring beans (default scope)"
+      ],
+      [
+       "Factory",
+       "Naam do, object lo (kaunsi class, factory decide kare)",
+       "Calendar.getInstance(), NumberFormat.getInstance()"
+      ],
+      [
+       "Builder",
+       "Step-by-step object banao",
+       "StringBuilder, Stream.builder(), Lombok @Builder"
+      ],
+      [
+       "Strategy",
+       "Algorithm runtime pe badlo",
+       "Comparator, Collections.sort(list, comparator)"
+      ],
+      [
+       "Observer",
+       "Ek badla, sabko khabar",
+       "Event listeners, Spring ApplicationEvent"
+      ],
+      [
+       "Decorator",
+       "Lapet ke naya feature jodo",
+       "BufferedReader(new FileReader(...))"
+      ],
+      [
+       "Adapter",
+       "Ek interface ko doosre mein badlo (charger adapter)",
+       "Arrays.asList(), InputStreamReader"
+      ],
+      [
+       "Proxy",
+       "Asli object ke aage ek naqli (control / lazy / logging)",
+       "Spring AOP, @Transactional, Hibernate lazy loading"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "\u0002\"Banao (Creational), Jodo (Structural), Baat karo (Behavioral).\"\u0002 Interview mein har pattern ke saath ek real Java example bolo: isse impression achha padta hai."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Singleton",
+     "tag": "VERY HIGH",
+     "id": "p15-s8-m3"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Class ka sirf ek object, global access point. Pura code (double-checked locking, holder, enum) \u0002Class design\u0002 section mein hai."
+    },
+    {
+     "t": "p",
+     "x": "Kab: config, logger, cache, connection pool. Kab nahi: jab state test mein badalni ho (testing mushkil hoti hai)."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Private constructor.",
+      "2. Static instance.",
+      "3. Static getInstance() (thread-safe)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Singleton (enum + holder)",
+     "x": "enum Config {\n    INSTANCE;\n    private final Map<String, String> props = new HashMap<>();\n    Config() { props.put(\"env\", \"prod\"); props.put(\"timeout\", \"30\"); }\n    String get(String k) { return props.get(k); }\n}\n\nclass Counter {                               // lazy holder version\n    private int hits;\n    private Counter() {}\n    private static class Holder { static final Counter I = new Counter(); }\n    static Counter get() { return Holder.I; }\n    int hit() { return ++hits; }\n}\n\nSystem.out.println(Config.INSTANCE.get(\"env\") + \" \" + Config.INSTANCE.get(\"timeout\"));\nCounter.get().hit();\nCounter.get().hit();\nSystem.out.println(\"hits = \" + Counter.get().hit());\nSystem.out.println(Counter.get() == Counter.get());",
+     "id": "p15-s8-c9",
+     "expected": "prod 30\nhits = 3\ntrue"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(1)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Singleton mein mutable shared state bina synchronization: multi-thread bug.",
+      "Serialization se naya object (enum se bacho ya \u0001readResolve()\u0001)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Ek desh, ek PM.\"\u0002 Best: enum."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Factory",
+     "tag": "VERY HIGH",
+     "id": "p15-s8-m14"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Object banane ka kaam ek jagah (factory) ko de do. Client sirf bolta hai \"circle chahiye\", kaunsi class \u0001new\u0001 hogi woh factory decide karti hai."
+    },
+    {
+     "t": "p",
+     "x": "Fayda: client concrete classes se nahi juda (loose coupling). Nayi shape aaye to sirf factory badlo."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Common interface \u0001Shape\u0001.",
+      "2. Concrete classes \u0001Circle\u0001, \u0001Square\u0001.",
+      "3. \u0001ShapeFactory.create(type)\u0001 switch se sahi object return kare."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Factory: notifications",
+     "x": "interface Notification { void send(String msg); }\nclass EmailNotification implements Notification {\n    public void send(String msg) { System.out.println(\"Email: \" + msg); }\n}\nclass SmsNotification implements Notification {\n    public void send(String msg) { System.out.println(\"SMS: \" + msg); }\n}\nclass PushNotification implements Notification {\n    public void send(String msg) { System.out.println(\"Push: \" + msg); }\n}\n\nclass NotificationFactory {\n    static Notification create(String type) {\n        switch (type.toUpperCase()) {\n            case \"EMAIL\": return new EmailNotification();\n            case \"SMS\":   return new SmsNotification();\n            case \"PUSH\":  return new PushNotification();\n            default: throw new IllegalArgumentException(\"Unknown type: \" + type);\n        }\n    }\n}\n\nfor (String t : List.of(\"email\", \"sms\", \"push\"))\n    NotificationFactory.create(t).send(\"Your order is shipped\");   // client ko class ka naam nahi pata\n\ntry { NotificationFactory.create(\"fax\"); }\ncatch (IllegalArgumentException e) { System.out.println(e.getMessage()); }",
+     "id": "p15-s8-c20",
+     "expected": "Email: Your order is shipped\nSMS: Your order is shipped\nPush: Your order is shipped\nUnknown type: fax"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(1)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Client code mein phir bhi \u0001new EmailNotification()\u0001: factory ka fayda khatam.",
+      "Unknown type pe \u0001null\u0001 return: baad mein NPE. Exception do."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Factory = dukaan: naam bolo, cheez lo. Kaise bani, tumhe nahi pata.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Builder",
+     "tag": "VERY HIGH",
+     "id": "p15-s8-m25"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Bahut saare optional fields wala object step-by-step banao, aakhir mein \u0001build()\u0001. Object immutable reh sakta hai."
+    },
+    {
+     "t": "p",
+     "x": "\"Telescoping constructor\" problem (5 constructors alag-alag parameters ke saath) khatam."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Private constructor jo Builder le.",
+      "2. \u0001static class Builder\u0001 with chaining setters (\u0001return this\u0001).",
+      "3. \u0001build()\u0001 mein validate."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Builder: HttpRequest",
+     "x": "class HttpRequest {\n    private final String url, method, body;\n    private final Map<String, String> headers;\n    private final int timeout;\n\n    private HttpRequest(Builder b) {\n        url = b.url; method = b.method; body = b.body;\n        headers = Map.copyOf(b.headers); timeout = b.timeout;\n    }\n\n    static class Builder {\n        private final String url;\n        private String method = \"GET\", body = \"\";\n        private final Map<String, String> headers = new TreeMap<>();\n        private int timeout = 30;\n\n        Builder(String url) { this.url = url; }\n        Builder method(String m) { method = m; return this; }\n        Builder body(String b) { body = b; return this; }\n        Builder header(String k, String v) { headers.put(k, v); return this; }\n        Builder timeout(int t) { timeout = t; return this; }\n        HttpRequest build() {\n            if (method.equals(\"GET\") && !body.isEmpty()) throw new IllegalStateException(\"GET cannot have a body\");\n            return new HttpRequest(this);\n        }\n    }\n    public String toString() { return method + \" \" + url + \" \" + new TreeMap<>(headers) + \" timeout=\" + timeout + (body.isEmpty() ? \"\" : \" body=\" + body); }\n}\n\nHttpRequest get = new HttpRequest.Builder(\"/users\").build();\nHttpRequest post = new HttpRequest.Builder(\"/users\")\n        .method(\"POST\").header(\"Content-Type\", \"json\").header(\"Auth\", \"token\")\n        .body(\"{name:Ravi}\").timeout(10).build();\nSystem.out.println(get);\nSystem.out.println(post);\ntry { new HttpRequest.Builder(\"/x\").body(\"data\").build(); }\ncatch (IllegalStateException e) { System.out.println(\"Error: \" + e.getMessage()); }",
+     "id": "p15-s8-c31",
+     "expected": "GET /users {} timeout=30\nPOST /users {Auth=token, Content-Type=json} timeout=10 body={name:Ravi}\nError: GET cannot have a body"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(fields)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Builder ke setters \u0001void\u0001 (chaining toot gayi).",
+      "Validation constructor mein bikhri hui: \u0001build()\u0001 mein ek jagah karo."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Subway sandwich: bread chuno, cheese, sauce... phir build (pack).\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Strategy",
+     "tag": "VERY HIGH",
+     "id": "p15-s8-m36"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Ek kaam ke kai tareeke (algorithms). Har tareeka alag class (strategy), runtime pe badal sakte ho. \u0001if-else\u0001 ki lambi chain khatam."
+    },
+    {
+     "t": "p",
+     "x": "Java ka \u0001Comparator\u0001 khud ek strategy hai: sort same, compare ka tareeka badalta hai."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Interface \u0001PaymentStrategy { pay(amount) }\u0001.",
+      "2. Har tareeka ek class (ya lambda).",
+      "3. Context (\u0001Checkout\u0001) strategy ko field mein rakhe, \u0001setStrategy()\u0001 se badlo."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Strategy: payment methods",
+     "x": "interface PaymentStrategy { void pay(int amount); }\n\nclass UpiPayment implements PaymentStrategy {\n    public void pay(int amount) { System.out.println(\"Paid \" + amount + \" via UPI\"); }\n}\nclass CardPayment implements PaymentStrategy {\n    public void pay(int amount) { System.out.println(\"Paid \" + amount + \" via Card (+2% fee = \" + (amount * 102 / 100) + \")\"); }\n}\n\nclass Checkout {\n    private PaymentStrategy strategy;\n    void setStrategy(PaymentStrategy s) { strategy = s; }     // runtime pe badlo\n    void checkout(int amount) { strategy.pay(amount); }\n}\n\nCheckout c = new Checkout();\nc.setStrategy(new UpiPayment());\nc.checkout(500);\nc.setStrategy(new CardPayment());\nc.checkout(500);\nc.setStrategy(amt -> System.out.println(\"Paid \" + amt + \" via Wallet\"));   // lambda bhi strategy\nc.checkout(500);\n\nList<String> names = new ArrayList<>(List.of(\"Mohan\", \"Al\", \"Ravi\"));\nnames.sort(Comparator.comparing(String::length));         // Comparator = strategy\nSystem.out.println(names);",
+     "id": "p15-s8-c42",
+     "expected": "Paid 500 via UPI\nPaid 500 via Card (+2% fee = 510)\nPaid 500 via Wallet\n[Al, Ravi, Mohan]"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(1) switch."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Context ke andar phir \u0001if (type == UPI)\u0001: strategy ka fayda gaya.",
+      "Factory aur strategy mix up: factory object banata hai, strategy behaviour badalta hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Google Maps: car / bike / walk, destination same, raasta (strategy) alag.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "Observer",
+     "tag": "HIGH",
+     "id": "p15-s8-m47"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Ek object (subject) badle to uske saare subscribers (observers) ko apne aap khabar. YouTube subscribe jaisa."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. \u0001interface Observer { update(msg) }\u0001.",
+      "2. Subject ke paas \u0001List<Observer>\u0001, \u0001subscribe\u0001, \u0001unsubscribe\u0001, \u0001notifyAll(msg)\u0001."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Observer: YouTube channel",
+     "x": "interface Subscriber { void update(String video); }\n\nclass Channel {\n    private final String name;\n    private final List<Subscriber> subs = new ArrayList<>();\n    Channel(String name) { this.name = name; }\n    void subscribe(Subscriber s) { subs.add(s); }\n    void unsubscribe(Subscriber s) { subs.remove(s); }\n    void upload(String video) {\n        System.out.println(name + \" uploaded: \" + video);\n        for (Subscriber s : subs) s.update(video);          // sabko khabar\n    }\n}\n\nclass User implements Subscriber {\n    private final String name;\n    User(String name) { this.name = name; }\n    public void update(String video) { System.out.println(\"  \" + name + \" notified: \" + video); }\n}\n\nChannel ch = new Channel(\"JavaGuru\");\nUser ravi = new User(\"Ravi\"), anita = new User(\"Anita\");\nch.subscribe(ravi);\nch.subscribe(anita);\nch.upload(\"Streams in 10 minutes\");\nch.unsubscribe(ravi);\nch.upload(\"LRU cache explained\");",
+     "id": "p15-s8-c52",
+     "expected": "JavaGuru uploaded: Streams in 10 minutes\n  Ravi notified: Streams in 10 minutes\n  Anita notified: Streams in 10 minutes\nJavaGuru uploaded: LRU cache explained\n  Anita notified: LRU cache explained"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "notify O(subscribers)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Unsubscribe nahi kiya: memory leak (subject observers ko pakde rehta hai)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Subscribe karo, bell dabao: naya video aaya to sabko notification.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "Decorator",
+     "tag": "HIGH",
+     "id": "p15-s8-m57"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Object ko \u0002lapet (wrap)\u0002 ke naya feature jodo, class badle bina. Har decorator same interface implement karta hai aur andar wale ko call karta hai."
+    },
+    {
+     "t": "p",
+     "x": "Java IO: \u0001new BufferedReader(new InputStreamReader(new FileInputStream(f)))\u0001."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Interface \u0001Coffee { cost(), desc() }\u0001.",
+      "2. Base \u0001SimpleCoffee\u0001.",
+      "3. Decorator constructor mein \u0001Coffee\u0001 le, cost mein apna jode."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Decorator: coffee add-ons",
+     "x": "interface Coffee { int cost(); String desc(); }\n\nclass SimpleCoffee implements Coffee {\n    public int cost() { return 100; }\n    public String desc() { return \"Coffee\"; }\n}\n\nabstract class CoffeeDecorator implements Coffee {\n    protected final Coffee inner;\n    CoffeeDecorator(Coffee c) { inner = c; }\n}\nclass Milk extends CoffeeDecorator {\n    Milk(Coffee c) { super(c); }\n    public int cost() { return inner.cost() + 30; }\n    public String desc() { return inner.desc() + \" + Milk\"; }\n}\nclass Caramel extends CoffeeDecorator {\n    Caramel(Coffee c) { super(c); }\n    public int cost() { return inner.cost() + 50; }\n    public String desc() { return inner.desc() + \" + Caramel\"; }\n}\n\nCoffee c = new SimpleCoffee();\nSystem.out.println(c.desc() + \" = \" + c.cost());\nc = new Milk(c);\nSystem.out.println(c.desc() + \" = \" + c.cost());\nc = new Caramel(new Milk(new SimpleCoffee()));\nSystem.out.println(c.desc() + \" = \" + c.cost());\nCoffee extra = new Milk(new Milk(new SimpleCoffee()));         // double milk\nSystem.out.println(extra.desc() + \" = \" + extra.cost());",
+     "id": "p15-s8-c63",
+     "expected": "Coffee = 100\nCoffee + Milk = 130\nCoffee + Milk + Caramel = 180\nCoffee + Milk + Milk = 160"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(layers)."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Har combination ki subclass (MilkCaramelCoffee...): class explosion. Decorator se mix-and-match."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Pyaaz ki parat (onion layers): har layer kuch jodti hai, andar wahi coffee.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "Adapter",
+     "tag": "HIGH",
+     "id": "p15-s8-m68"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Do incompatible interfaces ko jodne wala beech ka class. Purana/third-party code badle bina naye interface mein fit karo."
+    },
+    {
+     "t": "p",
+     "x": "Mobile charger adapter: socket alag, phone wahi."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Target interface (jo client chahta hai).",
+      "2. Adaptee (jo hamare paas hai, alag method).",
+      "3. Adapter: target implement kare, andar adaptee ko call kare (conversion ke saath)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Adapter: third-party payment",
+     "x": "interface PaymentGateway { void pay(double rupees); }          // hamara app yeh chahta hai\n\nclass ForeignPayApi {                                            // third-party, alag method + dollars\n    void makePayment(double dollars, String currency) {\n        System.out.printf(\"ForeignPay charged %.2f %s%n\", dollars, currency);\n    }\n}\n\nclass ForeignPayAdapter implements PaymentGateway {\n    private final ForeignPayApi api = new ForeignPayApi();\n    private static final double RATE = 80.0;\n    public void pay(double rupees) {\n        api.makePayment(rupees / RATE, \"USD\");                   // convert + delegate\n    }\n}\n\nPaymentGateway g = new ForeignPayAdapter();\ng.pay(800);\n\nString[] arr = {\"x\", \"y\", \"z\"};\nList<String> asList = Arrays.asList(arr);                        // array -> List adapter\nSystem.out.println(asList.get(1) + \" \" + asList.size());",
+     "id": "p15-s8-c74",
+     "expected": "ForeignPay charged 10.00 USD\ny 3"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(1) extra."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Adapter aur Decorator confuse: Adapter interface \u0002badalta\u0002 hai, Decorator same interface rakh ke feature \u0002jodta\u0002 hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Travel adapter: plug alag, bijli wahi.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "Proxy",
+     "tag": "HIGH",
+     "id": "p15-s8-m79"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Asli object ke aage ek \u0002stand-in\u0002 jo same interface rakhta hai aur access control, lazy loading, caching ya logging karta hai."
+    },
+    {
+     "t": "p",
+     "x": "Spring \u0001@Transactional\u0001 / AOP proxy banata hai: method se pehle transaction shuru, baad mein commit."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Interface \u0001Image { display() }\u0001.",
+      "2. \u0001RealImage\u0001 (mehenga: disk se load).",
+      "3. \u0001ProxyImage\u0001: real tab hi banao jab pehli baar \u0001display()\u0001 ho (lazy), aur cache karo."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Proxy: lazy loading + access control",
+     "x": "interface Image { void display(); }\n\nclass RealImage implements Image {\n    private final String file;\n    RealImage(String file) { this.file = file; System.out.println(\"Loading \" + file + \" from disk\"); }\n    public void display() { System.out.println(\"Displaying \" + file); }\n}\n\nclass ProxyImage implements Image {\n    private final String file;\n    private RealImage real;                       // abhi nahi bana\n    ProxyImage(String file) { this.file = file; }\n    public void display() {\n        if (real == null) real = new RealImage(file);   // lazy: pehli zaroorat pe\n        real.display();\n    }\n}\n\nclass AccessProxy implements Image {              // protection proxy\n    private final Image target; private final String role;\n    AccessProxy(Image t, String role) { target = t; this.role = role; }\n    public void display() {\n        if (!role.equals(\"ADMIN\")) { System.out.println(\"Access denied for \" + role); return; }\n        target.display();\n    }\n}\n\nImage img = new ProxyImage(\"photo.png\");\nSystem.out.println(\"Proxy created, nothing loaded yet\");\nimg.display();\nimg.display();                                    // dobara load nahi\nnew AccessProxy(new ProxyImage(\"secret.png\"), \"USER\").display();",
+     "id": "p15-s8-c85",
+     "expected": "Proxy created, nothing loaded yet\nLoading photo.png from disk\nDisplaying photo.png\nDisplaying photo.png\nAccess denied for USER"
+    },
+    {
+     "t": "label",
+     "x": "Complexity"
+    },
+    {
+     "t": "p",
+     "x": "O(1) extra."
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Proxy vs Decorator: Proxy \u0002access control\u0002 karta hai (aksar khud object banata hai), Decorator \u0002feature jodta\u0002 hai (bahar se object milta hai)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Celebrity ka manager: milna hai to pehle manager se baat karo.\"\u0002"
+    }
+   ]
+  },
+  {
+   "title": "SOLID principles",
+   "id": "p15-s9",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Letter",
+       "Principle",
+       "Ek line",
+       "Yaad rakhne ka trick"
+      ],
+      [
+       "S",
+       "Single Responsibility",
+       "Ek class, ek kaam (badalne ki ek hi wajah)",
+       "Darzi silai kare, delivery nahi"
+      ],
+      [
+       "O",
+       "Open/Closed",
+       "Naya feature: naya code jodo, purana mat chhedo",
+       "Mobile mein app install karo, phone ka circuit nahi kholte"
+      ],
+      [
+       "L",
+       "Liskov Substitution",
+       "Child, parent ki jagah bina tode chal jaye",
+       "Nakli batakh (battery wali) asli ki jagah nahi chalti"
+      ],
+      [
+       "I",
+       "Interface Segregation",
+       "Chhote interface, zabardasti ke methods nahi",
+       "Restaurant menu: veg wale ko non-veg page zaroori nahi"
+      ],
+      [
+       "D",
+       "Dependency Inversion",
+       "Interface pe depend karo, concrete class pe nahi",
+       "Charger USB-C port pe depend kare, kisi ek phone pe nahi"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "\u0002\"S-O-L-I-D: Single kaam, Open jodne ke liye, Liskov = beta baap ki jagah, Interface chhote, Dependency interface pe.\"\u0002 Har principle ke saath bad -> good ka example bolo."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Single Responsibility (S)",
+     "tag": "VERY HIGH",
+     "id": "p15-s9-m2"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Class ke badalne ki \u0002ek hi wajah\u0002 honi chahiye. Invoice calculate, print, aur DB save sab ek class mein = teen wajah."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Kaam pehchano (calculate, print, save).",
+      "2. Har kaam alag class.",
+      "3. Main flow un classes ko use kare."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "SRP: split invoice",
+     "x": "// BAD: ek class, teen kaam\nclass InvoiceBad {\n    int amount = 1000;\n    int total() { return amount + amount * 18 / 100; }\n    void print() { System.out.println(\"Invoice: \" + total()); }\n    void saveToDb() { System.out.println(\"INSERT INTO invoice...\"); }\n}\n\n// GOOD: har class ek kaam\nclass Invoice {\n    final int amount;\n    Invoice(int amount) { this.amount = amount; }\n    int total() { return amount + amount * 18 / 100; }          // sirf calculation\n}\nclass InvoicePrinter {\n    void print(Invoice i) { System.out.println(\"Invoice total: \" + i.total()); }\n}\nclass InvoiceRepository {\n    void save(Invoice i) { System.out.println(\"Saved invoice of \" + i.total()); }\n}\n\nInvoice inv = new Invoice(1000);\nnew InvoicePrinter().print(inv);\nnew InvoiceRepository().save(inv);",
+     "id": "p15-s9-c7",
+     "expected": "Invoice total: 1180\nSaved invoice of 1180"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "SRP ka matlab \"ek method\" nahi: ek \u0002responsibility\u0002 (ek actor ki zaroorat)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Darzi silai kare, delivery boy delivery.\"\u0002 Badalne ki ek wajah."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Open/Closed (O)",
+     "tag": "VERY HIGH",
+     "id": "p15-s9-m10"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Extension ke liye open, modification ke liye closed. Naya discount type aaye to \u0001if-else\u0001 mein nayi line mat jodo; nayi class banao jo interface implement kare."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Badalne wala hissa interface banao.",
+      "2. Har variant ek class.",
+      "3. Purana code interface pe kaam kare."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "OCP: discounts",
+     "x": "// BAD: har naye type pe yeh method badalna padega\nclass DiscountBad {\n    double apply(String type, double amt) {\n        if (type.equals(\"FESTIVE\")) return amt * 0.8;\n        else if (type.equals(\"STUDENT\")) return amt * 0.9;\n        return amt;                                  // naya type = yahan edit\n    }\n}\n\n// GOOD: naya type = nayi class, purana code untouched\ninterface Discount { double apply(double amt); }\nclass FestiveDiscount implements Discount { public double apply(double a) { return a * 0.8; } }\nclass StudentDiscount implements Discount { public double apply(double a) { return a * 0.9; } }\nclass BlackFridayDiscount implements Discount { public double apply(double a) { return a * 0.5; } }  // naya, kuch nahi badla\n\nclass Billing {\n    double finalPrice(double amt, Discount d) { return d.apply(amt); }\n}\n\nBilling b = new Billing();\nfor (Discount d : List.of(new FestiveDiscount(), new StudentDiscount(), new BlackFridayDiscount()))\n    System.out.println(d.getClass().getSimpleName() + \" -> \" + b.finalPrice(1000, d));",
+     "id": "p15-s9-c15",
+     "expected": "FestiveDiscount -> 800.0\nStudentDiscount -> 900.0\nBlackFridayDiscount -> 500.0"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Har jagah interface bana dena (over-engineering). Jo cheez sach mein badalti hai, wahan lagao."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Phone mein naya app install karo, phone ka circuit mat kholo.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "Liskov Substitution (L)",
+     "tag": "HIGH",
+     "id": "p15-s9-m18"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Jahan parent chalta hai, wahan child bhi \u0002bina surprise\u0002 ke chalna chahiye."
+    },
+    {
+     "t": "p",
+     "x": "Classic: \u0001Penguin extends Bird\u0001 aur \u0001fly()\u0001 exception phenke = LSP toot gaya. Fix: \u0001FlyingBird\u0001 alag."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Child parent ka contract (behaviour) na tode: exception na phenke, kam kaam na kare.",
+      "2. Toot raha hai to hierarchy galat hai: chhote interfaces banao."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "LSP: birds",
+     "x": "// BAD: Penguin parent ki jagah nahi chal sakta\nclass BirdBad { void fly() { System.out.println(\"flying\"); } }\nclass PenguinBad extends BirdBad {\n    @Override void fly() { throw new UnsupportedOperationException(\"Penguins can't fly\"); }\n}\n\n// GOOD: sirf udne wale FlyingBird hain\nabstract class Bird { abstract String name(); void eat() { System.out.println(name() + \" eats\"); } }\nabstract class FlyingBird extends Bird { void fly() { System.out.println(name() + \" flies\"); } }\nclass Sparrow extends FlyingBird { String name() { return \"Sparrow\"; } }\nclass Penguin extends Bird { String name() { return \"Penguin\"; } }\n\nstatic void makeItFly(BirdBad b) { b.fly(); }\n\ntry { makeItFly(new PenguinBad()); }\ncatch (UnsupportedOperationException e) { System.out.println(\"LSP broken: \" + e.getMessage()); }\n\nList<Bird> birds = List.of(new Sparrow(), new Penguin());\nbirds.forEach(Bird::eat);                       // sab Bird ki jagah chal gaye\nList<FlyingBird> flyers = List.of(new Sparrow());\nflyers.forEach(FlyingBird::fly);",
+     "id": "p15-s9-c24",
+     "expected": "LSP broken: Penguins can't fly\nSparrow eats\nPenguin eats\nSparrow flies"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Square extends Rectangle (setWidth se height bhi badle): parent ka behaviour toot gaya, LSP ka doosra famous example."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Beta baap ki jagah duty kare to kaam na ruke.\"\u0002 Child method \u0001UnsupportedOperationException\u0001 phenke = warning sign."
+    },
+    {
+     "t": "method",
+     "name": "Interface Segregation (I)",
+     "tag": "HIGH",
+     "id": "p15-s9-m27"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "Mota interface (\u0001Worker { work(); eat(); }\u0001) mat banao jisme kuch classes ko faltu methods implement karne padein. Chhote-chhote interfaces."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Mota interface todo (\u0001Workable\u0001, \u0001Eatable\u0001).",
+      "2. Har class sirf jo chahiye woh implement kare."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "ISP: workers",
+     "x": "// BAD: Robot ko eat() zabardasti likhna pada\ninterface WorkerBad { void work(); void eat(); }\n\n// GOOD: chhote interfaces\ninterface Workable { void work(); }\ninterface Eatable { void eat(); }\n\nclass Human implements Workable, Eatable {\n    public void work() { System.out.println(\"Human works\"); }\n    public void eat() { System.out.println(\"Human eats lunch\"); }\n}\nclass Robot implements Workable {                 // sirf work, eat nahi\n    public void work() { System.out.println(\"Robot works 24x7\"); }\n}\n\nList<Workable> team = List.of(new Human(), new Robot());\nteam.forEach(Workable::work);\nnew Human().eat();",
+     "id": "p15-s9-c32",
+     "expected": "Human works\nRobot works 24x7\nHuman eats lunch"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Khaali implementation \u0001public void eat() {}\u0001 ya exception: ISP toot raha hai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Menu card: veg wale ko non-veg page dene ki zaroorat nahi.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Dependency Inversion (D)",
+     "tag": "VERY HIGH",
+     "id": "p15-s9-m35"
+    },
+    {
+     "t": "label",
+     "x": "Samjho (idea)"
+    },
+    {
+     "t": "p",
+     "x": "High-level class (business logic) low-level class (MySQL, Email) pe seedha depend na kare. \u0002Dono interface pe depend karein.\u0002"
+    },
+    {
+     "t": "p",
+     "x": "Dependency bahar se do (constructor injection). Spring ka DI/IoC isi pe chalta hai."
+    },
+    {
+     "t": "label",
+     "x": "Steps"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "1. Interface \u0001MessageSender\u0001.",
+      "2. \u0001EmailSender\u0001, \u0001SmsSender\u0001 implement karein.",
+      "3. \u0001NotificationService\u0001 constructor mein interface le (\u0001new\u0001 andar nahi)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "DIP: constructor injection",
+     "x": "// BAD: service khud EmailSender bana raha hai (tight coupling)\nclass EmailSenderBad { void send(String m) { System.out.println(\"Email: \" + m); } }\nclass NotificationServiceBad {\n    private final EmailSenderBad sender = new EmailSenderBad();   // SMS chahiye to class badlo\n    void notifyUser(String m) { sender.send(m); }\n}\n\n// GOOD: interface pe depend + constructor injection\ninterface MessageSender { void send(String msg); }\nclass EmailSender implements MessageSender { public void send(String m) { System.out.println(\"Email: \" + m); } }\nclass SmsSender implements MessageSender { public void send(String m) { System.out.println(\"SMS: \" + m); } }\n\nclass NotificationService {\n    private final MessageSender sender;\n    NotificationService(MessageSender sender) { this.sender = sender; }   // bahar se do\n    void notifyUser(String m) { sender.send(m); }\n}\n\nnew NotificationService(new EmailSender()).notifyUser(\"Welcome!\");\nnew NotificationService(new SmsSender()).notifyUser(\"OTP is 1234\");\nnew NotificationService(m -> System.out.println(\"Test fake: \" + m)).notifyUser(\"unit test\");   // testing aasan",
+     "id": "p15-s9-c41",
+     "expected": "Email: Welcome!\nSMS: OTP is 1234\nTest fake: unit test"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "DIP (principle) aur DI (technique: constructor/setter injection) aur IoC (container control kare) ko ek hi samajhna. Teeno jude hain par alag."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Yaad kaise rakhein: \u0002\"Charger USB-C port pe depend kare, kisi ek phone model pe nahi.\"\u0002 \u0001new\u0001 andar nahi, constructor se bahar se."
+    }
+   ]
+  },
+  {
+   "title": "Baaki patterns (sirf definition) + last-day revision",
+   "id": "p15-s10",
+   "blocks": [
+    {
+     "t": "sub",
+     "x": "Baaki patterns: definition kaafi hai"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Pattern",
+       "Definition",
+       "Example",
+       "Yaad kaise rakhein"
+      ],
+      [
+       "Abstract Factory",
+       "Related objects ki family banana (factory of factories)",
+       "WindowsFactory -> WinButton + WinCheckbox; MacFactory -> MacButton + MacCheckbox",
+       "\"Furniture set: ek style ka sofa + table + chair saath\""
+      ],
+      [
+       "Prototype",
+       "Object ko clone karke naya banana (naya banana mehenga ho tab)",
+       "Object.clone(), copy constructor",
+       "\"Photocopy: original se copy\""
+      ],
+      [
+       "Facade",
+       "Complex system ke aage ek simple interface",
+       "OrderFacade.placeOrder() andar inventory + payment + shipping",
+       "\"Hotel reception: ek jagah bolo, andar sab ho jaata hai\""
+      ],
+      [
+       "Template Method",
+       "Steps parent mein fix, detail child mein",
+       "AbstractList, HttpServlet.service() -> doGet/doPost",
+       "\"Recipe fixed (ubaalo, masala, serve), masala har ghar ka alag\""
+      ],
+      [
+       "Chain of Responsibility",
+       "Request ek handler se agle tak jaye jab tak koi handle na kare",
+       "Servlet filters, Spring Security filter chain, logging levels",
+       "\"Complaint: clerk -> manager -> director\""
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "In paanch ke liye code nahi poocha jaata. \u0002Ek line definition + ek Java example\u0002 bol do, kaafi hai."
+    },
+    {
+     "t": "sub",
+     "x": "Template Method aur Chain of Responsibility: chhota code (optional)"
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Template Method + Chain of Responsibility",
+     "x": "abstract class DataExporter {                     // Template Method\n    final void export() {                         // steps fixed (final: koi badal na sake)\n        System.out.println(\"Read data\");\n        System.out.println(format());             // detail child mein\n        System.out.println(\"Write file\");\n    }\n    abstract String format();\n}\nclass CsvExporter extends DataExporter { String format() { return \"Format as CSV\"; } }\n\nabstract class Handler {                          // Chain of Responsibility\n    private Handler next;\n    Handler setNext(Handler n) { next = n; return n; }\n    void handle(int amount) {\n        if (canHandle(amount)) System.out.println(getClass().getSimpleName() + \" approved \" + amount);\n        else if (next != null) next.handle(amount);\n        else System.out.println(\"Nobody can approve \" + amount);\n    }\n    abstract boolean canHandle(int amount);\n}\nclass TeamLead extends Handler { boolean canHandle(int a) { return a <= 1000; } }\nclass Manager extends Handler { boolean canHandle(int a) { return a <= 10000; } }\nclass Director extends Handler { boolean canHandle(int a) { return a <= 100000; } }\n\nnew CsvExporter().export();\nHandler chain = new TeamLead();\nchain.setNext(new Manager()).setNext(new Director());\nfor (int amt : new int[]{500, 5000, 50000, 500000}) chain.handle(amt);",
+     "id": "p15-s10-c4",
+     "expected": "Read data\nFormat as CSV\nWrite file\nTeamLead approved 500\nManager approved 5000\nDirector approved 50000\nNobody can approve 500000"
+    },
+    {
+     "t": "sub",
+     "x": "Last-day revision: ⭐ topics ek line mein"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Topic",
+       "Core idea / trick",
+       "Complexity"
+      ],
+      [
+       "Immutable class",
+       "Final Private, Setter Nahi, Copy Andar, Copy Bahar",
+       "-"
+      ],
+      [
+       "Singleton",
+       "Private constructor + V-2-S (volatile, 2 check, synchronized), best = enum",
+       "O(1)"
+      ],
+      [
+       "equals / hashCode",
+       "Equal -> same hash. same? null? class? fields?",
+       "-"
+      ],
+      [
+       "Comparable / Comparator",
+       "able = andar (compareTo), ator = bahar (compare)",
+       "O(n log n)"
+      ],
+      [
+       "Reverse string",
+       "Do pointer, beech mein milo, swap",
+       "O(n)"
+      ],
+      [
+       "Palindrome",
+       "Reverse mat banao, dono taraf se milao",
+       "O(n)"
+      ],
+      [
+       "Char count",
+       "int[26] ya merge(ch, 1, Integer::sum)",
+       "O(n)"
+      ],
+      [
+       "First non-repeating",
+       "Pehle gino, phir string ke order mein dhundho",
+       "O(n)"
+      ],
+      [
+       "Second largest",
+       "Bada aaya to purana neeche khisko",
+       "O(n)"
+      ],
+      [
+       "Remove duplicates",
+       "k = likhne ki jagah, i = padhne ki",
+       "O(n)"
+      ],
+      [
+       "Two Sum",
+       "target - x pehle dekha? Nahi to map mein daalo",
+       "O(n)"
+      ],
+      [
+       "Fibonacci",
+       "a, b = b, a + b",
+       "O(n)"
+      ],
+      [
+       "Prime",
+       "√n tak dhundo",
+       "O(√n)"
+      ],
+      [
+       "Streams: even / freq / group",
+       "filter; groupingBy(identity, counting); groupingBy(dept, downstream)",
+       "O(n)"
+      ],
+      [
+       "Second highest salary",
+       "map, distinct, sorted reverse, skip 1, findFirst",
+       "O(n log n)"
+      ],
+      [
+       "Reverse linked list",
+       "Bachao, palto, badho, badho",
+       "O(n)"
+      ],
+      [
+       "Balanced brackets",
+       "Khula daalo, band milao, aakhir mein khaali",
+       "O(n)"
+      ],
+      [
+       "Factory / Builder / Strategy",
+       "Dukaan / Subway sandwich / Google Maps raasta",
+       "-"
+      ],
+      [
+       "SRP / OCP / DIP",
+       "Darzi / naya app install / USB-C port",
+       "-"
+      ]
+     ]
+    },
+    {
+     "t": "sub",
+     "x": "Common follow-up sawaal (ek-ek line mein jawab taiyaar rakho)"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002String immutable kyun?\u0002 String pool (memory share), security (URL, password), thread-safe, hashCode cache.",
+      "\u0002HashMap andar se kaise kaam karta hai?\u0002 \u0001hashCode\u0001 -> bucket index, collision pe linked list, 8 se zyada pe red-black tree (Java 8). Load factor 0.75 pe resize (double).",
+      "\u0002\u0001==\u0001 vs \u0001equals\u0001?\u0002 Reference vs content.",
+      "\u0002ArrayList vs LinkedList?\u0002 Random access O(1) vs O(n); beech mein insert O(n) vs O(1) (node mil gaya ho to).",
+      "\u0002\u0001final\u0001, \u0001finally\u0001, \u0001finalize\u0001?\u0002 Constant/no-override/no-subclass; try ke baad hamesha chalta hai; GC se pehle (deprecated).",
+      "\u0002Checked vs unchecked exception?\u0002 Compile-time force vs runtime.",
+      "\u0002\u0001synchronized\u0001 vs \u0001volatile\u0001?\u0002 Atomicity + visibility vs sirf visibility.",
+      "\u0002\u0001Runnable\u0001 vs \u0001Callable\u0001?\u0002 \u0001Callable\u0001 value return karta hai aur checked exception phenk sakta hai.",
+      "\u0002\u0001map\u0001 vs \u0001flatMap\u0001?\u0002 Ek-to-ek vs ek-to-many (flat).",
+      "\u0002Fail-fast vs fail-safe iterator?\u0002 Loop ke beech list badli to \u0001ConcurrentModificationException\u0001 (ArrayList) vs copy pe chalta hai (CopyOnWriteArrayList)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview se ek din pehle: is table ko padho, phir har ⭐ topic ka code \u0002From memory\u0002 se ek baar likho. Jo atka, sirf wahi dohrao."
+    }
+   ]
+  }
+ ]
+}

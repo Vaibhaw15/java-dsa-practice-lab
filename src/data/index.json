@@ -1330,5 +1330,1428 @@
     "examples": 5
    }
   ]
+ },
+ {
+  "num": 15,
+  "title": "INTERVIEW CODING PREP",
+  "subtitle": "Most-asked Java interview programs: class design, strings, arrays, numbers, streams, threads, DSA, design patterns, SOLID. Har topic: samjho, code chalao, yaad rakhne ka trick",
+  "intro": [
+   "⭐ = sabse zyada poocha jaata hai: pehle yeh karo",
+   "Har topic: idea, steps, runnable code, complexity, common mistakes, yaad kaise rakhein",
+   "Class design, Strings, Arrays, Numbers, Java 8 Streams, Multithreading, DSA",
+   "Design patterns, SOLID, baaki patterns ki definitions, last-day revision sheet"
+  ],
+  "sections": [
+   {
+    "id": "p15-s0",
+    "title": "Kaise practice karein (yaad rakhne ka system)",
+    "methods": [],
+    "examples": 0
+   },
+   {
+    "id": "p15-s1",
+    "title": "Class design",
+    "methods": [
+     {
+      "id": "p15-s1-m0",
+      "name": "⭐ Immutable class"
+     },
+     {
+      "id": "p15-s1-m11",
+      "name": "⭐ Singleton (thread-safe + enum)"
+     },
+     {
+      "id": "p15-s1-m22",
+      "name": "⭐ equals() aur hashCode()"
+     },
+     {
+      "id": "p15-s1-m34",
+      "name": "⭐ Employee sorting (Comparable, Comparator)"
+     },
+     {
+      "id": "p15-s1-m46",
+      "name": "Custom exception"
+     },
+     {
+      "id": "p15-s1-m58",
+      "name": "Builder / Factory ka code"
+     }
+    ],
+    "examples": 6
+   },
+   {
+    "id": "p15-s2",
+    "title": "Strings",
+    "methods": [
+     {
+      "id": "p15-s2-m0",
+      "name": "⭐ Reverse a string (bina reverse() ke)"
+     },
+     {
+      "id": "p15-s2-m11",
+      "name": "⭐ Palindrome"
+     },
+     {
+      "id": "p15-s2-m22",
+      "name": "⭐ Character count (frequency)"
+     },
+     {
+      "id": "p15-s2-m34",
+      "name": "⭐ First non-repeating character"
+     },
+     {
+      "id": "p15-s2-m45",
+      "name": "Anagram"
+     },
+     {
+      "id": "p15-s2-m57",
+      "name": "Duplicate characters"
+     },
+     {
+      "id": "p15-s2-m68",
+      "name": "Sentence ke words reverse"
+     },
+     {
+      "id": "p15-s2-m79",
+      "name": "Vowels aur consonants count"
+     },
+     {
+      "id": "p15-s2-m90",
+      "name": "String compression + rotation check"
+     }
+    ],
+    "examples": 9
+   },
+   {
+    "id": "p15-s3",
+    "title": "Arrays",
+    "methods": [
+     {
+      "id": "p15-s3-m0",
+      "name": "⭐ Second largest element"
+     },
+     {
+      "id": "p15-s3-m11",
+      "name": "⭐ Duplicates hatana (remove duplicates)"
+     },
+     {
+      "id": "p15-s3-m22",
+      "name": "⭐ Two Sum"
+     },
+     {
+      "id": "p15-s3-m33",
+      "name": "Missing number"
+     },
+     {
+      "id": "p15-s3-m44",
+      "name": "Zeros end mein le jana (move zeros)"
+     },
+     {
+      "id": "p15-s3-m54",
+      "name": "Do sorted arrays merge"
+     },
+     {
+      "id": "p15-s3-m64",
+      "name": "Array rotate"
+     },
+     {
+      "id": "p15-s3-m75",
+      "name": "Maximum subarray sum (Kadane)"
+     },
+     {
+      "id": "p15-s3-m86",
+      "name": "Majority element (Boyer-Moore voting)"
+     }
+    ],
+    "examples": 9
+   },
+   {
+    "id": "p15-s4",
+    "title": "Numbers",
+    "methods": [
+     {
+      "id": "p15-s4-m0",
+      "name": "⭐ Fibonacci"
+     },
+     {
+      "id": "p15-s4-m11",
+      "name": "⭐ Prime number"
+     },
+     {
+      "id": "p15-s4-m23",
+      "name": "Factorial"
+     },
+     {
+      "id": "p15-s4-m34",
+      "name": "Armstrong number"
+     },
+     {
+      "id": "p15-s4-m44",
+      "name": "Bina third variable ke swap"
+     },
+     {
+      "id": "p15-s4-m55",
+      "name": "Reverse number, GCD, LCM"
+     }
+    ],
+    "examples": 6
+   },
+   {
+    "id": "p15-s5",
+    "title": "Java 8 streams",
+    "methods": [
+     {
+      "id": "p15-s5-m3",
+      "name": "⭐ Even numbers filter"
+     },
+     {
+      "id": "p15-s5-m13",
+      "name": "⭐ Frequency count (groupingBy + counting)"
+     },
+     {
+      "id": "p15-s5-m24",
+      "name": "⭐ groupingBy department"
+     },
+     {
+      "id": "p15-s5-m35",
+      "name": "⭐ Second highest salary"
+     },
+     {
+      "id": "p15-s5-m46",
+      "name": "List se duplicates nikalna"
+     },
+     {
+      "id": "p15-s5-m56",
+      "name": "List se Map (toMap)"
+     },
+     {
+      "id": "p15-s5-m67",
+      "name": "joining"
+     },
+     {
+      "id": "p15-s5-m77",
+      "name": "flatMap + sort map by value + top N"
+     }
+    ],
+    "examples": 8
+   },
+   {
+    "id": "p15-s6",
+    "title": "Multithreading",
+    "methods": [
+     {
+      "id": "p15-s6-m2",
+      "name": "Odd-even do threads se"
+     },
+     {
+      "id": "p15-s6-m13",
+      "name": "Deadlock"
+     },
+     {
+      "id": "p15-s6-m26",
+      "name": "Producer-consumer"
+     },
+     {
+      "id": "p15-s6-m38",
+      "name": "Race condition: synchronized vs AtomicInteger + ExecutorService"
+     }
+    ],
+    "examples": 4
+   },
+   {
+    "id": "p15-s7",
+    "title": "DSA",
+    "methods": [
+     {
+      "id": "p15-s7-m0",
+      "name": "⭐ Linked list reverse"
+     },
+     {
+      "id": "p15-s7-m11",
+      "name": "⭐ Balanced brackets"
+     },
+     {
+      "id": "p15-s7-m22",
+      "name": "Binary search"
+     },
+     {
+      "id": "p15-s7-m32",
+      "name": "Bubble sort"
+     },
+     {
+      "id": "p15-s7-m43",
+      "name": "Linked list mein loop detect"
+     },
+     {
+      "id": "p15-s7-m54",
+      "name": "LRU cache"
+     },
+     {
+      "id": "p15-s7-m66",
+      "name": "Middle of linked list + merge two sorted lists"
+     }
+    ],
+    "examples": 7
+   },
+   {
+    "id": "p15-s8",
+    "title": "Design patterns",
+    "methods": [
+     {
+      "id": "p15-s8-m3",
+      "name": "⭐ Singleton"
+     },
+     {
+      "id": "p15-s8-m14",
+      "name": "⭐ Factory"
+     },
+     {
+      "id": "p15-s8-m25",
+      "name": "⭐ Builder"
+     },
+     {
+      "id": "p15-s8-m36",
+      "name": "⭐ Strategy"
+     },
+     {
+      "id": "p15-s8-m47",
+      "name": "Observer"
+     },
+     {
+      "id": "p15-s8-m57",
+      "name": "Decorator"
+     },
+     {
+      "id": "p15-s8-m68",
+      "name": "Adapter"
+     },
+     {
+      "id": "p15-s8-m79",
+      "name": "Proxy"
+     }
+    ],
+    "examples": 8
+   },
+   {
+    "id": "p15-s9",
+    "title": "SOLID principles",
+    "methods": [
+     {
+      "id": "p15-s9-m2",
+      "name": "⭐ Single Responsibility (S)"
+     },
+     {
+      "id": "p15-s9-m10",
+      "name": "⭐ Open/Closed (O)"
+     },
+     {
+      "id": "p15-s9-m18",
+      "name": "Liskov Substitution (L)"
+     },
+     {
+      "id": "p15-s9-m27",
+      "name": "Interface Segregation (I)"
+     },
+     {
+      "id": "p15-s9-m35",
+      "name": "⭐ Dependency Inversion (D)"
+     }
+    ],
+    "examples": 5
+   },
+   {
+    "id": "p15-s10",
+    "title": "Baaki patterns (sirf definition) + last-day revision",
+    "methods": [],
+    "examples": 1
+   }
+  ]
+ },
+ {
+  "num": 16,
+  "title": "SPRING BOOT INTERVIEW Q&A",
+  "subtitle": "200 Spring Boot interview questions (basics se microservices tak) + 4+ years experience topics. Har sawaal: kya, kyun, kaise, code, aur interview mein ek line",
+  "intro": [
+   "Level 1-5: 200 questions (basics, core, REST, JPA/Hibernate, security, microservices, testing)",
+   "4+ years: internals, transactions deep dive, performance, production, microservice patterns, scenario questions",
+   "Spring code copy karne ke liye; concepts ke liye runnable plain-Java demos (mini IoC container, DispatcherServlet, @Transactional proxy, N+1, JWT, circuit breaker)"
+  ],
+  "sections": [
+   {
+    "id": "p16-s0",
+    "title": "Spring Boot: badi tasveer (pehle yeh padho)",
+    "methods": [],
+    "examples": 0
+   },
+   {
+    "id": "p16-s1",
+    "title": "Level 1: Spring Boot basics (Q1-Q21)",
+    "methods": [
+     {
+      "id": "p16-s1-m0",
+      "name": "Q1. ⭐ What is Spring Boot?"
+     },
+     {
+      "id": "p16-s1-m3",
+      "name": "Q2. Why was Spring Boot created?"
+     },
+     {
+      "id": "p16-s1-m6",
+      "name": "Q3. What are the advantages of Spring Boot?"
+     },
+     {
+      "id": "p16-s1-m10",
+      "name": "Q4. ⭐ Difference between Spring and Spring Boot?"
+     },
+     {
+      "id": "p16-s1-m14",
+      "name": "Q5. ⭐ What is auto-configuration?"
+     },
+     {
+      "id": "p16-s1-m21",
+      "name": "Q6. What is a starter dependency?"
+     },
+     {
+      "id": "p16-s1-m26",
+      "name": "Q7. What is Spring Initializr?"
+     },
+     {
+      "id": "p16-s1-m29",
+      "name": "Q8. ⭐ What is @SpringBootApplication?"
+     },
+     {
+      "id": "p16-s1-m33",
+      "name": "Q9. ⭐ What does @SpringBootApplication include internally?"
+     },
+     {
+      "id": "p16-s1-m38",
+      "name": "Q10. What is @EnableAutoConfiguration?"
+     },
+     {
+      "id": "p16-s1-m42",
+      "name": "Q11. What is @ComponentScan?"
+     },
+     {
+      "id": "p16-s1-m46",
+      "name": "Q12. What is @Configuration?"
+     },
+     {
+      "id": "p16-s1-m50",
+      "name": "Q13. What is application.properties?"
+     },
+     {
+      "id": "p16-s1-m54",
+      "name": "Q14. What is application.yml?"
+     },
+     {
+      "id": "p16-s1-m58",
+      "name": "Q15. Difference between .properties and .yml?"
+     },
+     {
+      "id": "p16-s1-m62",
+      "name": "Q16. How to run a Spring Boot application?"
+     },
+     {
+      "id": "p16-s1-m66",
+      "name": "Q17. What is an embedded server?"
+     },
+     {
+      "id": "p16-s1-m69",
+      "name": "Q18. Which embedded servers are supported?"
+     },
+     {
+      "id": "p16-s1-m73",
+      "name": "Q19. Default server in Spring Boot?"
+     },
+     {
+      "id": "p16-s1-m76",
+      "name": "Q20. Default port in Spring Boot?"
+     },
+     {
+      "id": "p16-s1-m79",
+      "name": "Q21. How to change the port?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p16-s2",
+    "title": "Level 1: DI, IoC, beans aur startup (Q22-Q40)",
+    "methods": [
+     {
+      "id": "p16-s2-m0",
+      "name": "Q22. ⭐ What is Dependency Injection (DI)?"
+     },
+     {
+      "id": "p16-s2-m8",
+      "name": "Q23. ⭐ What is IoC Container?"
+     },
+     {
+      "id": "p16-s2-m15",
+      "name": "Q24. What is a Bean?"
+     },
+     {
+      "id": "p16-s2-m18",
+      "name": "Q25. How to create a Bean?"
+     },
+     {
+      "id": "p16-s2-m23",
+      "name": "Q26. What is @Component?"
+     },
+     {
+      "id": "p16-s2-m26",
+      "name": "Q27. What is @Service?"
+     },
+     {
+      "id": "p16-s2-m29",
+      "name": "Q28. What is @Repository?"
+     },
+     {
+      "id": "p16-s2-m32",
+      "name": "Q29. What is @Controller?"
+     },
+     {
+      "id": "p16-s2-m36",
+      "name": "Q30. ⭐ Difference between @Controller and @RestController?"
+     },
+     {
+      "id": "p16-s2-m40",
+      "name": "Q31. What is @RestController?"
+     },
+     {
+      "id": "p16-s2-m44",
+      "name": "Q32. What is @Autowired?"
+     },
+     {
+      "id": "p16-s2-m48",
+      "name": "Q33. What is Constructor Injection?"
+     },
+     {
+      "id": "p16-s2-m52",
+      "name": "Q34. What is Setter Injection?"
+     },
+     {
+      "id": "p16-s2-m56",
+      "name": "Q35. What is Field Injection?"
+     },
+     {
+      "id": "p16-s2-m60",
+      "name": "Q36. ⭐ Which injection is best and why?"
+     },
+     {
+      "id": "p16-s2-m65",
+      "name": "Q37. What is Spring Boot DevTools?"
+     },
+     {
+      "id": "p16-s2-m69",
+      "name": "Q38. What is Spring Boot CLI?"
+     },
+     {
+      "id": "p16-s2-m72",
+      "name": "Q39. What is the main class in Spring Boot?"
+     },
+     {
+      "id": "p16-s2-m75",
+      "name": "Q40. ⭐ How does a Spring Boot application start internally?"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p16-s3",
+    "title": "Level 2: Core concepts (Q41-Q60)",
+    "methods": [
+     {
+      "id": "p16-s3-m0",
+      "name": "Q41. ⭐ What is DispatcherServlet?"
+     },
+     {
+      "id": "p16-s3-m6",
+      "name": "Q42. What is Spring Boot architecture?"
+     },
+     {
+      "id": "p16-s3-m9",
+      "name": "Q43. ⭐ What is the Spring Boot request flow?"
+     },
+     {
+      "id": "p16-s3-m14",
+      "name": "Q44. What is @Bean?"
+     },
+     {
+      "id": "p16-s3-m18",
+      "name": "Q45. ⭐ Difference between @Component and @Bean?"
+     },
+     {
+      "id": "p16-s3-m21",
+      "name": "Q46. What is @Qualifier?"
+     },
+     {
+      "id": "p16-s3-m25",
+      "name": "Q47. What is @Primary?"
+     },
+     {
+      "id": "p16-s3-m29",
+      "name": "Q48. What is @Value?"
+     },
+     {
+      "id": "p16-s3-m33",
+      "name": "Q49. How to read property values?"
+     },
+     {
+      "id": "p16-s3-m38",
+      "name": "Q50. What is the Environment object?"
+     },
+     {
+      "id": "p16-s3-m42",
+      "name": "Q51. What is a Profile?"
+     },
+     {
+      "id": "p16-s3-m45",
+      "name": "Q52. What is @Profile?"
+     },
+     {
+      "id": "p16-s3-m49",
+      "name": "Q53. How to use multiple profiles?"
+     },
+     {
+      "id": "p16-s3-m53",
+      "name": "Q54. What is application-dev.properties?"
+     },
+     {
+      "id": "p16-s3-m57",
+      "name": "Q55. What is application-prod.properties?"
+     },
+     {
+      "id": "p16-s3-m61",
+      "name": "Q56. How does Spring Boot load configuration?"
+     },
+     {
+      "id": "p16-s3-m67",
+      "name": "Q57. What is CommandLineRunner?"
+     },
+     {
+      "id": "p16-s3-m71",
+      "name": "Q58. What is ApplicationRunner?"
+     },
+     {
+      "id": "p16-s3-m75",
+      "name": "Q59. CommandLineRunner vs ApplicationRunner?"
+     },
+     {
+      "id": "p16-s3-m79",
+      "name": "Q60. What is the Spring Boot lifecycle?"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p16-s4",
+    "title": "Level 2: Context, logging, Actuator (Q61-Q80)",
+    "methods": [
+     {
+      "id": "p16-s4-m0",
+      "name": "Q61. What is a Context?"
+     },
+     {
+      "id": "p16-s4-m3",
+      "name": "Q62. What is ApplicationContext?"
+     },
+     {
+      "id": "p16-s4-m7",
+      "name": "Q63. BeanFactory vs ApplicationContext?"
+     },
+     {
+      "id": "p16-s4-m10",
+      "name": "Q64. What is Lazy Initialization?"
+     },
+     {
+      "id": "p16-s4-m14",
+      "name": "Q65. What is Eager Initialization?"
+     },
+     {
+      "id": "p16-s4-m17",
+      "name": "Q66. What is @Lazy?"
+     },
+     {
+      "id": "p16-s4-m21",
+      "name": "Q67. What is Spring Boot Logging?"
+     },
+     {
+      "id": "p16-s4-m25",
+      "name": "Q68. What is the default logging framework?"
+     },
+     {
+      "id": "p16-s4-m28",
+      "name": "Q69. What is Logback?"
+     },
+     {
+      "id": "p16-s4-m32",
+      "name": "Q70. How to change logging level?"
+     },
+     {
+      "id": "p16-s4-m36",
+      "name": "Q71. What is banner.txt?"
+     },
+     {
+      "id": "p16-s4-m39",
+      "name": "Q72. How to disable banner?"
+     },
+     {
+      "id": "p16-s4-m42",
+      "name": "Q73. ⭐ What is Actuator?"
+     },
+     {
+      "id": "p16-s4-m45",
+      "name": "Q74. Why is Actuator used?"
+     },
+     {
+      "id": "p16-s4-m48",
+      "name": "Q75. What is the health endpoint?"
+     },
+     {
+      "id": "p16-s4-m52",
+      "name": "Q76. What is the info endpoint?"
+     },
+     {
+      "id": "p16-s4-m56",
+      "name": "Q77. What is the metrics endpoint?"
+     },
+     {
+      "id": "p16-s4-m60",
+      "name": "Q78. How to enable Actuator?"
+     },
+     {
+      "id": "p16-s4-m65",
+      "name": "Q79. What is Spring Boot Starter Parent?"
+     },
+     {
+      "id": "p16-s4-m69",
+      "name": "Q80. What is Dependency Management?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p16-s5",
+    "title": "Level 3: REST API basics (Q81-Q100)",
+    "methods": [
+     {
+      "id": "p16-s5-m0",
+      "name": "Q81. ⭐ What is a REST API?"
+     },
+     {
+      "id": "p16-s5-m6",
+      "name": "Q82. What is @GetMapping?"
+     },
+     {
+      "id": "p16-s5-m10",
+      "name": "Q83. What is @PostMapping?"
+     },
+     {
+      "id": "p16-s5-m14",
+      "name": "Q84. What is @PutMapping?"
+     },
+     {
+      "id": "p16-s5-m18",
+      "name": "Q85. What is @DeleteMapping?"
+     },
+     {
+      "id": "p16-s5-m22",
+      "name": "Q86. What is @RequestMapping?"
+     },
+     {
+      "id": "p16-s5-m26",
+      "name": "Q87. @RequestMapping vs @GetMapping?"
+     },
+     {
+      "id": "p16-s5-m29",
+      "name": "Q88. What is @PathVariable?"
+     },
+     {
+      "id": "p16-s5-m33",
+      "name": "Q89. What is @RequestParam?"
+     },
+     {
+      "id": "p16-s5-m37",
+      "name": "Q90. ⭐ @PathVariable vs @RequestParam?"
+     },
+     {
+      "id": "p16-s5-m40",
+      "name": "Q91. What is @RequestBody?"
+     },
+     {
+      "id": "p16-s5-m44",
+      "name": "Q92. What is @ResponseBody?"
+     },
+     {
+      "id": "p16-s5-m47",
+      "name": "Q93. What is ResponseEntity?"
+     },
+     {
+      "id": "p16-s5-m51",
+      "name": "Q94. Why is ResponseEntity used?"
+     },
+     {
+      "id": "p16-s5-m54",
+      "name": "Q95. What is an HTTP status code?"
+     },
+     {
+      "id": "p16-s5-m57",
+      "name": "Q96. ⭐ Common HTTP status codes?"
+     },
+     {
+      "id": "p16-s5-m60",
+      "name": "Q97. What is JSON?"
+     },
+     {
+      "id": "p16-s5-m64",
+      "name": "Q98. What is Jackson?"
+     },
+     {
+      "id": "p16-s5-m67",
+      "name": "Q99. How does Spring Boot convert objects to JSON?"
+     },
+     {
+      "id": "p16-s5-m71",
+      "name": "Q100. What is ObjectMapper?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p16-s6",
+    "title": "Level 3: Validation, exceptions, CORS, DTO (Q101-Q120)",
+    "methods": [
+     {
+      "id": "p16-s6-m0",
+      "name": "Q101. What is @JsonIgnore?"
+     },
+     {
+      "id": "p16-s6-m4",
+      "name": "Q102. What is @JsonProperty?"
+     },
+     {
+      "id": "p16-s6-m8",
+      "name": "Q103. What is Validation?"
+     },
+     {
+      "id": "p16-s6-m12",
+      "name": "Q104. What is @Valid?"
+     },
+     {
+      "id": "p16-s6-m16",
+      "name": "Q105. What is @NotNull?"
+     },
+     {
+      "id": "p16-s6-m19",
+      "name": "Q106. What is @NotBlank?"
+     },
+     {
+      "id": "p16-s6-m23",
+      "name": "Q107. What is @Size?"
+     },
+     {
+      "id": "p16-s6-m27",
+      "name": "Q108. ⭐ What is Global Exception Handling?"
+     },
+     {
+      "id": "p16-s6-m32",
+      "name": "Q109. What is @ExceptionHandler?"
+     },
+     {
+      "id": "p16-s6-m35",
+      "name": "Q110. What is @ControllerAdvice?"
+     },
+     {
+      "id": "p16-s6-m38",
+      "name": "Q111. What is @RestControllerAdvice?"
+     },
+     {
+      "id": "p16-s6-m41",
+      "name": "Q112. What is a Custom Exception?"
+     },
+     {
+      "id": "p16-s6-m44",
+      "name": "Q113. How to create a Custom Exception?"
+     },
+     {
+      "id": "p16-s6-m48",
+      "name": "Q114. What is CORS?"
+     },
+     {
+      "id": "p16-s6-m52",
+      "name": "Q115. What is @CrossOrigin?"
+     },
+     {
+      "id": "p16-s6-m56",
+      "name": "Q116. How to enable CORS globally?"
+     },
+     {
+      "id": "p16-s6-m61",
+      "name": "Q117. What is a DTO?"
+     },
+     {
+      "id": "p16-s6-m65",
+      "name": "Q118. ⭐ Why is DTO used?"
+     },
+     {
+      "id": "p16-s6-m69",
+      "name": "Q119. Entity vs DTO?"
+     },
+     {
+      "id": "p16-s6-m72",
+      "name": "Q120. What is API Versioning?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p16-s7",
+    "title": "Level 4: JPA, Hibernate, repositories (Q121-Q140)",
+    "methods": [
+     {
+      "id": "p16-s7-m0",
+      "name": "Q121. What is JPA?"
+     },
+     {
+      "id": "p16-s7-m3",
+      "name": "Q122. What is Hibernate?"
+     },
+     {
+      "id": "p16-s7-m6",
+      "name": "Q123. JPA vs Hibernate?"
+     },
+     {
+      "id": "p16-s7-m10",
+      "name": "Q124. What is ORM?"
+     },
+     {
+      "id": "p16-s7-m13",
+      "name": "Q125. What is an Entity?"
+     },
+     {
+      "id": "p16-s7-m17",
+      "name": "Q126. What is @Entity?"
+     },
+     {
+      "id": "p16-s7-m20",
+      "name": "Q127. What is @Table?"
+     },
+     {
+      "id": "p16-s7-m24",
+      "name": "Q128. What is @Id?"
+     },
+     {
+      "id": "p16-s7-m27",
+      "name": "Q129. What is @GeneratedValue?"
+     },
+     {
+      "id": "p16-s7-m30",
+      "name": "Q130. What is GenerationType?"
+     },
+     {
+      "id": "p16-s7-m33",
+      "name": "Q131. Types of GenerationType?"
+     },
+     {
+      "id": "p16-s7-m36",
+      "name": "Q132. What is a Repository?"
+     },
+     {
+      "id": "p16-s7-m40",
+      "name": "Q133. What is JpaRepository?"
+     },
+     {
+      "id": "p16-s7-m43",
+      "name": "Q134. What is CrudRepository?"
+     },
+     {
+      "id": "p16-s7-m46",
+      "name": "Q135. JpaRepository vs CrudRepository?"
+     },
+     {
+      "id": "p16-s7-m50",
+      "name": "Q136. What is PagingAndSortingRepository?"
+     },
+     {
+      "id": "p16-s7-m54",
+      "name": "Q137. What is @Query?"
+     },
+     {
+      "id": "p16-s7-m58",
+      "name": "Q138. What is JPQL?"
+     },
+     {
+      "id": "p16-s7-m62",
+      "name": "Q139. JPQL vs SQL?"
+     },
+     {
+      "id": "p16-s7-m65",
+      "name": "Q140. What is a native query?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p16-s8",
+    "title": "Level 4: Transactions, relationships, N+1 (Q141-Q160)",
+    "methods": [
+     {
+      "id": "p16-s8-m0",
+      "name": "Q141. ⭐ What is @Transactional?"
+     },
+     {
+      "id": "p16-s8-m7",
+      "name": "Q142. What is a Transaction?"
+     },
+     {
+      "id": "p16-s8-m10",
+      "name": "Q143. What is ACID?"
+     },
+     {
+      "id": "p16-s8-m14",
+      "name": "Q144. What is Lazy Loading?"
+     },
+     {
+      "id": "p16-s8-m17",
+      "name": "Q145. What is Eager Loading?"
+     },
+     {
+      "id": "p16-s8-m20",
+      "name": "Q146. What is @OneToOne?"
+     },
+     {
+      "id": "p16-s8-m24",
+      "name": "Q147. What is @OneToMany?"
+     },
+     {
+      "id": "p16-s8-m28",
+      "name": "Q148. What is @ManyToOne?"
+     },
+     {
+      "id": "p16-s8-m32",
+      "name": "Q149. What is @ManyToMany?"
+     },
+     {
+      "id": "p16-s8-m37",
+      "name": "Q150. What is mappedBy?"
+     },
+     {
+      "id": "p16-s8-m40",
+      "name": "Q151. What is Cascade?"
+     },
+     {
+      "id": "p16-s8-m43",
+      "name": "Q152. Types of Cascade?"
+     },
+     {
+      "id": "p16-s8-m47",
+      "name": "Q153. What is Fetch Type?"
+     },
+     {
+      "id": "p16-s8-m50",
+      "name": "Q154. ⭐ LAZY vs EAGER?"
+     },
+     {
+      "id": "p16-s8-m54",
+      "name": "Q155. ⭐ What is Hibernate Lifecycle?"
+     },
+     {
+      "id": "p16-s8-m59",
+      "name": "Q156. What is Persistence Context?"
+     },
+     {
+      "id": "p16-s8-m62",
+      "name": "Q157. What is EntityManager?"
+     },
+     {
+      "id": "p16-s8-m66",
+      "name": "Q158. What is Dirty Checking?"
+     },
+     {
+      "id": "p16-s8-m70",
+      "name": "Q159. ⭐ What is the N+1 Problem?"
+     },
+     {
+      "id": "p16-s8-m76",
+      "name": "Q160. ⭐ How to solve the N+1 Problem?"
+     }
+    ],
+    "examples": 3
+   },
+   {
+    "id": "p16-s9",
+    "title": "Level 5: Spring Security + JWT (Q161-Q176)",
+    "methods": [
+     {
+      "id": "p16-s9-m0",
+      "name": "Q161. What is Spring Boot Security?"
+     },
+     {
+      "id": "p16-s9-m3",
+      "name": "Q162. What is Spring Security?"
+     },
+     {
+      "id": "p16-s9-m7",
+      "name": "Q163. What is Authentication?"
+     },
+     {
+      "id": "p16-s9-m10",
+      "name": "Q164. What is Authorization?"
+     },
+     {
+      "id": "p16-s9-m14",
+      "name": "Q165. ⭐ Authentication vs Authorization?"
+     },
+     {
+      "id": "p16-s9-m17",
+      "name": "Q166. ⭐ What is JWT?"
+     },
+     {
+      "id": "p16-s9-m22",
+      "name": "Q167. ⭐ How does JWT work?"
+     },
+     {
+      "id": "p16-s9-m29",
+      "name": "Q168. What is a Filter?"
+     },
+     {
+      "id": "p16-s9-m33",
+      "name": "Q169. What is OncePerRequestFilter?"
+     },
+     {
+      "id": "p16-s9-m37",
+      "name": "Q170. What is SecurityContext?"
+     },
+     {
+      "id": "p16-s9-m41",
+      "name": "Q171. What is UserDetails?"
+     },
+     {
+      "id": "p16-s9-m44",
+      "name": "Q172. What is UserDetailsService?"
+     },
+     {
+      "id": "p16-s9-m48",
+      "name": "Q173. What is a Password Encoder?"
+     },
+     {
+      "id": "p16-s9-m51",
+      "name": "Q174. What is BCrypt?"
+     },
+     {
+      "id": "p16-s9-m55",
+      "name": "Q175. What is a Role?"
+     },
+     {
+      "id": "p16-s9-m58",
+      "name": "Q176. What is an Authority?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p16-s10",
+    "title": "Level 5: Caching, Redis, microservices (Q177-Q190)",
+    "methods": [
+     {
+      "id": "p16-s10-m0",
+      "name": "Q177. What is Spring Boot Caching?"
+     },
+     {
+      "id": "p16-s10-m4",
+      "name": "Q178. What is @Cacheable?"
+     },
+     {
+      "id": "p16-s10-m9",
+      "name": "Q179. What is @CacheEvict?"
+     },
+     {
+      "id": "p16-s10-m13",
+      "name": "Q180. What is Redis?"
+     },
+     {
+      "id": "p16-s10-m16",
+      "name": "Q181. How to integrate Redis with Spring Boot?"
+     },
+     {
+      "id": "p16-s10-m22",
+      "name": "Q182. ⭐ What are Microservices?"
+     },
+     {
+      "id": "p16-s10-m28",
+      "name": "Q183. What is Eureka Server?"
+     },
+     {
+      "id": "p16-s10-m32",
+      "name": "Q184. What is Eureka Client?"
+     },
+     {
+      "id": "p16-s10-m36",
+      "name": "Q185. ⭐ What is an API Gateway?"
+     },
+     {
+      "id": "p16-s10-m40",
+      "name": "Q186. What is Load Balancing?"
+     },
+     {
+      "id": "p16-s10-m45",
+      "name": "Q187. What is Feign Client?"
+     },
+     {
+      "id": "p16-s10-m48",
+      "name": "Q188. What is @FeignClient?"
+     },
+     {
+      "id": "p16-s10-m52",
+      "name": "Q189. ⭐ What is a Circuit Breaker?"
+     },
+     {
+      "id": "p16-s10-m57",
+      "name": "Q190. What is Resilience4j?"
+     }
+    ],
+    "examples": 3
+   },
+   {
+    "id": "p16-s11",
+    "title": "Level 5: Docker, testing, deployment (Q191-Q200)",
+    "methods": [
+     {
+      "id": "p16-s11-m0",
+      "name": "Q191. What is Docker?"
+     },
+     {
+      "id": "p16-s11-m3",
+      "name": "Q192. How to deploy Spring Boot in Docker?"
+     },
+     {
+      "id": "p16-s11-m8",
+      "name": "Q193. What is Spring Boot Testing?"
+     },
+     {
+      "id": "p16-s11-m12",
+      "name": "Q194. What is @SpringBootTest?"
+     },
+     {
+      "id": "p16-s11-m16",
+      "name": "Q195. What is @WebMvcTest?"
+     },
+     {
+      "id": "p16-s11-m20",
+      "name": "Q196. What is Mockito?"
+     },
+     {
+      "id": "p16-s11-m24",
+      "name": "Q197. What is @MockBean?"
+     },
+     {
+      "id": "p16-s11-m28",
+      "name": "Q198. What is Integration Testing?"
+     },
+     {
+      "id": "p16-s11-m31",
+      "name": "Q199. What is Unit Testing?"
+     },
+     {
+      "id": "p16-s11-m35",
+      "name": "Q200. ⭐ How to deploy Spring Boot in production?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p16-s12",
+    "title": "4+ years: Spring internals (scopes, proxies, AOP, auto-config)",
+    "methods": [
+     {
+      "id": "p16-s12-m1",
+      "name": "⭐ Bean scopes kaun se hain? Singleton bean mein prototype bean inject karo to kya hota hai?"
+     },
+     {
+      "id": "p16-s12-m7",
+      "name": "⭐ Spring AOP kya hai? JDK dynamic proxy vs CGLIB?"
+     },
+     {
+      "id": "p16-s12-m14",
+      "name": "Circular dependency kya hai aur kaise solve karoge?"
+     },
+     {
+      "id": "p16-s12-m19",
+      "name": "BeanPostProcessor aur BeanFactoryPostProcessor kya hain?"
+     },
+     {
+      "id": "p16-s12-m24",
+      "name": "⭐ Apni custom auto-configuration / starter kaise banaoge?"
+     },
+     {
+      "id": "p16-s12-m31",
+      "name": "@Async kaise kaam karta hai? Kya problems aati hain?"
+     },
+     {
+      "id": "p16-s12-m36",
+      "name": "@Scheduled jobs multiple instances pe kaise chalaoge?"
+     },
+     {
+      "id": "p16-s12-m40",
+      "name": "Spring events (ApplicationEvent) kab use karte ho?"
+     },
+     {
+      "id": "p16-s12-m44",
+      "name": "⭐ Spring Boot 3 mein kya badla? (Boot 2 se migration)"
+     },
+     {
+      "id": "p16-s12-m48",
+      "name": "Virtual threads Spring Boot mein kya fayda dete hain?"
+     },
+     {
+      "id": "p16-s12-m52",
+      "name": "RestTemplate vs WebClient vs RestClient vs Feign?"
+     },
+     {
+      "id": "p16-s12-m57",
+      "name": "Spring MVC vs Spring WebFlux: kab kya?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p16-s13",
+    "title": "4+ years: Data, transactions aur performance deep dive",
+    "methods": [
+     {
+      "id": "p16-s13-m0",
+      "name": "⭐ Transaction propagation types kaun se hain?"
+     },
+     {
+      "id": "p16-s13-m6",
+      "name": "Isolation levels aur read anomalies?"
+     },
+     {
+      "id": "p16-s13-m11",
+      "name": "⭐ Optimistic vs Pessimistic locking? (lost update problem)"
+     },
+     {
+      "id": "p16-s13-m17",
+      "name": "HikariCP connection pool kaise tune karte ho? Pool exhausted ho jaaye to?"
+     },
+     {
+      "id": "p16-s13-m23",
+      "name": "Open Session In View (spring.jpa.open-in-view) kya hai? Band kyun karte hain?"
+     },
+     {
+      "id": "p16-s13-m26",
+      "name": "Database migrations: Flyway / Liquibase kyun? ddl-auto kyun nahi?"
+     },
+     {
+      "id": "p16-s13-m31",
+      "name": "Bulk insert/update fast kaise karoge (lakhon rows)?"
+     },
+     {
+      "id": "p16-s13-m36",
+      "name": "Offset pagination vs keyset (cursor) pagination?"
+     },
+     {
+      "id": "p16-s13-m40",
+      "name": "Second-level cache aur query cache?"
+     },
+     {
+      "id": "p16-s13-m43",
+      "name": "JPA auditing aur soft delete kaise karte ho?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p16-s14",
+    "title": "4+ years: Microservices aur production patterns",
+    "methods": [
+     {
+      "id": "p16-s14-m0",
+      "name": "⭐ Services ke beech sync (REST) vs async (Kafka/RabbitMQ) communication?"
+     },
+     {
+      "id": "p16-s14-m4",
+      "name": "⭐ Distributed transactions: Saga pattern kya hai?"
+     },
+     {
+      "id": "p16-s14-m9",
+      "name": "Transactional Outbox pattern kya hai?"
+     },
+     {
+      "id": "p16-s14-m14",
+      "name": "⭐ Idempotency kaise implement karoge? (double payment / retry problem)"
+     },
+     {
+      "id": "p16-s14-m19",
+      "name": "Rate limiting kaise karoge?"
+     },
+     {
+      "id": "p16-s14-m23",
+      "name": "Distributed tracing aur observability kaise setup karte ho?"
+     },
+     {
+      "id": "p16-s14-m28",
+      "name": "Centralized configuration: Spring Cloud Config / Kubernetes ConfigMap?"
+     },
+     {
+      "id": "p16-s14-m31",
+      "name": "OAuth2 / OpenID Connect resource server kaise setup karte ho?"
+     },
+     {
+      "id": "p16-s14-m35",
+      "name": "Caching strategies aur cache problems (stampede, consistency)?"
+     },
+     {
+      "id": "p16-s14-m39",
+      "name": "Graceful shutdown aur zero-downtime deployment?"
+     },
+     {
+      "id": "p16-s14-m42",
+      "name": "Spring Boot app ki performance tuning kaise karoge?"
+     },
+     {
+      "id": "p16-s14-m46",
+      "name": "Distributed lock kab aur kaise?"
+     }
+    ],
+    "examples": 3
+   },
+   {
+    "id": "p16-s15",
+    "title": "Scenario-based questions + last-day revision",
+    "methods": [
+     {
+      "id": "p16-s15-m1",
+      "name": "⭐ Scenario: Ek API production mein achanak slow ho gayi. Kaise debug karoge?"
+     },
+     {
+      "id": "p16-s15-m5",
+      "name": "Scenario: App OutOfMemoryError de rahi hai / memory badhti ja rahi hai."
+     },
+     {
+      "id": "p16-s15-m9",
+      "name": "Scenario: \"Connection is not available, request timed out after 30000ms\" errors."
+     },
+     {
+      "id": "p16-s15-m12",
+      "name": "Scenario: Customer ka payment do baar kat gaya. Kya karoge?"
+     },
+     {
+      "id": "p16-s15-m15",
+      "name": "Scenario: Ek downstream service down hai aur hamari service bhi gir rahi hai."
+     },
+     {
+      "id": "p16-s15-m18",
+      "name": "Scenario: LazyInitializationException production mein aa raha hai."
+     },
+     {
+      "id": "p16-s15-m21",
+      "name": "Scenario: Order service design karo (high level)."
+     }
+    ],
+    "examples": 0
+   }
+  ]
  }
 ]
