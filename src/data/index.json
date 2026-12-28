@@ -3618,5 +3618,475 @@
     "examples": 0
    }
   ]
+ },
+ {
+  "num": 20,
+  "title": "MULTITHREADING INTERVIEW PREP",
+  "subtitle": "Java multithreading aur concurrency, basics se advanced tak: threads, race condition, locks, executors, CompletableFuture, virtual threads, atomics, deadlock. Har sawaal ka jawab + interview mein bolne wali line",
+  "intro": [
+   "Basics: thread vs process, thread banane ke tareeke, start() vs run(), lifecycle, interrupt, daemon",
+   "Race condition, volatile, Java Memory Model, synchronized aur har type ka lock",
+   "wait / notify, producer-consumer, thread pools, Future, CompletableFuture, virtual threads",
+   "Atomics + CAS, ConcurrentHashMap, CountDownLatch, CyclicBarrier, deadlock, ThreadLocal",
+   "10 coding problems jo interview mein likhwaye jaate hain (sab runnable)",
+   "Last-day revision: kaunsa tool kab, lock comparison, key differences, golden rules"
+  ],
+  "sections": [
+   {
+    "id": "p20-s0",
+    "title": "Basics: threads, processes, creating a thread",
+    "methods": [
+     {
+      "id": "p20-s0-m2",
+      "name": "⭐ What is a thread? How is it different from a process?"
+     },
+     {
+      "id": "p20-s0-m6",
+      "name": "⭐ Concurrency vs parallelism? What is context switching?"
+     },
+     {
+      "id": "p20-s0-m9",
+      "name": "⭐ What are the ways to create a thread?"
+     },
+     {
+      "id": "p20-s0-m13",
+      "name": "Why is implementing Runnable better than extending Thread?"
+     },
+     {
+      "id": "p20-s0-m16",
+      "name": "⭐ start() vs run()? Can you start a thread twice?"
+     },
+     {
+      "id": "p20-s0-m20",
+      "name": "⭐ Runnable vs Callable?"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p20-s1",
+    "title": "Thread lifecycle and thread methods",
+    "methods": [
+     {
+      "id": "p20-s1-m1",
+      "name": "⭐ What are the thread states?"
+     },
+     {
+      "id": "p20-s1-m7",
+      "name": "BLOCKED vs WAITING?"
+     },
+     {
+      "id": "p20-s1-m10",
+      "name": "⭐ What do sleep(), join() and yield() do?"
+     },
+     {
+      "id": "p20-s1-m14",
+      "name": "⭐ How do you stop a thread? How do you handle InterruptedException?"
+     },
+     {
+      "id": "p20-s1-m21",
+      "name": "What is a daemon thread?"
+     },
+     {
+      "id": "p20-s1-m25",
+      "name": "What happens to an uncaught exception in a thread?"
+     }
+    ],
+    "examples": 3
+   },
+   {
+    "id": "p20-s2",
+    "title": "Race conditions, volatile and the Java Memory Model",
+    "methods": [
+     {
+      "id": "p20-s2-m2",
+      "name": "⭐ What is a race condition? Show an example."
+     },
+     {
+      "id": "p20-s2-m9",
+      "name": "⭐ What does volatile do? What does it not do?"
+     },
+     {
+      "id": "p20-s2-m14",
+      "name": "⭐ volatile vs synchronized?"
+     },
+     {
+      "id": "p20-s2-m17",
+      "name": "⭐ What is the Java Memory Model? What is happens-before?"
+     },
+     {
+      "id": "p20-s2-m22",
+      "name": "Is i++ atomic? Is reading a long atomic?"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p20-s3",
+    "title": "The synchronized keyword",
+    "methods": [
+     {
+      "id": "p20-s3-m0",
+      "name": "⭐ What does synchronized do?"
+     },
+     {
+      "id": "p20-s3-m5",
+      "name": "⭐ Synchronized method vs synchronized block?"
+     },
+     {
+      "id": "p20-s3-m11",
+      "name": "⭐ Object lock vs class lock?"
+     },
+     {
+      "id": "p20-s3-m16",
+      "name": "What is reentrancy?"
+     },
+     {
+      "id": "p20-s3-m20",
+      "name": "Which objects should you not lock on? What are the limits of synchronized?"
+     },
+     {
+      "id": "p20-s3-m23",
+      "name": "How does the JVM implement synchronized internally?"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p20-s4",
+    "title": "All types of locks in Java",
+    "methods": [
+     {
+      "id": "p20-s4-m1",
+      "name": "⭐ synchronized vs ReentrantLock?"
+     },
+     {
+      "id": "p20-s4-m6",
+      "name": "What is a fair lock?"
+     },
+     {
+      "id": "p20-s4-m9",
+      "name": "⭐ What is a ReadWriteLock? Can you upgrade a read lock to a write lock?"
+     },
+     {
+      "id": "p20-s4-m14",
+      "name": "What is StampedLock?"
+     },
+     {
+      "id": "p20-s4-m18",
+      "name": "⭐ What is a Semaphore? How is it different from a lock?"
+     },
+     {
+      "id": "p20-s4-m22",
+      "name": "⭐ Optimistic vs pessimistic locking?"
+     },
+     {
+      "id": "p20-s4-m26",
+      "name": "What is a spin lock?"
+     },
+     {
+      "id": "p20-s4-m30",
+      "name": "What is lock striping?"
+     },
+     {
+      "id": "p20-s4-m33",
+      "name": "⭐ What is a distributed lock? When do you need one?"
+     }
+    ],
+    "examples": 4
+   },
+   {
+    "id": "p20-s5",
+    "title": "wait(), notify() and producer-consumer",
+    "methods": [
+     {
+      "id": "p20-s5-m1",
+      "name": "⭐ How do wait(), notify() and notifyAll() work?"
+     },
+     {
+      "id": "p20-s5-m6",
+      "name": "⭐ sleep() vs wait()?"
+     },
+     {
+      "id": "p20-s5-m9",
+      "name": "⭐ Why are wait() and notify() in Object, and why inside synchronized?"
+     },
+     {
+      "id": "p20-s5-m12",
+      "name": "⭐ Why call wait() in a while loop and not an if?"
+     },
+     {
+      "id": "p20-s5-m15",
+      "name": "notify() vs notifyAll()?"
+     },
+     {
+      "id": "p20-s5-m18",
+      "name": "⭐ Solve producer-consumer with wait() / notifyAll()."
+     },
+     {
+      "id": "p20-s5-m22",
+      "name": "What is a Condition? Producer-consumer with Lock and Condition."
+     },
+     {
+      "id": "p20-s5-m26",
+      "name": "⭐ What is a BlockingQueue? Name some implementations."
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p20-s6",
+    "title": "Executors and thread pools",
+    "methods": [
+     {
+      "id": "p20-s6-m1",
+      "name": "⭐ What is a thread pool and why use it?"
+     },
+     {
+      "id": "p20-s6-m6",
+      "name": "⭐ What types of thread pools does Executors give?"
+     },
+     {
+      "id": "p20-s6-m9",
+      "name": "⭐ Explain the parameters of ThreadPoolExecutor. How is a new task handled?"
+     },
+     {
+      "id": "p20-s6-m13",
+      "name": "What are the rejection policies?"
+     },
+     {
+      "id": "p20-s6-m16",
+      "name": "⭐ Why can Executors.newFixedThreadPool be dangerous in production?"
+     },
+     {
+      "id": "p20-s6-m19",
+      "name": "⭐ execute() vs submit()?"
+     },
+     {
+      "id": "p20-s6-m23",
+      "name": "shutdown() vs shutdownNow()? How do you shut down a pool properly?"
+     },
+     {
+      "id": "p20-s6-m27",
+      "name": "⭐ How do you choose the pool size?"
+     },
+     {
+      "id": "p20-s6-m30",
+      "name": "scheduleAtFixedRate vs scheduleWithFixedDelay?"
+     },
+     {
+      "id": "p20-s6-m33",
+      "name": "What is ForkJoinPool and work stealing?"
+     }
+    ],
+    "examples": 4
+   },
+   {
+    "id": "p20-s7",
+    "title": "Callable, Future and CompletableFuture",
+    "methods": [
+     {
+      "id": "p20-s7-m0",
+      "name": "⭐ What is a Future? What are its limitations?"
+     },
+     {
+      "id": "p20-s7-m5",
+      "name": "⭐ What is CompletableFuture? Explain its main methods."
+     },
+     {
+      "id": "p20-s7-m11",
+      "name": "⭐ thenApply vs thenCompose?"
+     },
+     {
+      "id": "p20-s7-m15",
+      "name": "⭐ How do you handle errors and timeouts in CompletableFuture?"
+     },
+     {
+      "id": "p20-s7-m20",
+      "name": "get() vs join()? Which thread runs the next step?"
+     }
+    ],
+    "examples": 3
+   },
+   {
+    "id": "p20-s8",
+    "title": "Virtual threads (Java 21+)",
+    "methods": [
+     {
+      "id": "p20-s8-m2",
+      "name": "⭐ What are virtual threads? How are they different from platform threads?"
+     },
+     {
+      "id": "p20-s8-m7",
+      "name": "⭐ Do virtual threads make CPU-heavy code faster? What should you watch out for?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p20-s9",
+    "title": "Atomic variables and CAS",
+    "methods": [
+     {
+      "id": "p20-s9-m1",
+      "name": "⭐ What is CAS? How does AtomicInteger work without a lock?"
+     },
+     {
+      "id": "p20-s9-m5",
+      "name": "Which atomic classes are there? When are atomics not enough?"
+     },
+     {
+      "id": "p20-s9-m10",
+      "name": "What is the ABA problem?"
+     },
+     {
+      "id": "p20-s9-m14",
+      "name": "AtomicLong vs LongAdder?"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p20-s10",
+    "title": "Concurrent collections",
+    "methods": [
+     {
+      "id": "p20-s10-m1",
+      "name": "⭐ How does ConcurrentHashMap work internally?"
+     },
+     {
+      "id": "p20-s10-m4",
+      "name": "⭐ HashMap vs Hashtable vs synchronizedMap vs ConcurrentHashMap?"
+     },
+     {
+      "id": "p20-s10-m7",
+      "name": "⭐ Is map.get() followed by map.put() safe on a ConcurrentHashMap?"
+     },
+     {
+      "id": "p20-s10-m12",
+      "name": "Why doesn't ConcurrentHashMap allow null?"
+     },
+     {
+      "id": "p20-s10-m15",
+      "name": "⭐ What is CopyOnWriteArrayList? Fail-fast vs weakly consistent iterators?"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p20-s11",
+    "title": "Synchronizers: CountDownLatch, CyclicBarrier, Phaser",
+    "methods": [
+     {
+      "id": "p20-s11-m0",
+      "name": "⭐ CountDownLatch vs CyclicBarrier?"
+     },
+     {
+      "id": "p20-s11-m6",
+      "name": "What are Phaser and Exchanger?"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p20-s12",
+    "title": "Deadlock, livelock and starvation",
+    "methods": [
+     {
+      "id": "p20-s12-m1",
+      "name": "⭐ What is a deadlock? What are the four conditions?"
+     },
+     {
+      "id": "p20-s12-m6",
+      "name": "⭐ How do you prevent deadlock?"
+     },
+     {
+      "id": "p20-s12-m11",
+      "name": "⭐ How do you detect a deadlock in production?"
+     },
+     {
+      "id": "p20-s12-m15",
+      "name": "Deadlock vs livelock vs starvation?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p20-s13",
+    "title": "ThreadLocal, immutability and best practices",
+    "methods": [
+     {
+      "id": "p20-s13-m0",
+      "name": "⭐ What is ThreadLocal? Why can it leak memory?"
+     },
+     {
+      "id": "p20-s13-m5",
+      "name": "⭐ Why are immutable objects thread-safe? How do you make a class immutable?"
+     },
+     {
+      "id": "p20-s13-m10",
+      "name": "⭐ How would you make a class thread-safe?"
+     },
+     {
+      "id": "p20-s13-m15",
+      "name": "What are the best practices for multithreaded code?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p20-s14",
+    "title": "10 coding problems interviewers ask",
+    "methods": [
+     {
+      "id": "p20-s14-m1",
+      "name": "⭐ Problem 1: Print odd and even numbers with two threads"
+     },
+     {
+      "id": "p20-s14-m4",
+      "name": "⭐ Problem 2: Three threads print 1 to 15 in sequence"
+     },
+     {
+      "id": "p20-s14-m7",
+      "name": "⭐ Problem 3: Ping-pong with semaphores"
+     },
+     {
+      "id": "p20-s14-m10",
+      "name": "⭐ Problem 4: Producer-consumer with BlockingQueue and a poison pill"
+     },
+     {
+      "id": "p20-s14-m13",
+      "name": "⭐ Problem 5: Thread-safe singleton (3 ways)"
+     },
+     {
+      "id": "p20-s14-m17",
+      "name": "Problem 6: Parallel sum with Callable and Future"
+     },
+     {
+      "id": "p20-s14-m20",
+      "name": "⭐ Problem 7: Create a deadlock, detect it, then fix it"
+     },
+     {
+      "id": "p20-s14-m24",
+      "name": "⭐ Problem 8: Build your own thread pool"
+     },
+     {
+      "id": "p20-s14-m28",
+      "name": "Problem 9: Thread-safe counter in four ways"
+     },
+     {
+      "id": "p20-s14-m31",
+      "name": "⭐ Problem 10: Call 3 services in parallel and combine the results"
+     }
+    ],
+    "examples": 10
+   },
+   {
+    "id": "p20-s15",
+    "title": "Last-day revision: cheat sheet",
+    "methods": [],
+    "examples": 0
+   }
+  ]
  }
 ]
