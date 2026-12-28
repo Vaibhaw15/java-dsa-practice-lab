@@ -1,0 +1,1853 @@
+{
+ "num": 18,
+ "title": "RESUME INTERVIEW PREP + AWS",
+ "subtitle": "Aapke resume ki har line pe interviewer kya poochega aur aap kya bologe: multi-tenant auth, Redis tokens, sessions, lockout, microservices, Cashfree, retries, performance, aur AWS (SDK, RDS, KMS, Secrets Manager, IAM, ECR, CI/CD)",
+ "intro": [
+  "Tell me about yourself, project walkthrough, aur tricky HR sawaal (job change, dates)",
+  "Resume ki har bullet: kya kiya, kaise kiya (design + code), cross-questions, bolne ki line",
+  "AWS + Spring Boot: SDK v2, credentials, Secrets Manager, RDS, KMS (envelope encryption, JWT signing), IAM policies, ECR, GitHub Actions → ECS",
+  "Runnable demos: tenant isolation, lockout policy, retry + circuit breaker, envelope encryption"
+ ],
+ "sections": [
+  {
+   "title": "Resume walkthrough: introduction aur project kaise sunayein",
+   "id": "p18-s0",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Interviewer aapka resume padh ke hi sawaal banata hai. \u0002Har bullet ek sawaal hai.\u0002 Agar aapne likha \"Redis-based token blacklisting\", to poocha jaayega \"kaise? key kya thi? TTL kitna? Redis down ho gaya to?\" Is part mein aapke resume ki har line ke liye yahi taiyaari hai."
+    },
+    {
+     "t": "remember",
+     "x": "\u0002Sabse zaroori rule:\u0002 jo aapne \u0002asli mein kiya\u0002 wahi bolo. Neeche diye designs \"reference\" hain: inhe apne project ke actual details (table names, numbers, kya aapne banaya vs team ne) se milao. Interviewer 2-3 cross-questions mein pakad leta hai ki kisne khud kiya hai aur kisne ratta maara hai."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 170\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"460\" y=\"22\" class=\"h\" text-anchor=\"middle\">Tell me about yourself: 4 hisse, 90-120 second</text><rect x=\"20\" y=\"45\" width=\"200\" height=\"100\" rx=\"10\" class=\"bx acc\"/><text x=\"120\" y=\"82\" class=\"t\" text-anchor=\"middle\">1. Present</text><text x=\"120\" y=\"99\" class=\"s\" text-anchor=\"middle\">abhi kya kar rahe ho</text><text x=\"120\" y=\"116\" class=\"s\" text-anchor=\"middle\">auth / security, microservices</text><path d=\"M220 95 L250 95\" class=\"ln \"/><polygon points=\"250,95 241,99.5 241,90.5\" class=\"ah \"/><rect x=\"250\" y=\"45\" width=\"200\" height=\"100\" rx=\"10\" class=\"bx teal\"/><text x=\"350\" y=\"82\" class=\"t\" text-anchor=\"middle\">2. Past</text><text x=\"350\" y=\"99\" class=\"s\" text-anchor=\"middle\">4 saal Channel Play</text><text x=\"350\" y=\"116\" class=\"s\" text-anchor=\"middle\">CRM APIs, payments, perf</text><path d=\"M450 95 L480 95\" class=\"ln \"/><polygon points=\"480,95 471,99.5 471,90.5\" class=\"ah \"/><rect x=\"480\" y=\"45\" width=\"200\" height=\"100\" rx=\"10\" class=\"bx teal\"/><text x=\"580\" y=\"82\" class=\"t\" text-anchor=\"middle\">3. Strength</text><text x=\"580\" y=\"99\" class=\"s\" text-anchor=\"middle\">kis cheez mein achhe ho</text><text x=\"580\" y=\"116\" class=\"s\" text-anchor=\"middle\">secure + scalable backend</text><path d=\"M680 95 L710 95\" class=\"ln \"/><polygon points=\"710,95 701,99.5 701,90.5\" class=\"ah \"/><rect x=\"710\" y=\"45\" width=\"200\" height=\"100\" rx=\"10\" class=\"bx good\"/><text x=\"810\" y=\"82\" class=\"t\" text-anchor=\"middle\">4. Why this role</text><text x=\"810\" y=\"99\" class=\"s\" text-anchor=\"middle\">yahan kyun</text><text x=\"810\" y=\"116\" class=\"s\" text-anchor=\"middle\">match + aage kya seekhna</text></svg>",
+     "cap": "Present → Past → Strength → Why: yahi order, har hissa 20-30 second"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Tell me about yourself (aapke resume ke hisaab se script)",
+     "tag": "VERY HIGH",
+     "id": "p18-s0-m3"
+    },
+    {
+     "t": "p",
+     "x": "\"Main Vaibhaw hoon, \u0002Java backend developer\u0002 with \u00024+ years\u0002 experience in \u0002Java, Spring Boot aur microservices\u0002."
+    },
+    {
+     "t": "p",
+     "x": "Abhi recent role mein, Indus Net Technologies mein, maine ek \u0002secure multi-tenant authentication aur authorization system\u0002 pe kaam kiya: \u0002JWT, RBAC aur AWS KMS\u0002 ke saath. Isme \u0002Redis-based token management\u0002 (access / refresh tokens, blacklisting, refresh token rotation), \u0002multi-device session management aur audit tracking\u0002, aur \u0002account security\u0002 jaise password lockout, failed-login tracking aur account recovery shaamil the. Saath mein microservices architecture mein \u0002master data services\u0002 design ki."
+    },
+    {
+     "t": "p",
+     "x": "Usse pehle \u00024 saal Channel Play\u0002 mein, CRM systems ke liye \u0002scalable REST APIs\u0002 banayi jo large data handle karti thi: pagination, filtering, sorting. Maine \u0002Cashfree payment gateway\u0002 integrate kiya real-time disbursal ke liye, jisse transaction failures \u000215% kam\u0002 hue, aur external APIs ke liye \u0002retry aur fallback\u0002 lagaye. Associate role mein \u0002Firebase notifications\u0002 banaye aur PostgreSQL query tuning se performance \u000230% improve\u0002 ki."
+    },
+    {
+     "t": "p",
+     "x": "Meri strength hai \u0002secure aur reliable backend\u0002 banana: auth, payments, failures ko handle karna. Ab main aisa role dhundh raha hoon jahan \u0002scale aur system design\u0002 pe aur gehra kaam kar sakoon.\""
+    },
+    {
+     "t": "ul",
+     "items": [
+      "90-120 second. Ratta nahi, \u0002flow\u0002 yaad karo: Present → Past → Strength → Why.",
+      "Numbers (15%, 30%) zaroor bolo, par unka \"kaise\" bhi taiyaar rakho (neeche sections mein).",
+      "Personal details (family, hobbies) tab tak nahi jab tak na poochein."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"4+ years Java/Spring Boot; recent: multi-tenant auth with JWT, RBAC, KMS, Redis tokens, sessions aur lockout; pehle: CRM APIs, Cashfree payouts (15% kam failures), retries, 30% perf; strength: secure reliable backend.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ \"Apne latest project ke baare mein batao\" (STAR format)",
+     "tag": "VERY HIGH",
+     "id": "p18-s0-m10"
+    },
+    {
+     "t": "p",
+     "x": "Project hamesha \u0002STAR\u0002 mein: \u0002S\u0002ituation (kya tha), \u0002T\u0002ask (aapki zimmedari), \u0002A\u0002ction (aapne kya kiya, technically), \u0002R\u0002esult (kya fayda, numbers)."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Situation:\u0002 \"Ek SaaS platform tha jise kai companies (tenants) use karti thi. Har tenant ka data aur users alag hone chahiye the, aur security audit pass karna tha.\"",
+      "\u0002Task:\u0002 \"Mujhe authentication aur authorization service banani thi: login, roles, tokens, sessions aur account security.\"",
+      "\u0002Action:\u0002 \"Spring Security + JWT se stateless auth, har token mein \u0001tenant_id\u0001 aur roles. RBAC tenant-wise. Tokens ka lifecycle Redis mein: refresh rotation, blacklist on logout. JWT signing / sensitive data encryption ke liye AWS KMS. Multi-device sessions aur login/logout audit. 5 galat attempts pe lockout, OTP se recovery.\"",
+      "\u0002Result:\u0002 \"Tenant data cross-leak ka koi case nahi, logout / password change pe tokens turant invalid, brute-force attempts block, aur har login/logout ka audit trail.\" (Apne asli numbers daalo: kitne tenants, users, requests/sec.)"
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Situation-Task-Action-Result: SaaS multi-tenant platform, maine auth service banayi, JWT + RBAC + Redis + KMS, result: isolated tenants, instant revoke, brute-force protection, audit trail.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Tricky HR sawaal: \"Indus Net sirf 5 mahine (Jun-Oct 2026)? Kyun chhoda?\"",
+     "tag": "VERY HIGH",
+     "id": "p18-s0-m14"
+    },
+    {
+     "t": "p",
+     "x": "Yeh sawaal \u0002pakka\u0002 aayega. Jawab \u0002sach, chhota aur positive\u0002 ho. Purani company ki burai kabhi nahi. Apni asli wajah ke hisaab se ek frame chuno:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Project / contract khatam hua:\u0002 \"Mujhe ek specific project (auth platform) ke liye liya gaya tha; woh deliver ho gaya, aur main ab long-term product role chahta hoon.\"",
+      "\u0002Layoff / restructuring:\u0002 \"Company mein restructuring hui aur kai roles affect hue. Is chhote time mein bhi maine auth system ka core deliver kiya: tokens, sessions, lockout.\" (Layoff sharm ki baat nahi, seedha bolo.)",
+      "\u0002Role match nahi hua:\u0002 \"Jo role offer hua tha woh actual kaam se alag tha; main backend / system design pe focus karna chahta hoon, isliye jaldi decide kiya.\"",
+      "Hamesha \u0002khatam karo future pe\u0002: \"...isliye mujhe aapka role achha laga kyunki...\""
+     ]
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Jhooth bolna (background verification mein dates aur reason check hote hain).",
+      "\"Manager achha nahi tha\" / \"salary kam thi\" se shuru karna."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"[Asli wajah ek line mein], par is time mein maine multi-tenant auth ka core deliver kiya, aur ab main long-term backend role chahta hoon jaisa aapka hai.\""
+    },
+    {
+     "t": "method",
+     "name": "Aur HR sawaal: notice period, career gap, B.Tech aur job dates overlap",
+     "tag": "RESUME",
+     "id": "p18-s0-m19"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Diploma → B.Tech (2019-2022, 3 saal):\u0002 \"Diploma ke baad \u0002lateral entry\u0002 se B.Tech ke second year mein admission liya.\"",
+      "\u0002Job May 2022, degree Jul 2022:\u0002 \"Final semester mein hi campus / off-campus se join kiya tha; degree baad mein complete hui.\" (Jo sach hai wahi.)",
+      "\u0002ECE se software:\u0002 \"Electronics mein programming (C, microcontrollers) se interest aaya, phir Java aur backend mein khud seekha aur pehli job se hi backend mein hoon.\"",
+      "\u0002Notice period / joining:\u0002 seedha number bolo (\"immediate\" / \"15 din\"). Agar abhi job nahi hai to \"immediate joiner\" ek plus hai.",
+      "\u0002Salary expectation:\u0002 pehle unka range poocho; apna number research karke bolo (\"market aur role ke hisaab se X-Y\"), justify karo skills se.",
+      "\u0002Why should we hire you:\u0002 \"Auth / security aur payments jaise critical areas ka production experience, failures handle karne ki aadat (retry, fallback, audit), aur 4 saal ka end-to-end delivery.\""
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Multi-tenant authentication + authorization (JWT, RBAC, AWS KMS)",
+   "id": "p18-s1",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Resume line: \u0002\"Developed a secure multi-tenant authentication and authorization system using Java, Spring Boot, JWT, RBAC, and AWS KMS.\"\u0002 Isme chaar sawaal chhupe hain: multi-tenant kya aur kaise? JWT ka flow? RBAC kaise design kiya? KMS kis cheez ke liye?"
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"40\" width=\"170\" height=\"50\" rx=\"10\" class=\"bx acc\"/><text x=\"105\" y=\"60.5\" class=\"t\" text-anchor=\"middle\">Tenant A user</text><text x=\"105\" y=\"77.5\" class=\"s\" text-anchor=\"middle\">acme.app.com</text><rect x=\"20\" y=\"110\" width=\"170\" height=\"50\" rx=\"10\" class=\"bx acc\"/><text x=\"105\" y=\"130.5\" class=\"t\" text-anchor=\"middle\">Tenant B user</text><text x=\"105\" y=\"147.5\" class=\"s\" text-anchor=\"middle\">globex.app.com</text><path d=\"M190 65 L250 90\" class=\"ln \"/><polygon points=\"250,90 240,90.7 243.4,82.4\" class=\"ah \"/><path d=\"M190 135 L250 110\" class=\"ln \"/><polygon points=\"250,110 243.4,117.6 240,109.3\" class=\"ah \"/><rect x=\"250\" y=\"60\" width=\"170\" height=\"80\" rx=\"10\" class=\"bx teal\"/><text x=\"335\" y=\"87\" class=\"t\" text-anchor=\"middle\">API Gateway</text><text x=\"335\" y=\"104\" class=\"s\" text-anchor=\"middle\">JWT verify</text><text x=\"335\" y=\"121\" class=\"s\" text-anchor=\"middle\">tenant resolve</text><path d=\"M335 140 L335 220\" class=\"ln \"/><polygon points=\"335,220 330.5,211 339.5,211\" class=\"ah \"/><polygon points=\"335,140 339.5,149 330.5,149\" class=\"ah \"/><rect x=\"250\" y=\"220\" width=\"170\" height=\"90\" rx=\"10\" class=\"bx acc\"/><text x=\"335\" y=\"252\" class=\"t\" text-anchor=\"middle\">Auth Service</text><text x=\"335\" y=\"269\" class=\"s\" text-anchor=\"middle\">login, RBAC</text><text x=\"335\" y=\"286\" class=\"s\" text-anchor=\"middle\">JWT (tenant_id, roles)</text><rect x=\"20\" y=\"230\" width=\"170\" height=\"70\" rx=\"10\" class=\"bx good\"/><text x=\"105\" y=\"252\" class=\"t\" text-anchor=\"middle\">AWS KMS</text><text x=\"105\" y=\"269\" class=\"s\" text-anchor=\"middle\">JWT sign (RSA)</text><text x=\"105\" y=\"286\" class=\"s\" text-anchor=\"middle\">PII encrypt</text><path d=\"M250 265 L190 265\" class=\"ln \"/><polygon points=\"190,265 199,260.5 199,269.5\" class=\"ah \"/><rect x=\"480\" y=\"230\" width=\"170\" height=\"70\" rx=\"10\" class=\"bx teal\"/><text x=\"565\" y=\"252\" class=\"t\" text-anchor=\"middle\">Redis</text><text x=\"565\" y=\"269\" class=\"s\" text-anchor=\"middle\">sessions, refresh,</text><text x=\"565\" y=\"286\" class=\"s\" text-anchor=\"middle\">blacklist, lockout</text><path d=\"M420 265 L480 265\" class=\"ln \"/><polygon points=\"480,265 471,269.5 471,260.5\" class=\"ah \"/><rect x=\"480\" y=\"40\" width=\"170\" height=\"50\" rx=\"10\" class=\"bx \"/><text x=\"565\" y=\"69\" class=\"t\" text-anchor=\"middle\">Master Data Service</text><rect x=\"480\" y=\"110\" width=\"170\" height=\"50\" rx=\"10\" class=\"bx \"/><text x=\"565\" y=\"139\" class=\"t\" text-anchor=\"middle\">CRM / Order Service</text><path d=\"M420 90 L480 65\" class=\"ln \"/><polygon points=\"480,65 473.4,72.6 470,64.3\" class=\"ah \"/><path d=\"M420 110 L480 135\" class=\"ln \"/><polygon points=\"480,135 470,135.7 473.4,127.4\" class=\"ah \"/><rect x=\"710\" y=\"50\" width=\"190\" height=\"120\" rx=\"10\" class=\"bx \"/><text x=\"805\" y=\"88.5\" class=\"t\" text-anchor=\"middle\">PostgreSQL</text><text x=\"805\" y=\"105.5\" class=\"s\" text-anchor=\"middle\">har table mein</text><text x=\"805\" y=\"122.5\" class=\"s\" text-anchor=\"middle\">tenant_id column</text><text x=\"805\" y=\"139.5\" class=\"m\" text-anchor=\"middle\">WHERE tenant_id = ?</text><path d=\"M650 65 L710 95\" class=\"ln \"/><polygon points=\"710,95 699.9,95 704,87\" class=\"ah \"/><path d=\"M650 135 L710 135\" class=\"ln \"/><polygon points=\"710,135 701,139.5 701,130.5\" class=\"ah \"/><rect x=\"710\" y=\"230\" width=\"190\" height=\"70\" rx=\"10\" class=\"bx \"/><text x=\"805\" y=\"252\" class=\"t\" text-anchor=\"middle\">Audit log</text><text x=\"805\" y=\"269\" class=\"s\" text-anchor=\"middle\">login / logout / failed</text><text x=\"805\" y=\"286\" class=\"s\" text-anchor=\"middle\">(async events)</text><path d=\"M335 310 L335 340 L805 340 L805 300\" class=\"ln \" stroke-dasharray=\"6 4\"/><polygon points=\"805,300 809.5,309 800.5,309\" class=\"ah \"/><text x=\"570\" y=\"333\" class=\"s\" text-anchor=\"middle\">audit events</text></svg>",
+     "cap": "Multi-tenant auth: har request mein tenant pehchano, har query mein tenant_id lagao"
+    },
+    {
+     "t": "p",
+     "x": "JWT ka poora flow (filter, SecurityConfig, refresh token) \u0002Part 17\u0002 mein detail mein hai. Yahan woh cheezein hain jo \u0002multi-tenant\u0002 aur \u0002KMS\u0002 ki wajah se alag hain."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Multi-tenancy kya hai? Kaunse strategies hain? Aapne kaunsi use ki?",
+     "tag": "VERY HIGH",
+     "id": "p18-s1-m3"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Multi-tenant:\u0002 ek hi application (ek code, ek deployment) kai customers (tenants / companies) ko serve kare, aur har tenant ka data doosre se \u0002poori tarah alag\u0002 rahe. Teen tareeke:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Strategy",
+       "Kaise",
+       "Fayda",
+       "Nuksaan"
+      ],
+      [
+       "Shared DB, shared schema",
+       "Har table mein tenant_id column",
+       "Sasta, ek migration, aasan scale",
+       "Ek WHERE bhoole to data leak; noisy neighbour"
+      ],
+      [
+       "Shared DB, alag schema",
+       "Har tenant ka apna schema",
+       "Achha isolation, backup per tenant",
+       "Migrations N baar, connections zyada"
+      ],
+      [
+       "Alag database",
+       "Har tenant ki apni DB",
+       "Sabse strong isolation, compliance",
+       "Mehenga, ops bhaari"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Zyaadatar SaaS \u0002shared schema + tenant_id\u0002 se shuru karte hain, aur bade / regulated tenants ko alag DB dete hain (hybrid). Interview mein bolo jo aapke project mein tha, aur trade-off batao."
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Shared schema with tenant_id use kiya kyunki cost aur ops simple; isolation code level pe enforce kiya: tenant JWT se, har query mein tenant filter.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Request se tenant kaise pehchanate the? Har query mein tenant_id kaise lagta tha?",
+     "tag": "VERY HIGH",
+     "id": "p18-s1-m8"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Tenant resolve karne ke tareeke:\u0002 subdomain (\u0001acme.app.com\u0001), header (\u0001X-Tenant-ID\u0001), ya \u0002JWT claim\u0002 (\u0001tenant_id\u0001). Login ke time tenant subdomain / header se aata hai; login ke baad \u0002JWT ke claim pe hi bharosa\u0002 karo, header pe nahi (header koi bhi badal sakta hai)."
+    },
+    {
+     "t": "p",
+     "x": "Filter mein tenant nikaal ke ek \u0002TenantContext (ThreadLocal)\u0002 mein rakho, request ke end pe clear. Phir data layer har query mein tenant lagaye: Hibernate \u0001@Filter\u0001 / \u0001@TenantId\u0001 (Hibernate 6), ya repository methods mein \u0001tenantId\u0001 param, ya PostgreSQL \u0002Row Level Security\u0002."
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "TenantContext + filter + Hibernate @TenantId",
+     "x": "public final class TenantContext {\n    private static final ThreadLocal<String> CURRENT = new ThreadLocal<>();\n    public static void set(String tenantId) { CURRENT.set(tenantId); }\n    public static String get() { return CURRENT.get(); }\n    public static void clear() { CURRENT.remove(); }\n}\n\n// JwtAuthFilter ke andar, token verify hone ke baad\nString tenantId = claims.get(\"tenant_id\", String.class);\nString requested = request.getHeader(\"X-Tenant-ID\");\nif (requested != null && !requested.equals(tenantId)) {          // token tenant A ka, request tenant B ki\n    response.sendError(HttpServletResponse.SC_FORBIDDEN);\n    return;\n}\nTenantContext.set(tenantId);\ntry { chain.doFilter(request, response); }\nfinally { TenantContext.clear(); }                                // thread pool mein leak na ho\n\n// Hibernate 6: entity mein tenant column, Hibernate khud har query mein lagata hai\n@Entity\npublic class Customer {\n    @Id @GeneratedValue private Long id;\n    @TenantId private String tenantId;                            // WHERE tenant_id = ? auto\n    private String name;\n}\n\n@Component\npublic class TenantResolver implements CurrentTenantIdentifierResolver<String> {\n    public String resolveCurrentTenantIdentifier() { return Optional.ofNullable(TenantContext.get()).orElse(\"system\"); }\n    public boolean validateExistingCurrentSessions() { return true; }\n}",
+     "id": "p18-s1-c11"
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Tenant isolation: ThreadLocal TenantContext + har query mein tenant filter",
+     "x": "class TenantContext {\n    private static final ThreadLocal<String> CURRENT = new ThreadLocal<>();\n    static void set(String t) { CURRENT.set(t); }\n    static String get() { return CURRENT.get(); }\n    static void clear() { CURRENT.remove(); }\n}\n\nrecord Customer(long id, String tenantId, String name) {}\n\nclass CustomerRepository {                    // har query mein tenant filter (Hibernate @TenantId jaisa)\n    private final List<Customer> table = List.of(\n            new Customer(1, \"acme\", \"Ravi Traders\"), new Customer(2, \"acme\", \"Shree Store\"),\n            new Customer(3, \"globex\", \"Globex Retail\"));\n    List<Customer> findAll() {\n        String tenant = TenantContext.get();\n        if (tenant == null) throw new IllegalStateException(\"No tenant in context!\");\n        return table.stream().filter(c -> c.tenantId().equals(tenant)).toList();\n    }\n    Optional<Customer> findById(long id) {\n        return findAll().stream().filter(c -> c.id() == id).findFirst();      // doosre tenant ka id mile hi nahi\n    }\n}\n\nstatic void handle(String tokenTenant, String headerTenant, String action, CustomerRepository repo) {\n    if (headerTenant != null && !headerTenant.equals(tokenTenant)) {\n        System.out.println(\"token=\" + tokenTenant + \" header=\" + headerTenant + \" -> 403 tenant mismatch\");\n        return;\n    }\n    TenantContext.set(tokenTenant);\n    try {\n        Object result = action.equals(\"list\") ? repo.findAll() : repo.findById(3).map(Object::toString).orElse(\"404 Not Found\");\n        System.out.println(\"tenant=\" + tokenTenant + \" \" + action + \" -> \" + result);\n    } finally {\n        TenantContext.clear();\n    }\n}\n\nCustomerRepository repo = new CustomerRepository();\nhandle(\"acme\", null, \"list\", repo);\nhandle(\"globex\", null, \"list\", repo);\nhandle(\"acme\", null, \"get id=3\", repo);         // id 3 globex ka hai\nhandle(\"acme\", \"globex\", \"list\", repo);         // header se doosre tenant mein ghusne ki koshish\nSystem.out.println(\"context after request = \" + TenantContext.get());",
+     "id": "p18-s1-c12",
+     "expected": "tenant=acme list -> [Customer[id=1, tenantId=acme, name=Ravi Traders], Customer[id=2, tenantId=acme, name=Shree Store]]\ntenant=globex list -> [Customer[id=3, tenantId=globex, name=Globex Retail]]\ntenant=acme get id=3 -> 404 Not Found\ntoken=acme header=globex -> 403 tenant mismatch\ncontext after request = null"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "\u0001@Async\u0001 / naye thread mein TenantContext nahi jaata (ThreadLocal): \u0001TaskDecorator\u0001 se copy karo.",
+      "Scheduled jobs / Kafka consumers mein tenant context set karna bhool jaana.",
+      "Cache key mein tenant na daalna: tenant A ka cached data tenant B ko mil gaya."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Tenant JWT claim se, filter mein TenantContext ThreadLocal mein, Hibernate @TenantId / filter se har query mein tenant_id; header mismatch pe 403; async aur cache keys mein bhi tenant.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ RBAC kaise design kiya? Multi-tenant mein role kiska hota hai?",
+     "tag": "VERY HIGH",
+     "id": "p18-s1-m15"
+    },
+    {
+     "t": "p",
+     "x": "\u0002RBAC (Role Based Access Control):\u0002 user → roles → permissions. Code mein permission check (\u0001hasAuthority('customer:write')\u0001), role sirf permissions ka group. Isse naya role banana bina code change ke ho jaata hai."
+    },
+    {
+     "t": "p",
+     "x": "Multi-tenant mein \u0002role tenant ke andar\u0002 hota hai: Ravi acme mein ADMIN ho sakta hai aur globex mein sirf VIEWER. Isliye mapping table mein \u0001tenant_id\u0001 bhi."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Token mein kya rakhein?\u0002 Chhote permission sets: token mein roles/permissions (DB call bachti hai). Bade sets: token mein sirf role ids, permissions Redis cache se.",
+      "Role / permission change hone pe cache evict + \u0001tokenVersion++\u0001 taaki purana token na chale."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "RBAC schema (multi-tenant)",
+     "x": "-- tables\nusers(id, email, password_hash, status)\ntenants(id, name, status)\nroles(id, tenant_id, name)                         -- tenant apne custom roles bana sake\npermissions(id, code)                              -- 'customer:read', 'user:invite' (global list)\nrole_permissions(role_id, permission_id)\nuser_tenant_roles(user_id, tenant_id, role_id)     -- ek user, kai tenants, alag roles\n\n-- login pe: is tenant mein user ki permissions\nSELECT DISTINCT p.code\nFROM user_tenant_roles utr\nJOIN role_permissions rp ON rp.role_id = utr.role_id\nJOIN permissions p ON p.id = rp.permission_id\nWHERE utr.user_id = :userId AND utr.tenant_id = :tenantId;",
+     "id": "p18-s1-c19"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Use",
+     "x": "@PreAuthorize(\"hasAuthority('customer:write')\")\npublic CustomerDto create(CreateCustomerRequest req) { ... }      // tenant TenantContext se, request se nahi",
+     "id": "p18-s1-c20"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"User-tenant-role mapping, role ke andar permissions; code permission check karta hai; tenant JWT se; permissions cache mein aur change pe evict.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ AWS KMS ka use auth system mein kis cheez ke liye kiya?",
+     "tag": "VERY HIGH",
+     "id": "p18-s1-m22"
+    },
+    {
+     "t": "p",
+     "x": "\u0002KMS (Key Management Service):\u0002 AWS ka managed service jo \u0002encryption keys\u0002 banata, rakhta aur use karta hai. Key \u0002kabhi KMS se bahar nahi aati\u0002 (HSM mein rehti hai); aap API call karte ho \"yeh encrypt karo / sign karo\", aur har call \u0002CloudTrail\u0002 mein log hoti hai."
+    },
+    {
+     "t": "p",
+     "x": "Auth system mein typical use (jo aapne kiya wahi bolo):"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002JWT signing (RS256 / ES256) with KMS asymmetric key:\u0002 private key KMS mein, auth service \u0001kms:Sign\u0001 call karta hai; baaki services public key (\u0001GetPublicKey\u0001, ek baar cache) se locally verify karti hain. Secret leak ka risk hi khatam.",
+      "\u0002Sensitive data encryption (PII, refresh tokens, OTP secrets, bank details):\u0002 \u0002envelope encryption\u0002: KMS se data key, data locally AES-GCM se encrypt (section 6 mein detail).",
+      "\u0002Secrets Manager / RDS / S3 / EBS encryption at rest\u0002 bhi andar KMS keys se hi hota hai.",
+      "\u0002Multi-tenant:\u0002 har tenant ki alag data key (ya alag KMS key bade tenants ke liye), aur \u0001encryptionContext = {tenantId}\u0001 taaki ek tenant ka ciphertext doosre ke context mein decrypt hi na ho."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "KMS se JWT sign + public key verify",
+     "x": "// JWT ko KMS se sign karna (RS256): header.payload ka signature KMS banata hai\npublic String signJwt(String headerAndPayload) {\n    SignResponse res = kmsClient.sign(SignRequest.builder()\n            .keyId(\"alias/auth-jwt-signing\")\n            .message(SdkBytes.fromUtf8String(headerAndPayload))\n            .messageType(MessageType.RAW)\n            .signingAlgorithm(SigningAlgorithmSpec.RSASSA_PKCS1_V1_5_SHA_256)   // = RS256\n            .build());\n    String sig = Base64.getUrlEncoder().withoutPadding().encodeToString(res.signature().asByteArray());\n    return headerAndPayload + \".\" + sig;\n}\n\n// Verify: public key ek baar lao, cache karo, phir local verify (har request pe KMS call nahi)\nbyte[] der = kmsClient.getPublicKey(r -> r.keyId(\"alias/auth-jwt-signing\")).publicKey().asByteArray();\nPublicKey publicKey = KeyFactory.getInstance(\"RSA\").generatePublic(new X509EncodedKeySpec(der));",
+     "id": "p18-s1-c26"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Har request pe KMS \u0001Verify\u0001 call: slow aur mehenga (KMS ki request limits / throttling). Public key cache karke local verify karo.",
+      "Har record encrypt karne ke liye seedha KMS \u0001Encrypt\u0001: 4 KB limit aur latency. Envelope encryption use karo."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"KMS mein asymmetric key se JWT sign kiya taaki private key kabhi bahar na aaye, services public key se locally verify karti hain; PII ke liye envelope encryption with tenant encryption context.\""
+    },
+    {
+     "t": "method",
+     "name": "Cross-questions: multi-tenant auth pe aur kya poochenge?",
+     "tag": "RESUME",
+     "id": "p18-s1-m29"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Sawaal",
+       "Jawab"
+      ],
+      [
+       "Ek user do tenants mein ho to?",
+       "Login ke baad tenant chuno; token us tenant ka banta hai. Switch = naya token"
+      ],
+      [
+       "Tenant disable ho gaya to?",
+       "Login band + us tenant ke sab refresh tokens revoke; filter tenant status (cache) check kare"
+      ],
+      [
+       "Super admin sab tenants dekh sake?",
+       "Alag platform role, alag endpoints, har action audit; tenant filter bypass sirf explicit"
+      ],
+      [
+       "Data leak kaise test kiya?",
+       "Integration tests: tenant A ke token se tenant B ke ids → 404/403; har repository test mein"
+      ],
+      [
+       "Noisy neighbour?",
+       "Per-tenant rate limit (Redis), heavy tenants ko alag DB / pool"
+      ],
+      [
+       "Tenant-wise config (password policy)?",
+       "tenant_settings table, cache; lockout limit tenant se aata hai"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Redis token management: access, refresh, blacklist, rotation",
+   "id": "p18-s2",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Resume line: \u0002\"Implemented Redis-based token management for authentication workflows, including access and refresh token storage, token blacklisting, refresh token rotation, and secure token lifecycle management.\"\u0002 Interviewer poochega: \u0002Redis kyun? Keys kya thi? TTL? Rotation kaise? Redis down ho to?\u0002"
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 340\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"35\" y=\"32\" class=\"h\" text-anchor=\"start\">Key pattern</text><text x=\"470\" y=\"32\" class=\"h\" text-anchor=\"start\">Value</text><text x=\"885\" y=\"32\" class=\"h\" text-anchor=\"end\">TTL</text><rect x=\"20\" y=\"46\" width=\"880\" height=\"40\" rx=\"8\" class=\"bx teal\"/><text x=\"35\" y=\"71\" class=\"m\" text-anchor=\"start\">refresh:{tokenHash}</text><text x=\"470\" y=\"71\" class=\"s\" text-anchor=\"start\">userId, sessionId, family, tenantId</text><text x=\"885\" y=\"71\" class=\"t\" text-anchor=\"end\">7 din</text><rect x=\"20\" y=\"93\" width=\"880\" height=\"40\" rx=\"8\" class=\"bx teal\"/><text x=\"35\" y=\"118\" class=\"m\" text-anchor=\"start\">user:sessions:{userId}</text><text x=\"470\" y=\"118\" class=\"s\" text-anchor=\"start\">SET of sessionIds (multi-device)</text><text x=\"885\" y=\"118\" class=\"t\" text-anchor=\"end\">7 din</text><rect x=\"20\" y=\"140\" width=\"880\" height=\"40\" rx=\"8\" class=\"bx teal\"/><text x=\"35\" y=\"165\" class=\"m\" text-anchor=\"start\">session:{sessionId}</text><text x=\"470\" y=\"165\" class=\"s\" text-anchor=\"start\">HASH: device, ip, loginAt, lastSeen</text><text x=\"885\" y=\"165\" class=\"t\" text-anchor=\"end\">7 din</text><rect x=\"20\" y=\"187\" width=\"880\" height=\"40\" rx=\"8\" class=\"bx bad\"/><text x=\"35\" y=\"212\" class=\"m\" text-anchor=\"start\">blacklist:{jti}</text><text x=\"470\" y=\"212\" class=\"s\" text-anchor=\"start\">1  (logout ho chuka access token)</text><text x=\"885\" y=\"212\" class=\"t\" text-anchor=\"end\">bachi expiry</text><rect x=\"20\" y=\"234\" width=\"880\" height=\"40\" rx=\"8\" class=\"bx acc\"/><text x=\"35\" y=\"259\" class=\"m\" text-anchor=\"start\">login:fail:{tenant}:{email}</text><text x=\"470\" y=\"259\" class=\"s\" text-anchor=\"start\">INCR counter (galat attempts)</text><text x=\"885\" y=\"259\" class=\"t\" text-anchor=\"end\">15 min</text><rect x=\"20\" y=\"281\" width=\"880\" height=\"40\" rx=\"8\" class=\"bx acc\"/><text x=\"35\" y=\"306\" class=\"m\" text-anchor=\"start\">lock:{tenant}:{email}</text><text x=\"470\" y=\"306\" class=\"s\" text-anchor=\"start\">locked (lockout policy)</text><text x=\"885\" y=\"306\" class=\"t\" text-anchor=\"end\">15-30 min</text></svg>",
+     "cap": "Redis key design: har cheez ka apna prefix aur TTL (TTL = Redis khud saaf karta hai)"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Tokens ke liye Redis hi kyun? DB kyun nahi?",
+     "tag": "VERY HIGH",
+     "id": "p18-s2-m2"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Speed:\u0002 har request pe blacklist check hota hai. Redis in-memory hai: sub-millisecond. DB pe har request ki query bhaari.",
+      "\u0002TTL built-in:\u0002 \u0001SET key value EX 900\u0001: expiry ke baad Redis \u0002khud delete\u0002 kar deta hai. Expired tokens saaf karne ka cron nahi chahiye.",
+      "\u0002Atomic operations:\u0002 \u0001INCR\u0001 (failed attempts), \u0001SETNX\u0001, \u0001GETDEL\u0001, Lua scripts: race conditions ke bina.",
+      "\u0002Shared across instances:\u0002 10 pods hon to bhi sab ek hi Redis dekhte hain (in-memory map nahi chalega).",
+      "\u0002Data structures:\u0002 SET (user ki sessions), HASH (session details), sorted set (rate limiting)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Har request pe check hota hai isliye in-memory speed, TTL se auto-cleanup, atomic INCR/GETDEL, aur saare instances ka shared state.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Access token, refresh token, blacklist: Redis mein kaise store kiya?",
+     "tag": "VERY HIGH",
+     "id": "p18-s2-m5"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Access token (JWT):\u0002 khud store nahi karte (stateless). Sirf logout hone pe uska \u0001jti\u0001 \u0002blacklist\u0002 mein, TTL = token ki bachi hui life. TTL ke baad token waise bhi expired, to entry bhi khud gayab."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Refresh token:\u0002 random 256-bit string; Redis mein \u0002SHA-256 hash\u0002 as key (raw nahi: Redis dump leak ho to tokens bekaar), value = userId, sessionId, tenantId, family. TTL = 7 din."
+    },
+    {
+     "t": "p",
+     "x": "\u0002User ki sessions:\u0002 \u0001user:sessions:{userId}\u0001 SET: \"sab devices se logout\" ke liye saari sessions ek jagah."
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "TokenStore (StringRedisTemplate)",
+     "x": "@Service\n@RequiredArgsConstructor\npublic class TokenStore {\n    private final StringRedisTemplate redis;\n    private static final Duration REFRESH_TTL = Duration.ofDays(7);\n\n    public void saveRefresh(String rawToken, RefreshData d) {\n        String key = \"refresh:\" + sha256(rawToken);\n        redis.opsForHash().putAll(key, Map.of(\"userId\", d.userId(), \"sessionId\", d.sessionId(),\n                \"tenantId\", d.tenantId(), \"family\", d.family()));\n        redis.expire(key, REFRESH_TTL);\n        redis.opsForSet().add(\"user:sessions:\" + d.userId(), d.sessionId());\n    }\n\n    public void blacklist(String jti, Instant tokenExpiry) {\n        Duration left = Duration.between(Instant.now(), tokenExpiry);\n        if (!left.isNegative() && !left.isZero())\n            redis.opsForValue().set(\"blacklist:\" + jti, \"1\", left);        // TTL = bachi life\n    }\n\n    public boolean isBlacklisted(String jti) {                             // JwtAuthFilter har request pe\n        return Boolean.TRUE.equals(redis.hasKey(\"blacklist:\" + jti));\n    }\n}",
+     "id": "p18-s2-c9"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Access token stateless, logout pe jti blacklist with TTL = bachi expiry; refresh token ka hash key with 7 din TTL; user ki sessions ek SET mein.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Refresh token rotation Redis mein kaise kiya? Race condition?",
+     "tag": "VERY HIGH",
+     "id": "p18-s2-m11"
+    },
+    {
+     "t": "p",
+     "x": "Rotation = har refresh pe purana token \u0002ek hi baar\u0002 use ho sake. Do requests same refresh token ke saath ek saath aayein (mobile app double call), to dono ko naya token nahi milna chahiye."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Atomic\u0002 tareeka: \u0001GETDEL\u0001 (Redis 6.2+) ya Lua script: \"padho aur delete karo\" ek hi step mein. Jo pehle pahuncha use mila, doosre ko \u0001null\u0001 → 401. Rotate hua token ek \u0001used:{hash}\u0001 marker mein thodi der rakho: woh dobara aaye to \u0002reuse detection\u0002 → poori family revoke."
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Rotation (atomic) + reuse detection",
+     "x": "public TokenPair rotate(String rawRefresh) {\n    String hash = sha256(rawRefresh);\n    // Lua: atomically read hash + delete + mark used\n    Map<Object, Object> data = redis.execute(ROTATE_SCRIPT, List.of(\"refresh:\" + hash, \"used:\" + hash));\n    if (data == null || data.isEmpty()) {\n        if (Boolean.TRUE.equals(redis.hasKey(\"used:\" + hash))) {          // purana token dobara = chori\n            revokeFamily(familyOf(hash));\n            throw new TokenReuseException();                              // → 401, user dobara login\n        }\n        throw new InvalidTokenException();                                // expired / unknown → 401\n    }\n    String newRefresh = randomToken();\n    saveRefresh(newRefresh, RefreshData.from(data));                       // same family, same session\n    String access = jwtService.generate(data);\n    return new TokenPair(access, newRefresh);\n}",
+     "id": "p18-s2-c14"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"GETDEL / Lua se atomic rotate taaki concurrent refresh pe ek hi jeete; used marker se reuse detect karke family revoke.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Redis down ho gaya to? Memory bhar gayi to?",
+     "tag": "VERY HIGH",
+     "id": "p18-s2-m16"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002HA setup:\u0002 ElastiCache / Redis \u0002replication + automatic failover\u0002 (primary + replica, Multi-AZ) ya Redis Sentinel / Cluster. Persistence (AOF) taaki restart pe refresh tokens na udein.",
+      "\u0002Fail-open vs fail-closed decide karo:\u0002 blacklist check Redis down hone pe? Security-critical (banking) → \u0002fail-closed\u0002 (503 / 401). Normal app → access token short hai to \u0002fail-open\u0002 with alert. Interview mein bolo ki yeh conscious decision tha.",
+      "Refresh / login Redis ke bina nahi chal sakte → graceful error + alert; timeouts chhote rakho (Lettuce \u0001commandTimeout\u0001), circuit breaker.",
+      "\u0002Memory:\u0002 har key pe TTL (bina TTL ki key = memory leak), \u0001maxmemory-policy\u0001: token store ke liye \u0001volatile-lru\u0001 / \u0001noeviction\u0001 (refresh tokens chupke se evict na hon), monitoring (used_memory, evicted_keys)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Replication + failover, AOF persistence, har key pe TTL, blacklist check ke liye fail-open ya fail-closed ka conscious decision, aur Redis timeouts + alerts.\""
+    },
+    {
+     "t": "method",
+     "name": "Token lifecycle ko \"secure\" kaise banaya? (checklist)",
+     "tag": "RESUME",
+     "id": "p18-s2-m19"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Access token 15 min, refresh 7 din (ya sliding with absolute max 30 din).",
+      "Refresh token random 256-bit, Redis mein hash, rotation + reuse detection.",
+      "Logout → blacklist jti + refresh delete. Logout all → user ki saari sessions + \u0001tokenVersion++\u0001.",
+      "Password change / reset / role change / tenant disable → saare tokens revoke.",
+      "Refresh token mobile pe secure storage, web pe httpOnly Secure SameSite cookie.",
+      "JWT signing KMS key se; payload mein PII nahi.",
+      "Har token event audit (issue, refresh, revoke, reuse detected)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Session management, audit tracking aur account security (lockout, recovery)",
+   "id": "p18-s3",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Do resume lines: \u0002\"Built a user session management and audit tracking system enabling multi-device session monitoring, login/logout auditing, session invalidation...\"\u0002 aur \u0002\"Developed account security features including password lockout policies, failed login attempt tracking, and account recovery mechanisms...\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "⭐ JWT stateless hai, phir \"session management\" kaise? Multi-device kaise track kiya?",
+     "tag": "VERY HIGH",
+     "id": "p18-s3-m1"
+    },
+    {
+     "t": "p",
+     "x": "JWT stateless hai, par \u0002refresh token = session\u0002. Har login (har device) pe ek \u0001sessionId\u0001 banta hai jo refresh token aur access token (\u0001sid\u0001 claim) dono mein hota hai. Session ki details Redis HASH mein (device, OS, IP, location, loginAt, lastSeen) aur \u0001user:sessions:{userId}\u0001 SET mein uski id."
+    },
+    {
+     "t": "p",
+     "x": "Ab user ko \"Active devices\" list dikha sakte ho, aur kisi ek device ko \u0002remote logout\u0002 kar sakte ho: us session ka refresh delete + sid ko revoked list mein. Filter token ke \u0001sid\u0001 ko check karta hai."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Max devices limit:\u0002 naye login pe agar sessions > N, sabse purani revoke.",
+      "\u0002lastSeen\u0002 har request pe update mat karo (Redis pe load); refresh ke time ya har 5 min mein ek baar.",
+      "\u0002New device login alert:\u0002 naya device / location → email \"kya yeh aap the?\""
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Multi-device sessions (Redis)",
+     "x": "// login pe\nString sessionId = UUID.randomUUID().toString();\nredis.opsForHash().putAll(\"session:\" + sessionId, Map.of(\n        \"userId\", userId, \"device\", ua.device(), \"ip\", clientIp, \"loginAt\", now, \"lastSeen\", now));\nredis.expire(\"session:\" + sessionId, Duration.ofDays(7));\nredis.opsForSet().add(\"user:sessions:\" + userId, sessionId);\n// access + refresh token dono mein claim \"sid\" = sessionId\n\n// GET /api/sessions  → user ki saari active sessions\n// DELETE /api/sessions/{sid}  → ek device logout\npublic void revokeSession(String userId, String sid) {\n    redis.delete(\"session:\" + sid);\n    redis.opsForSet().remove(\"user:sessions:\" + userId, sid);\n    redis.opsForValue().set(\"revoked:sid:\" + sid, \"1\", Duration.ofMinutes(15));   // access token ki max life\n    refreshStore.deleteBySession(sid);\n    audit.log(userId, \"SESSION_REVOKED\", sid);\n}\n\n// logout from all devices\npublic void revokeAll(String userId) {\n    redis.opsForSet().members(\"user:sessions:\" + userId).forEach(sid -> revokeSession(userId, sid));\n}",
+     "id": "p18-s3-c5"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Refresh token ko session banaya: har device ka sessionId token ke sid claim mein, details Redis HASH mein, user ki sessions SET mein; isse active devices list, single-device aur all-device logout.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Audit tracking kaise banaya? Kya-kya store kiya? Main flow slow to nahi hua?",
+     "tag": "VERY HIGH",
+     "id": "p18-s3-m7"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Audit = kaun, kya, kab, kahan se, result.\u0002 Security events: LOGIN_SUCCESS, LOGIN_FAILED, LOGOUT, TOKEN_REFRESH, TOKEN_REUSE_DETECTED, PASSWORD_CHANGED, ACCOUNT_LOCKED, ROLE_CHANGED, SESSION_REVOKED."
+    },
+    {
+     "t": "p",
+     "x": "Main request ko slow na karne ke liye \u0002async\u0002: service ek event publish karti hai, \u0001@Async @EventListener\u0001 (ya Kafka / SQS) use DB mein likhta hai. Audit table \u0002append-only\u0002 (update / delete nahi), aur purana data archive (S3)."
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Async audit with events",
+     "x": "public record AuditEvent(String tenantId, String userId, String action, String result,\n                         String ip, String userAgent, String details, Instant at) {}\n\n@Service\n@RequiredArgsConstructor\npublic class AuditService {\n    private final ApplicationEventPublisher publisher;\n    public void log(String userId, String action, String details) {\n        HttpServletRequest req = currentRequest();\n        publisher.publishEvent(new AuditEvent(TenantContext.get(), userId, action, \"SUCCESS\",\n                clientIp(req), req.getHeader(\"User-Agent\"), details, Instant.now()));\n    }\n}\n\n@Component\n@RequiredArgsConstructor\npublic class AuditListener {\n    private final AuditRepository repo;\n\n    @Async(\"auditExecutor\")                                       // alag thread pool\n    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, fallbackExecution = true)\n    public void on(AuditEvent e) { repo.save(AuditLog.from(e)); }  // append-only table\n}\n\n// Spring Security ke apne events bhi sun sakte ho\n@EventListener\npublic void onFailure(AuthenticationFailureBadCredentialsEvent e) { /* LOGIN_FAILED audit + counter */ }",
+     "id": "p18-s3-c10"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Audit mein password / token / OTP log karna.",
+      "\u0001@Async\u0001 mein TenantContext / request nahi milta: event banate waqt hi saari values (ip, tenant) bhar do.",
+      "Audit insert fail hone se login fail ho jaana: audit alag transaction / async."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Security events async publish karke append-only audit table mein: who, what, when, IP, device, result; sensitive data kabhi nahi; AFTER_COMMIT listener.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Password lockout policy aur failed login tracking kaise implement ki?",
+     "tag": "VERY HIGH",
+     "id": "p18-s3-m13"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Policy (example):\u0002 15 minute ke window mein \u00025 galat\u0002 attempts → account \u000215 minute lock\u0002. Lock ke time sahi password bhi reject. Success pe counter reset. Values tenant settings se."
+    },
+    {
+     "t": "p",
+     "x": "Counter \u0002Redis INCR\u0002 se (atomic, TTL ke saath window), key mein \u0002tenant + email\u0002 (aur alag se \u0002IP\u0002 ka counter, taaki ek IP se hazaar emails try karne wala bhi ruke: credential stuffing)."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"30\" y=\"60\" width=\"200\" height=\"90\" rx=\"10\" class=\"bx good\"/><text x=\"130\" y=\"92\" class=\"t\" text-anchor=\"middle\">ACTIVE</text><text x=\"130\" y=\"109\" class=\"s\" text-anchor=\"middle\">login allowed</text><text x=\"130\" y=\"126\" class=\"s\" text-anchor=\"middle\">fail counter Redis mein</text><rect x=\"360\" y=\"60\" width=\"200\" height=\"90\" rx=\"10\" class=\"bx bad\"/><text x=\"460\" y=\"92\" class=\"t\" text-anchor=\"middle\">LOCKED</text><text x=\"460\" y=\"109\" class=\"s\" text-anchor=\"middle\">login band (423 / 401)</text><text x=\"460\" y=\"126\" class=\"s\" text-anchor=\"middle\">alert email user ko</text><rect x=\"690\" y=\"60\" width=\"200\" height=\"90\" rx=\"10\" class=\"bx acc\"/><text x=\"790\" y=\"92\" class=\"t\" text-anchor=\"middle\">RECOVERY</text><text x=\"790\" y=\"109\" class=\"s\" text-anchor=\"middle\">OTP / reset link verify</text><text x=\"790\" y=\"126\" class=\"s\" text-anchor=\"middle\">naya password</text><path d=\"M230 90 L360 90\" class=\"ln bad\"/><polygon points=\"360,90 351,94.5 351,85.5\" class=\"ah bad\"/><text x=\"295\" y=\"66\" class=\"bd\" text-anchor=\"middle\">5 fail /</text><text x=\"295\" y=\"81\" class=\"bd\" text-anchor=\"middle\">15 min</text><path d=\"M360 125 L230 125\" class=\"ln good\"/><polygon points=\"230,125 239,120.5 239,129.5\" class=\"ah good\"/><text x=\"295\" y=\"142\" class=\"gd\" text-anchor=\"middle\">TTL khatam</text><text x=\"295\" y=\"157\" class=\"gd\" text-anchor=\"middle\">auto unlock</text><path d=\"M560 105 L690 105\" class=\"ln \"/><polygon points=\"690,105 681,109.5 681,100.5\" class=\"ah \"/><text x=\"625\" y=\"82\" class=\"s\" text-anchor=\"middle\">forgot pwd</text><text x=\"625\" y=\"97\" class=\"s\" text-anchor=\"middle\">OTP / email</text><path d=\"M790 150 L790 195 L130 195 L130 150\" class=\"ln good\"/><polygon points=\"130,150 134.5,159 125.5,159\" class=\"ah good\"/><text x=\"460\" y=\"188\" class=\"gd\" text-anchor=\"middle\">reset success → counter clear, saare sessions revoke</text></svg>",
+     "cap": "Account lockout policy: ACTIVE → LOCKED → (time ya recovery) → ACTIVE"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002User enumeration se bachav:\u0002 locked ho ya password galat, message generic. (Locked ka alag message dena ho to sirf sahi password ke baad, ya email pe batao.)",
+      "\u0002DoS risk:\u0002 attacker jaan-boojh ke kisi ka account lock kara sakta hai. Isliye lock \u0002temporary\u0002 (permanent nahi), IP-based rate limit + CAPTCHA 3 attempts ke baad.",
+      "Status: lock pe \u0001423 Locked\u0001 ya generic 401; team ka convention bolo."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "LoginAttemptService (Redis)",
+     "x": "@Service\n@RequiredArgsConstructor\npublic class LoginAttemptService {\n    private final StringRedisTemplate redis;\n    private static final int MAX_ATTEMPTS = 5;\n    private static final Duration WINDOW = Duration.ofMinutes(15), LOCK = Duration.ofMinutes(15);\n\n    public void checkNotLocked(String tenant, String email) {\n        if (Boolean.TRUE.equals(redis.hasKey(\"lock:\" + tenant + \":\" + email)))\n            throw new LockedException(\"Account locked. Try again later or reset password.\");\n    }\n\n    public void onFailure(String tenant, String email) {\n        String key = \"login:fail:\" + tenant + \":\" + email;\n        Long count = redis.opsForValue().increment(key);                  // atomic\n        if (count != null && count == 1) redis.expire(key, WINDOW);        // pehli galti pe window shuru\n        if (count != null && count >= MAX_ATTEMPTS) {\n            redis.opsForValue().set(\"lock:\" + tenant + \":\" + email, \"1\", LOCK);\n            redis.delete(key);\n            audit.log(email, \"ACCOUNT_LOCKED\", \"attempts=\" + count);\n            notifier.sendLockAlert(email);\n        }\n    }\n\n    public void onSuccess(String tenant, String email) { redis.delete(\"login:fail:\" + tenant + \":\" + email); }\n}\n\n// AuthService.login()\nloginAttempts.checkNotLocked(tenant, email);\ntry {\n    Authentication a = authenticationManager.authenticate(...);\n    loginAttempts.onSuccess(tenant, email);\n    ...\n} catch (BadCredentialsException e) {\n    loginAttempts.onFailure(tenant, email);\n    throw e;                                                            // generic 401 message\n}",
+     "id": "p18-s3-c18"
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Lockout policy: Redis INCR + TTL window + lock key",
+     "x": "class FakeRedis {                               // INCR + TTL wala chhota Redis\n    final Map<String, long[]> data = new HashMap<>();   // key -> [value, expiresAt]\n    long now = 0;\n    long incr(String k) { long[] v = get(k); if (v == null) { v = new long[]{0, Long.MAX_VALUE}; data.put(k, v); } return ++v[0]; }\n    void expire(String k, long sec) { long[] v = get(k); if (v != null) v[1] = now + sec; }\n    void set(String k, long sec) { data.put(k, new long[]{1, now + sec}); }\n    boolean has(String k) { return get(k) != null; }\n    void del(String k) { data.remove(k); }\n    long[] get(String k) { long[] v = data.get(k); if (v != null && now >= v[1]) { data.remove(k); return null; } return v; }\n}\n\nclass LoginAttemptService {\n    static final int MAX = 5; static final long WINDOW = 15 * 60, LOCK = 15 * 60;\n    final FakeRedis redis;\n    LoginAttemptService(FakeRedis r) { redis = r; }\n    String login(String email, String pwd, String realPwd) {\n        if (redis.has(\"lock:\" + email)) return \"423 LOCKED (sahi password bhi nahi chalega)\";\n        if (pwd.equals(realPwd)) { redis.del(\"fail:\" + email); return \"200 OK, counter reset\"; }\n        long n = redis.incr(\"fail:\" + email);\n        if (n == 1) redis.expire(\"fail:\" + email, WINDOW);\n        if (n >= MAX) { redis.set(\"lock:\" + email, LOCK); redis.del(\"fail:\" + email); return \"401 -> attempt \" + n + \": ACCOUNT LOCKED 15 min\"; }\n        return \"401 Invalid email or password (attempt \" + n + \"/\" + MAX + \")\";\n    }\n}\n\nFakeRedis redis = new FakeRedis();\nLoginAttemptService svc = new LoginAttemptService(redis);\nfor (int i = 0; i < 5; i++) System.out.println(\"t=\" + redis.now / 60 + \"m  wrong -> \" + svc.login(\"ravi\", \"x\" + i, \"secret\"));\nSystem.out.println(\"t=\" + redis.now / 60 + \"m  right -> \" + svc.login(\"ravi\", \"secret\", \"secret\"));\nredis.now += 16 * 60;\nSystem.out.println(\"t=\" + redis.now / 60 + \"m right -> \" + svc.login(\"ravi\", \"secret\", \"secret\"));\nsvc.login(\"ravi\", \"bad\", \"secret\");\nredis.now += 20 * 60;                                      // window (15 min) nikal gaya\nSystem.out.println(\"t=\" + redis.now / 60 + \"m wrong -> \" + svc.login(\"ravi\", \"bad\", \"secret\") + \"   <- purana fail expire ho gaya\");",
+     "id": "p18-s3-c19",
+     "expected": "t=0m  wrong -> 401 Invalid email or password (attempt 1/5)\nt=0m  wrong -> 401 Invalid email or password (attempt 2/5)\nt=0m  wrong -> 401 Invalid email or password (attempt 3/5)\nt=0m  wrong -> 401 Invalid email or password (attempt 4/5)\nt=0m  wrong -> 401 -> attempt 5: ACCOUNT LOCKED 15 min\nt=0m  right -> 423 LOCKED (sahi password bhi nahi chalega)\nt=16m right -> 200 OK, counter reset\nt=36m wrong -> 401 Invalid email or password (attempt 1/5)   <- purana fail expire ho gaya"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Redis INCR counter tenant+email pe 15 min window ke saath, 5 pe lock key 15 min TTL, success pe reset; saath mein IP rate limit aur CAPTCHA; temporary lock taaki DoS na ho; har lock audit + email alert.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Account recovery (forgot password) kaise banaya? Secure kaise?",
+     "tag": "VERY HIGH",
+     "id": "p18-s3-m21"
+    },
+    {
+     "t": "label",
+     "x": "Kaise"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "\u0001POST /forgot-password {email}\u0001 → response \u0002hamesha same\u0002: \"Agar email registered hai to link bhej diya\" (enumeration nahi).",
+      "Random token (32 bytes \u0001SecureRandom\u0001) banao; DB / Redis mein \u0002hash\u0002 save, TTL \u000215-30 min\u0002, \u0002single use\u0002. Ya 6-digit OTP (5 attempts limit, 10 min).",
+      "Email mein link: \u0001https://app/reset?token=...\u0001 (HTTPS).",
+      "\u0001POST /reset-password {token, newPassword}\u0001 → hash match, expiry check, password policy check (length, purane password se alag), BCrypt save.",
+      "Token delete, lock / fail counter clear, \u0002saari sessions + refresh tokens revoke\u0002, \u0001tokenVersion++\u0001, confirmation email (\"aapka password badla gaya\"), audit \u0001PASSWORD_RESET\u0001.",
+      "Forgot-password endpoint pe bhi rate limit (email-bombing rokne ke liye)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Generic response, hashed single-use 15-min token ya OTP, reset pe naya BCrypt hash, saari sessions revoke, confirmation email aur audit; endpoint pe rate limit.\""
+    }
+   ]
+  },
+  {
+   "title": "Master data services + microservices mein data consistency",
+   "id": "p18-s4",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Resume line: \u0002\"Designed master data services and APIs within a microservices architecture, ensuring data consistency across services.\"\u0002 Sawaal: master data kya hai? Doosri services use kaise use karti hain? Consistency kaise rakhi (sync vs async, events, outbox)?"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Master data kya hota hai? Alag service kyun?",
+     "tag": "VERY HIGH",
+     "id": "p18-s4-m1"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Master data\u0002 = woh reference data jo kam badalta hai par \u0002sab jagah use\u0002 hota hai: countries / states / cities, product categories, branches, designations, tax codes, tenant settings, dropdown values. Iske ulat \u0002transactional data\u0002 (orders, payments) har second badalta hai."
+    },
+    {
+     "t": "p",
+     "x": "Alag service kyun: ek \u0002single source of truth\u0002 (har service apni copy na banaye aur data mismatch na ho), ek jagah validation aur versioning, aur admin UI ek hi jagah se manage."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "APIs: \u0001GET /api/master/{type}?active=true\u0001, \u0001GET /api/master/states?countryCode=IN\u0001, admin ke liye CRUD with soft delete (\u0001active=false\u0001, delete nahi, kyunki purane records refer karte hain).",
+      "\u0002Caching\u0002 sabse important: data kam badalta hai, read bahut zyada. Service mein Redis / Caffeine cache, consumer services mein bhi local cache with TTL; HTTP \u0001ETag\u0001 / \u0001Cache-Control\u0001.",
+      "\u0002Codes, ids nahi:\u0002 doosri services \u0001stateCode = \"WB\"\u0001 jaise stable codes save karein, auto-increment id nahi (env ke beech alag hote hain)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Master data = shared reference data; ek service single source of truth, stable codes, soft delete, heavy caching, aur change pe events.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Data consistency across services kaise ensure ki?",
+     "tag": "VERY HIGH",
+     "id": "p18-s4-m6"
+    },
+    {
+     "t": "p",
+     "x": "Microservices mein har service ki \u0002apni DB\u0002 hoti hai, isliye ek DB transaction se do services update nahi kar sakte. Consistency ke tareeke:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Versioning:\u0002 har record pe \u0001version\u0001; consumer purana version aaye to ignore (out-of-order events).",
+      "\u0002Dual write problem:\u0002 pehle DB save, phir Kafka send: beech mein crash = event gaya hi nahi. Outbox isi ko solve karta hai.",
+      "Agar aapke project mein sirf REST + cache tha, wahi bolo aur outbox ko \"aage improve karte\" ki tarah batao."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Tareeka",
+       "Kaise",
+       "Kab"
+      ],
+      [
+       "Sync validation (REST)",
+       "Order service save se pehle master-data API se code validate kare",
+       "Strong check chahiye, latency OK"
+      ],
+      [
+       "Events (eventual consistency)",
+       "Master data badla → event publish (Kafka / SNS-SQS) → consumers apni local copy / cache update",
+       "Read-heavy, thoda delay OK"
+      ],
+      [
+       "Transactional outbox",
+       "DB change aur event ek hi local transaction mein outbox table mein; publisher baad mein bhejta hai",
+       "Event kabhi miss nahi hona chahiye"
+      ],
+      [
+       "Saga",
+       "Multi-step business flow: har step local transaction + failure pe compensating action",
+       "Order → payment → inventory jaisa flow"
+      ],
+      [
+       "Idempotent consumers",
+       "Event id store karke duplicate ignore",
+       "At-least-once delivery ke saath hamesha"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Outbox + idempotent consumer",
+     "x": "// Outbox: data aur event SAATH mein commit, ya dono nahi\n@Transactional\npublic MasterItem update(String type, String code, UpdateRequest req) {\n    MasterItem item = repo.findByTypeAndCode(type, code).orElseThrow();\n    item.apply(req);\n    item.setVersion(item.getVersion() + 1);\n    outboxRepo.save(new OutboxEvent(\"MasterDataChanged\", type + \":\" + code, toJson(item)));\n    cache.evict(type);\n    return item;\n}\n\n// Publisher (scheduler / Debezium CDC): outbox se uthao, Kafka bhejo, sent mark karo\n@Scheduled(fixedDelay = 1000)\npublic void publish() {\n    outboxRepo.findTop100BySentFalseOrderByIdAsc().forEach(e -> {\n        kafka.send(\"master-data-events\", e.getAggregateKey(), e.getPayload());\n        e.setSent(true);\n    });\n}\n\n// Consumer: idempotent\n@KafkaListener(topics = \"master-data-events\")\npublic void on(MasterDataChanged evt) {\n    if (processedRepo.existsById(evt.eventId())) return;            // duplicate\n    localCache.put(evt.key(), evt);\n    processedRepo.save(new Processed(evt.eventId()));\n}",
+     "id": "p18-s4-c10"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Har service ki apni DB, isliye eventual consistency: master data change pe outbox ke through event, consumers idempotent aur version check; critical validation sync REST se.\""
+    },
+    {
+     "t": "method",
+     "name": "Services aapas mein kaise baat karti thi? Ek service down ho to?",
+     "tag": "RESUME",
+     "id": "p18-s4-m12"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Sync:\u0002 REST via WebClient / RestTemplate / OpenFeign, service discovery (Eureka / Kubernetes DNS), API gateway.",
+      "\u0002Async:\u0002 Kafka / RabbitMQ / SQS: decoupled, retry built-in.",
+      "\u0002Down ho to:\u0002 timeout (har call pe), retry with backoff (sirf idempotent calls), circuit breaker, fallback (cache se last known data), aur bulkhead (alag thread pool). Master data ke case mein \u0002local cache fallback\u0002 sabse kaam ka."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Sync REST with timeouts, retry, circuit breaker aur cache fallback; jahan delay chal jaaye wahan events.\""
+    }
+   ]
+  },
+  {
+   "title": "Channel Play: CRM APIs, Cashfree, retries, exception handling, notifications, performance",
+   "id": "p18-s5",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Channel Play ki 9 bullets mein se har ek pe sawaal aa sakta hai. Sabse zyada \u0002Cashfree integration (15%)\u0002, \u0002retry / fallback\u0002, \u0002pagination\u0002, \u000230% performance\u0002 aur \u0002RestTemplate vs WebClient\u0002 poochhe jaate hain."
+    },
+    {
+     "t": "method",
+     "name": "⭐ Large data ke liye pagination, filtering, sorting APIs kaise banayi?",
+     "tag": "VERY HIGH",
+     "id": "p18-s5-m1"
+    },
+    {
+     "t": "p",
+     "x": "Lakhs records ek baar mein bhejna = memory aur network barbaad. \u0002Pagination\u0002 se page-by-page."
+    },
+    {
+     "t": "p",
+     "x": "Spring Data: \u0001Pageable\u0001 (\u0001?page=0&size=20&sort=createdAt,desc\u0001) + \u0001Page<T>\u0001. Filters ke liye \u0002JPA Specification\u0002 (dynamic WHERE), ya Querydsl / native query."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Sort field whitelist\u0002 karo (client \u0001sort=password\u0001 ya non-indexed column na bheje).",
+      "\u0001Page\u0001 ek extra \u0001COUNT(*)\u0001 query chalata hai: bade tables pe \u0001Slice\u0001 (count nahi) ya approximate count.",
+      "Filter + sort columns pe \u0002composite index\u0002 (\u0001(tenant_id, status, created_at)\u0001).",
+      "Response mein entity nahi, DTO; sirf zaroori columns (projection)."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Offset pagination",
+       "Keyset (cursor) pagination"
+      ],
+      [
+       "Query",
+       "LIMIT 20 OFFSET 100000",
+       "WHERE id < :lastId ORDER BY id DESC LIMIT 20"
+      ],
+      [
+       "Deep pages",
+       "Slow (DB 1 lakh rows skip karta hai)",
+       "Hamesha fast (index seek)"
+      ],
+      [
+       "Page number jump",
+       "Haan",
+       "Nahi (sirf next / prev)"
+      ],
+      [
+       "Naya data aaye to",
+       "Rows repeat / miss ho sakti hain",
+       "Stable"
+      ],
+      [
+       "Kab",
+       "Admin tables, chhota data",
+       "Infinite scroll, exports, bada data"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Pageable + Specification",
+     "x": "@GetMapping(\"/api/leads\")\npublic PageResponse<LeadDto> search(LeadFilter filter,\n        @PageableDefault(size = 20, sort = \"createdAt\", direction = Sort.Direction.DESC) Pageable pageable) {\n    if (pageable.getPageSize() > 100) pageable = PageRequest.of(pageable.getPageNumber(), 100, pageable.getSort());  // max cap\n    return PageResponse.from(leadService.search(filter, pageable));\n}\n\npublic Page<LeadDto> search(LeadFilter f, Pageable p) {\n    Specification<Lead> spec = Specification.where(LeadSpecs.tenant(TenantContext.get()))\n            .and(f.status() == null ? null : LeadSpecs.status(f.status()))\n            .and(f.city() == null ? null : LeadSpecs.city(f.city()))\n            .and(f.from() == null ? null : LeadSpecs.createdAfter(f.from()))\n            .and(f.q() == null ? null : LeadSpecs.nameLike(f.q()));\n    return leadRepo.findAll(spec, p).map(LeadDto::from);\n}\n\npublic final class LeadSpecs {\n    public static Specification<Lead> status(LeadStatus s) { return (root, q, cb) -> cb.equal(root.get(\"status\"), s); }\n    public static Specification<Lead> nameLike(String text) {\n        return (root, q, cb) -> cb.like(cb.lower(root.get(\"name\")), \"%\" + text.toLowerCase() + \"%\");\n    }\n    // ...\n}",
+     "id": "p18-s5-c6"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Pageable + Specification se dynamic filters, page size cap, sort whitelist, composite indexes; deep pages / exports ke liye keyset pagination aur count avoid karne ke liye Slice.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Cashfree Payment Gateway integration: poora flow batao",
+     "tag": "VERY HIGH",
+     "id": "p18-s5-m8"
+    },
+    {
+     "t": "p",
+     "x": "Use case: CRM se retailers / channel partners ko \u0002payout (disbursal)\u0002: incentives, rewards seedha bank / UPI mein. (Aapne payouts kiya ya payment collection, jo sach ho woh bolo; principles same hain.)"
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 518\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"460\" y=\"20\" class=\"h\" text-anchor=\"middle\">Payout flow: Cashfree integration (idempotent + webhook + reconciliation)</text><line x1=\"85\" y1=\"84\" x2=\"85\" y2=\"508\" class=\"ln life\"/><rect x=\"5\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx acc\"/><text x=\"85\" y=\"63\" class=\"t\" text-anchor=\"middle\">CRM / Admin</text><line x1=\"335\" y1=\"84\" x2=\"335\" y2=\"508\" class=\"ln life\"/><rect x=\"255\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"335\" y=\"54.5\" class=\"t\" text-anchor=\"middle\">Payout Service</text><text x=\"335\" y=\"71.5\" class=\"s\" text-anchor=\"middle\">(hamara)</text><line x1=\"585\" y1=\"84\" x2=\"585\" y2=\"508\" class=\"ln life\"/><rect x=\"505\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"585\" y=\"54.5\" class=\"t\" text-anchor=\"middle\">Cashfree</text><text x=\"585\" y=\"71.5\" class=\"s\" text-anchor=\"middle\">Payouts API</text><line x1=\"835\" y1=\"84\" x2=\"835\" y2=\"508\" class=\"ln life\"/><rect x=\"755\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"835\" y=\"54.5\" class=\"t\" text-anchor=\"middle\">DB</text><text x=\"835\" y=\"71.5\" class=\"s\" text-anchor=\"middle\">payouts table</text><path d=\"M85 118 L335 118\" class=\"ln \"/><polygon points=\"335,118 326,122.5 326,113.5\" class=\"ah \"/><text x=\"210\" y=\"111\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">1</tspan>  Disburse ₹5000 to retailer</text><path d=\"M335 156 L835 156\" class=\"ln \"/><polygon points=\"835,156 826,160.5 826,151.5\" class=\"ah \"/><text x=\"585\" y=\"149\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">2</tspan>  save: INITIATED, transferId (unique)</text><path d=\"M335 194 L585 194\" class=\"ln \"/><polygon points=\"585,194 576,198.5 576,189.5\" class=\"ah \"/><text x=\"460\" y=\"187\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">3</tspan>  POST transfer (transferId = idempotency key)</text><path d=\"M585 232 L335 232\" class=\"ln good\" stroke-dasharray=\"6 4\"/><polygon points=\"335,232 344,227.5 344,236.5\" class=\"ah good\"/><text x=\"460\" y=\"225\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">4</tspan>  PENDING / RECEIVED</text><path d=\"M335 270 L835 270\" class=\"ln \"/><polygon points=\"835,270 826,274.5 826,265.5\" class=\"ah \"/><text x=\"585\" y=\"263\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">5</tspan>  status = PENDING</text><path d=\"M585 308 L335 308\" class=\"ln \"/><polygon points=\"335,308 344,303.5 344,312.5\" class=\"ah \"/><text x=\"460\" y=\"301\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">6</tspan>  webhook: TRANSFER_SUCCESS</text><path d=\"M335 340 L369 340 L369 356 L339 356\" class=\"ln \"/><polygon points=\"339,356 348,351.5 348,360.5\" class=\"ah \"/><text x=\"379\" y=\"352\" class=\"s\" text-anchor=\"start\"><tspan class=\"h\">7</tspan>  signature verify (HMAC) + duplicate check</text><path d=\"M335 386 L835 386\" class=\"ln \"/><polygon points=\"835,386 826,390.5 826,381.5\" class=\"ah \"/><text x=\"585\" y=\"379\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">8</tspan>  status = SUCCESS (sirf aage, peeche nahi)</text><rect x=\"265\" y=\"408\" width=\"390\" height=\"29\" rx=\"6\" class=\"bx bad\"/><text x=\"460\" y=\"426.5\" class=\"s\" text-anchor=\"middle\">Timeout / 5xx → SAME transferId se retry (no duplicate)</text><rect x=\"265\" y=\"455\" width=\"640\" height=\"29\" rx=\"6\" class=\"bx dash\"/><text x=\"585\" y=\"473.5\" class=\"s\" text-anchor=\"middle\">Reconciliation job (har 15 min): PENDING &gt; 30 min → status API → DB update + report</text></svg>",
+     "cap": "Payment integration ke 4 pillar: idempotency, webhook signature, status state machine, reconciliation"
+    },
+    {
+     "t": "label",
+     "x": "Kaise"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "\u0002Beneficiary\u0002 add / validate (bank account + IFSC ya UPI): bank account verification API se pehle hi galat details pakdo (failures ka bada source).",
+      "Hamari DB mein payout record \u0002pehle\u0002 save: \u0001INITIATED\u0001 + ek unique \u0001transferId\u0001 (UUID / business id). Yahi \u0002idempotency key\u0002 hai.",
+      "Cashfree API call (auth token / client id + secret, sab Secrets Manager se). Response \u0001PENDING\u0001 / \u0001RECEIVED\u0001.",
+      "Final status \u0002webhook\u0002 se aata hai: pehle \u0002signature verify\u0002 (HMAC-SHA256, client secret se; exact headers / format Cashfree docs ke version ke hisaab se), phir duplicate check, phir status update.",
+      "\u0002State machine:\u0002 INITIATED → PENDING → SUCCESS / FAILED / REVERSED. Status sirf aage badhe (late webhook SUCCESS ko PENDING na bana de).",
+      "\u0002Reconciliation job:\u0002 jo PENDING 30 min se zyada hain unka status API se poochho; din ke end mein Cashfree report se match karke mismatch alert."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Payout service + webhook (signature verify)",
+     "x": "@Transactional\npublic Payout disburse(DisburseRequest req) {\n    Payout p = payoutRepo.save(Payout.initiated(req, \"TR_\" + UUID.randomUUID()));     // pehle DB\n    try {\n        CashfreeTransferResponse res = cashfreeClient.requestTransfer(p.getTransferId(), req.beneId(), req.amount());\n        p.markPending(res.referenceId());\n    } catch (TransientApiException e) {                  // timeout / 5xx: status pata nahi\n        p.markPending(null);                             // reconciliation pata karega, dobara NAYA transfer nahi\n    } catch (ClientApiException e) {                     // 4xx: galat bene / insufficient balance\n        p.markFailed(e.getMessage());\n    }\n    return p;\n}\n\n@PostMapping(\"/webhooks/cashfree/payout\")\npublic ResponseEntity<Void> webhook(@RequestBody String rawBody,\n                                    @RequestHeader(\"x-webhook-signature\") String signature,\n                                    @RequestHeader(\"x-webhook-timestamp\") String timestamp) {\n    if (!signatureVerifier.isValid(timestamp + rawBody, signature)) return ResponseEntity.status(401).build();\n    CashfreeEvent evt = mapper.readValue(rawBody, CashfreeEvent.class);\n    payoutService.applyStatus(evt.transferId(), evt.status(), evt.eventId());   // idempotent + forward-only\n    return ResponseEntity.ok().build();                                          // jaldi 200, heavy kaam async\n}\n\nboolean isValid(String data, String signature) throws Exception {\n    Mac mac = Mac.getInstance(\"HmacSHA256\");\n    mac.init(new SecretKeySpec(clientSecret.getBytes(UTF_8), \"HmacSHA256\"));\n    String expected = Base64.getEncoder().encodeToString(mac.doFinal(data.getBytes(UTF_8)));\n    return MessageDigest.isEqual(expected.getBytes(UTF_8), signature.getBytes(UTF_8));   // constant-time\n}",
+     "id": "p18-s5-c13"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Timeout aaya to \u0002naye\u0002 transferId se dobara bhej diya: paisa do baar chala gaya. Hamesha same transferId / pehle status check.",
+      "Webhook ko bina signature verify kiye maan liya: koi bhi fake SUCCESS bhej dega.",
+      "Amount \u0001double\u0001 mein: hamesha \u0001BigDecimal\u0001 (ya paise mein \u0001long\u0001)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Pehle DB mein INITIATED with unique transferId (idempotency key), phir Cashfree call; final status signed webhook se, forward-only state machine, aur PENDING ke liye reconciliation job; timeout pe kabhi naya transfer nahi.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ \"15% transaction failures kam kiye\": kaise? (yeh pakka poochenge)",
+     "tag": "VERY HIGH",
+     "id": "p18-s5-m16"
+    },
+    {
+     "t": "p",
+     "x": "Number bolne se pehle \u0002baseline aur measurement\u0002 taiyaar rakho: \"pehle 100 mein se X fail hote the, monitoring / reconciliation report se, baad mein Y\". Phir \u0002kya badla\u0002 (jo aapne kiya ho, unme se chuno):"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Pre-validation:\u0002 bene bank account / IFSC / UPI verification API se pehle hi galat details reject (sabse bade failures yahi hote hain).",
+      "\u0002Transient failures pe retry\u0002 with backoff (timeout, 5xx, bank downtime) same transferId ke saath; pehle yeh seedha FAILED ho jaate the.",
+      "\u0002Duplicate / stuck transfers\u0002 khatam: idempotency + status polling, jo pehle manual fail mark hote the.",
+      "\u0002Balance check\u0002 pehle (insufficient balance failures), batch ko chhote chunks mein bheja (rate limit errors).",
+      "\u0002Automated reconciliation:\u0002 mismatch pe auto-retry / alert, manual effort kam."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Failures ka analysis kiya: zyaadatar galat bank details aur transient errors the; pre-validation, idempotent retries with backoff aur status reconciliation lagaya, jisse failure rate lagbhag 15% kam hua, reconciliation report se measure kiya.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ External API failures ke liye retry aur fallback kaise implement kiye?",
+     "tag": "VERY HIGH",
+     "id": "p18-s5-m20"
+    },
+    {
+     "t": "p",
+     "x": "Teen cheezein saath: \u0002timeout\u0002 (ruko mat), \u0002retry\u0002 (thodi der baad dobara, sirf transient errors pe), \u0002circuit breaker\u0002 (baar-baar fail ho raha hai to call hi band, turant fallback). Spring mein \u0002Resilience4j\u0002 (Spring Retry bhi option)."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"30\" y=\"60\" width=\"220\" height=\"90\" rx=\"10\" class=\"bx good\"/><text x=\"140\" y=\"92\" class=\"t\" text-anchor=\"middle\">CLOSED</text><text x=\"140\" y=\"109\" class=\"s\" text-anchor=\"middle\">calls jaati hain</text><text x=\"140\" y=\"126\" class=\"s\" text-anchor=\"middle\">failures count hote hain</text><rect x=\"350\" y=\"60\" width=\"220\" height=\"90\" rx=\"10\" class=\"bx bad\"/><text x=\"460\" y=\"92\" class=\"t\" text-anchor=\"middle\">OPEN</text><text x=\"460\" y=\"109\" class=\"s\" text-anchor=\"middle\">call jaati hi nahi</text><text x=\"460\" y=\"126\" class=\"s\" text-anchor=\"middle\">turant fallback</text><rect x=\"670\" y=\"60\" width=\"220\" height=\"90\" rx=\"10\" class=\"bx acc\"/><text x=\"780\" y=\"92\" class=\"t\" text-anchor=\"middle\">HALF_OPEN</text><text x=\"780\" y=\"109\" class=\"s\" text-anchor=\"middle\">kuch test calls</text><text x=\"780\" y=\"126\" class=\"s\" text-anchor=\"middle\">jaane do</text><path d=\"M250 90 L350 90\" class=\"ln bad\"/><polygon points=\"350,90 341,94.5 341,85.5\" class=\"ah bad\"/><text x=\"300\" y=\"62\" class=\"bd\" text-anchor=\"middle\">failure rate</text><text x=\"300\" y=\"77\" class=\"bd\" text-anchor=\"middle\">&gt; 50%</text><path d=\"M570 90 L670 90\" class=\"ln \"/><polygon points=\"670,90 661,94.5 661,85.5\" class=\"ah \"/><text x=\"620\" y=\"62\" class=\"s\" text-anchor=\"middle\">wait</text><text x=\"620\" y=\"77\" class=\"s\" text-anchor=\"middle\">30 sec</text><path d=\"M670 125 L570 125\" class=\"ln bad\"/><polygon points=\"570,125 579,120.5 579,129.5\" class=\"ah bad\"/><text x=\"620\" y=\"142\" class=\"bd\" text-anchor=\"middle\">fail →</text><text x=\"620\" y=\"157\" class=\"bd\" text-anchor=\"middle\">wapas OPEN</text><path d=\"M780 150 L780 195 L140 195 L140 150\" class=\"ln good\"/><polygon points=\"140,150 144.5,159 135.5,159\" class=\"ah good\"/><text x=\"460\" y=\"188\" class=\"gd\" text-anchor=\"middle\">test calls pass → CLOSED</text></svg>",
+     "cap": "Circuit breaker (Resilience4j): bimaar service ko baar-baar call karke aur bimaar mat karo"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Retry sirf idempotent calls pe\u0002 (GET, ya idempotency key wala POST). Payment create pe andha retry = double payment.",
+      "\u0002Jitter\u0002 (random delay) taaki sab clients ek saath retry na karein (thundering herd).",
+      "Order: Retry ke andar CircuitBreaker ya bahar? Resilience4j default: \u0001Retry(CircuitBreaker(call))\u0001. Interview mein bolo ki open circuit pe retry bekaar hai."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Resilience4j retry + circuit breaker",
+     "x": "# application.yml\nresilience4j:\n  retry:\n    instances:\n      cashfree:\n        max-attempts: 3\n        wait-duration: 500ms\n        enable-exponential-backoff: true          # 500ms, 1s, 2s\n        exponential-backoff-multiplier: 2\n        retry-exceptions: [java.io.IOException, java.util.concurrent.TimeoutException,\n                           org.springframework.web.reactive.function.client.WebClientResponseException$ServiceUnavailable]\n        ignore-exceptions: [com.shop.payout.ClientApiException]     # 4xx pe retry nahi\n  circuitbreaker:\n    instances:\n      cashfree:\n        sliding-window-size: 20\n        failure-rate-threshold: 50\n        wait-duration-in-open-state: 30s\n        permitted-number-of-calls-in-half-open-state: 3\n\n// code\n@Retry(name = \"cashfree\")\n@CircuitBreaker(name = \"cashfree\", fallbackMethod = \"statusFallback\")\npublic TransferStatus getStatus(String transferId) { return cashfreeClient.status(transferId); }\n\nprivate TransferStatus statusFallback(String transferId, Throwable t) {\n    log.warn(\"Cashfree down, status unknown for {}: {}\", transferId, t.toString());\n    return TransferStatus.PENDING;                 // reconciliation baad mein pata karega\n}",
+     "id": "p18-s5-c24"
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Retry with exponential backoff + circuit breaker + fallback",
+     "x": "class FlakyApi {                                     // pehli 2 call fail, phir theek; phir lamba outage\n    int calls = 0;\n    String call(String id) {\n        calls++;\n        if (calls <= 2 || (calls >= 6 && calls <= 30)) throw new RuntimeException(\"503 Service Unavailable\");\n        return \"SUCCESS(\" + id + \")\";\n    }\n}\n\nclass CircuitBreaker {\n    String state = \"CLOSED\"; int failures = 0; long openedAt = 0;\n    static final int THRESHOLD = 3; static final long WAIT = 30;\n    boolean allow(long now) {\n        if (state.equals(\"OPEN\") && now - openedAt >= WAIT) state = \"HALF_OPEN\";\n        return !state.equals(\"OPEN\");\n    }\n    void success() { state = \"CLOSED\"; failures = 0; }\n    void failure(long now) { if (state.equals(\"HALF_OPEN\") || ++failures >= THRESHOLD) { state = \"OPEN\"; openedAt = now; failures = 0; } }\n}\n\nstatic String withRetry(FlakyApi api, CircuitBreaker cb, String id, long now) {\n    long delay = 500;\n    for (int attempt = 1; attempt <= 3; attempt++) {\n        if (!cb.allow(now)) return \"fallback: PENDING (circuit OPEN, call hi nahi gayi)\";\n        try {\n            String r = api.call(id);\n            cb.success();\n            return r + \" on attempt \" + attempt;\n        } catch (RuntimeException e) {\n            cb.failure(now);\n            System.out.println(\"   attempt \" + attempt + \" failed: \" + e.getMessage() + (attempt < 3 ? \", wait \" + delay + \"ms\" : \"\") + \"  [cb=\" + cb.state + \"]\");\n            delay *= 2;                                        // exponential backoff\n        }\n    }\n    return \"fallback: PENDING (retries khatam)\";\n}\n\nFlakyApi api = new FlakyApi();\nCircuitBreaker cb = new CircuitBreaker();\nlong[] times = {0, 1, 2, 3, 4, 5, 40};\nfor (int i = 0; i < times.length; i++)\n    System.out.println(\"t=\" + times[i] + \"s TR\" + i + \" -> \" + withRetry(api, cb, \"TR\" + i, times[i]));\nSystem.out.println(\"API ko total calls gayi: \" + api.calls);",
+     "id": "p18-s5-c25",
+     "expected": "   attempt 1 failed: 503 Service Unavailable, wait 500ms  [cb=CLOSED]\n   attempt 2 failed: 503 Service Unavailable, wait 1000ms  [cb=CLOSED]\nt=0s TR0 -> SUCCESS(TR0) on attempt 3\nt=1s TR1 -> SUCCESS(TR1) on attempt 1\nt=2s TR2 -> SUCCESS(TR2) on attempt 1\n   attempt 1 failed: 503 Service Unavailable, wait 500ms  [cb=CLOSED]\n   attempt 2 failed: 503 Service Unavailable, wait 1000ms  [cb=CLOSED]\n   attempt 3 failed: 503 Service Unavailable  [cb=OPEN]\nt=3s TR3 -> fallback: PENDING (retries khatam)\nt=4s TR4 -> fallback: PENDING (circuit OPEN, call hi nahi gayi)\nt=5s TR5 -> fallback: PENDING (circuit OPEN, call hi nahi gayi)\n   attempt 1 failed: 503 Service Unavailable, wait 500ms  [cb=OPEN]\nt=40s TR6 -> fallback: PENDING (circuit OPEN, call hi nahi gayi)\nAPI ko total calls gayi: 9"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Har external call pe timeout, transient errors pe exponential backoff + jitter wala retry (sirf idempotent), Resilience4j circuit breaker aur fallback (cache / PENDING + reconciliation).\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ RestTemplate vs WebClient: kab kya? Aapne dono kyun use kiye?",
+     "tag": "VERY HIGH",
+     "id": "p18-s5-m27"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "RestTemplate",
+       "WebClient",
+       "RestClient (Spring 6.1+)"
+      ],
+      [
+       "Style",
+       "Blocking, synchronous",
+       "Non-blocking, reactive (Mono/Flux)",
+       "Blocking, fluent API"
+      ],
+      [
+       "Thread",
+       "Ek request = ek thread wait",
+       "Kam threads mein bahut calls",
+       "Ek thread wait"
+      ],
+      [
+       "Status",
+       "Maintenance mode (naye features nahi)",
+       "Active",
+       "Naya recommended sync client"
+      ],
+      [
+       "Kab",
+       "Purana code, simple sync calls",
+       "Parallel calls, streaming, high concurrency",
+       "Naye sync code mein"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "WebClient with timeouts + error mapping",
+     "x": "@Bean\nWebClient cashfreeWebClient(WebClient.Builder builder) {\n    HttpClient http = HttpClient.create()\n            .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, 3000)\n            .responseTimeout(Duration.ofSeconds(5));                  // timeout ZAROORI\n    return builder.baseUrl(\"https://payout-api.cashfree.com\")\n            .clientConnector(new ReactorClientHttpConnector(http))\n            .defaultHeader(\"Content-Type\", \"application/json\")\n            .build();\n}\n\npublic TransferStatus status(String transferId) {\n    return webClient.get().uri(\"/payout/transfers/{id}\", transferId)\n            .headers(h -> h.setBearerAuth(tokenProvider.token()))\n            .retrieve()\n            .onStatus(HttpStatusCode::is4xxClientError, r -> r.bodyToMono(String.class).map(ClientApiException::new))\n            .onStatus(HttpStatusCode::is5xxServerError, r -> Mono.error(new TransientApiException()))\n            .bodyToMono(TransferStatus.class)\n            .block();                                                 // MVC app mein sync chahiye to\n}\n\n// Parallel calls: WebClient ka asli fayda\nMono<Profile> p = client.get().uri(\"/profile/{id}\", id).retrieve().bodyToMono(Profile.class);\nMono<List<Order>> o = client.get().uri(\"/orders?user={id}\", id).retrieve().bodyToFlux(Order.class).collectList();\nDashboard d = Mono.zip(p, o, Dashboard::new).block();              // dono ek saath",
+     "id": "p18-s5-c29"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "RestTemplate \u0001new RestTemplate()\u0001 bina timeout ke: default infinite timeout, ek slow API saare threads atka degi.",
+      "Reactive (WebFlux) app mein \u0001.block()\u0001: event loop block."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"RestTemplate blocking aur maintenance mode mein; WebClient non-blocking, parallel calls aur timeouts ke liye; naye sync code mein RestClient; har client pe connect + read timeout.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Global exception handling: @ControllerAdvice kaise design kiya?",
+     "tag": "VERY HIGH",
+     "id": "p18-s5-m32"
+    },
+    {
+     "t": "p",
+     "x": "Har controller mein try-catch ki jagah ek jagah se \u0002consistent error response\u0002. Custom exceptions (business meaning) → HTTP status mapping. Spring 6 mein standard format \u0002ProblemDetail (RFC 7807)\u0002."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0001@ControllerAdvice\u0001 (views) vs \u0001@RestControllerAdvice\u0001 (= ControllerAdvice + ResponseBody, JSON).",
+      "Filter mein aayi exceptions (security, JWT) advice tak nahi pahunchti: unke liye EntryPoint / AccessDeniedHandler (Part 17).",
+      "Client ko stack trace / SQL error kabhi nahi; \u0001traceId\u0001 do taaki logs mein dhoondh sako."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "GlobalExceptionHandler (ProblemDetail)",
+     "x": "@RestControllerAdvice\npublic class GlobalExceptionHandler {\n\n    @ExceptionHandler(ResourceNotFoundException.class)\n    public ProblemDetail notFound(ResourceNotFoundException ex) {\n        return problem(HttpStatus.NOT_FOUND, \"NOT_FOUND\", ex.getMessage());\n    }\n\n    @ExceptionHandler(MethodArgumentNotValidException.class)                  // @Valid fail\n    public ProblemDetail validation(MethodArgumentNotValidException ex) {\n        ProblemDetail pd = problem(HttpStatus.BAD_REQUEST, \"VALIDATION_FAILED\", \"Invalid request\");\n        pd.setProperty(\"errors\", ex.getBindingResult().getFieldErrors().stream()\n                .collect(Collectors.toMap(FieldError::getField, f -> String.valueOf(f.getDefaultMessage()), (a, b) -> a)));\n        return pd;\n    }\n\n    @ExceptionHandler(BusinessException.class)                                // e.g. insufficient balance\n    public ProblemDetail business(BusinessException ex) { return problem(HttpStatus.UNPROCESSABLE_ENTITY, ex.getCode(), ex.getMessage()); }\n\n    @ExceptionHandler(AccessDeniedException.class)                            // 500 na bane!\n    public ProblemDetail denied(AccessDeniedException ex) { return problem(HttpStatus.FORBIDDEN, \"FORBIDDEN\", \"Access denied\"); }\n\n    @ExceptionHandler(Exception.class)\n    public ProblemDetail unknown(Exception ex) {\n        String traceId = MDC.get(\"traceId\");\n        log.error(\"Unhandled error traceId={}\", traceId, ex);                  // stack trace sirf log mein\n        return problem(HttpStatus.INTERNAL_SERVER_ERROR, \"INTERNAL_ERROR\", \"Something went wrong. traceId=\" + traceId);\n    }\n\n    private ProblemDetail problem(HttpStatus s, String code, String msg) {\n        ProblemDetail pd = ProblemDetail.forStatusAndDetail(s, msg);\n        pd.setProperty(\"code\", code);\n        pd.setProperty(\"timestamp\", Instant.now());\n        return pd;\n    }\n}",
+     "id": "p18-s5-c35"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"RestControllerAdvice mein custom exceptions ko status + error code pe map kiya, ProblemDetail format, validation errors field-wise, unknown pe traceId ke saath generic 500, stack trace sirf logs mein.\""
+    },
+    {
+     "t": "method",
+     "name": "Firebase push / in-app notifications kaise banaye?",
+     "tag": "RESUME",
+     "id": "p18-s5-m37"
+    },
+    {
+     "t": "label",
+     "x": "Kaise"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Mobile app login pe apna \u0002FCM device token\u0002 backend ko bhejta hai → \u0001device_tokens(user_id, token, platform, updated_at)\u0001 table.",
+      "Event aaya (lead assigned, payout success) → notification service \u0002async\u0002 (queue / \u0001@Async\u0001) FCM ko bhejti hai: Firebase Admin SDK, service account JSON (Secrets Manager mein).",
+      "Ek saath bahut users: \u0001sendEachForMulticast\u0001 (500 tokens tak per call) / \u0002topics\u0002 (\u0001tenant_acme\u0001).",
+      "Response mein invalid / unregistered token aaye to DB se hata do.",
+      "\u0002In-app:\u0002 notifications table (title, body, read flag) + \u0001GET /notifications\u0001 + unread count; push sirf alert, data DB mein."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "FCM send",
+     "x": "Message msg = Message.builder()\n        .setToken(deviceToken)\n        .setNotification(Notification.builder().setTitle(\"Payout successful\").setBody(\"₹5,000 credited\").build())\n        .putData(\"type\", \"PAYOUT\").putData(\"payoutId\", payoutId)            // app click pe screen khole\n        .build();\ntry {\n    FirebaseMessaging.getInstance().send(msg);\n} catch (FirebaseMessagingException e) {\n    if (e.getMessagingErrorCode() == MessagingErrorCode.UNREGISTERED) deviceTokenRepo.deleteByToken(deviceToken);\n}",
+     "id": "p18-s5-c40"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Device tokens DB mein, events pe async FCM Admin SDK se push, bulk ke liye multicast / topics, invalid tokens cleanup, aur in-app ke liye notifications table.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ \"PostgreSQL query tuning se 30% performance improve\": kya kiya?",
+     "tag": "VERY HIGH",
+     "id": "p18-s5-m42"
+    },
+    {
+     "t": "p",
+     "x": "Pehle \u0002measure\u0002, phir fix, phir dobara measure. Steps (jo aapne kiye wahi bolo, example ke saath):"
+    },
+    {
+     "t": "label",
+     "x": "Kaise"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "\u0002Slow queries dhoondhi:\u0002 \u0001pg_stat_statements\u0001 (sabse zyada total time), slow query log (\u0001log_min_duration_statement\u0001), APM / Actuator metrics se slow endpoints.",
+      "\u0002\u0001EXPLAIN (ANALYZE, BUFFERS)\u0001:\u0002 Seq Scan bade table pe? Galat join? Rows estimate galat?",
+      "\u0002Indexes:\u0002 filter / join / sort columns pe, composite index sahi order mein (\u0001(tenant_id, status, created_at)\u0001), partial index (\u0001WHERE active\u0001), \u0001LIKE 'abc%'\u0001 ke liye btree, \u0001%abc%\u0001 ke liye \u0001pg_trgm\u0001 GIN.",
+      "\u0002N+1 fix:\u0002 \u0001JOIN FETCH\u0001 / \u0001@EntityGraph\u0001 / batch size; 1 + N queries → 1-2.",
+      "\u0002Sirf zaroori columns\u0002 (DTO projection), \u0001SELECT *\u0001 nahi; bade OFFSET ki jagah keyset.",
+      "\u0002API side:\u0002 pagination, response caching (Redis) for master data, bulk insert (\u0001saveAll\u0001 + \u0001hibernate.jdbc.batch_size\u0001), HikariCP pool size tune.",
+      "\u0002Result measure:\u0002 p95 latency pehle vs baad (e.g. 800ms → 550ms ≈ 30%)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "EXPLAIN ANALYZE + composite index",
+     "x": "EXPLAIN (ANALYZE, BUFFERS)\nSELECT id, name, status FROM leads\nWHERE tenant_id = 42 AND status = 'OPEN'\nORDER BY created_at DESC LIMIT 20;\n-- Pehle: Seq Scan on leads (rows=2,000,000) ... Execution Time: 850 ms\n\nCREATE INDEX CONCURRENTLY idx_leads_tenant_status_created\n    ON leads (tenant_id, status, created_at DESC);                    -- production pe lock ke bina\n-- Baad: Index Scan using idx_leads_tenant_status_created ... Execution Time: 3 ms",
+     "id": "p18-s5-c46"
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Har column pe index: writes slow aur disk zyada. Sirf query pattern ke hisaab se.",
+      "Production pe \u0001CREATE INDEX\u0001 bina \u0001CONCURRENTLY\u0001: table lock."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"pg_stat_statements aur EXPLAIN ANALYZE se slow queries pakdi, composite / partial indexes, N+1 fix, projections aur keyset pagination; p95 latency lagbhag 30% kam, metrics se measure.\""
+    },
+    {
+     "t": "method",
+     "name": "Projects (Somany Rishtey, Signify Star Program, PGHL) ke baare mein kya bolein?",
+     "tag": "RESUME",
+     "id": "p18-s5-m49"
+    },
+    {
+     "t": "p",
+     "x": "Yeh naam interviewer ko kuch nahi batate, to har project ka \u0002ek line ka business context\u0002 taiyaar rakho: \"[Brand] ka channel loyalty / CRM program jisme retailers / electricians / dealers points kamaate the aur rewards / payouts milte the\" (apne asli details)."
+    },
+    {
+     "t": "p",
+     "x": "Phir \u0002aapka hissa\u0002: kaunse modules (registration, KYC, points ledger, redemption, payouts, notifications, reports), kaunsi APIs, kya challenge (bulk upload, month-end load, duplicate claims), aur result (\"10% ahead of schedule\": kaise? reusable modules, clear API contracts, early testing)."
+    },
+    {
+     "t": "p",
+     "x": "\u0002Common sawaal:\u0002 \"Points ledger kaise design kiya?\" → append-only ledger table (credit / debit entries), balance = sum ya maintained balance with optimistic locking; double redemption se bachne ke liye unique constraint / idempotency key."
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"[Project] ek channel loyalty program tha; maine X, Y modules ki APIs banayi, challenge Z tha jise maine aise solve kiya, aur reusable modules se delivery time se pehle hui.\""
+    }
+   ]
+  },
+  {
+   "title": "AWS + Spring Boot: SDK, credentials, Secrets Manager, RDS, KMS",
+   "id": "p18-s6",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Resume mein \u0002AWS (KMS)\u0002 likha hai, to interviewer AWS ke baaki basics bhi poochega: \u0002SDK kaise integrate kiya? Credentials kahan se aate hain? DB password kahan rakha? RDS se kaise connect? KMS ka encryption kaise kaam karta hai?\u0002 Pehle badi tasveer:"
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 470\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"30\" width=\"150\" height=\"56\" rx=\"10\" class=\"bx acc\"/><text x=\"95\" y=\"53.5\" class=\"t\" text-anchor=\"middle\">GitHub</text><text x=\"95\" y=\"70.5\" class=\"s\" text-anchor=\"middle\">push to main</text><path d=\"M170 58 L210 58\" class=\"ln \"/><polygon points=\"210,58 201,62.5 201,53.5\" class=\"ah \"/><rect x=\"210\" y=\"30\" width=\"180\" height=\"56\" rx=\"10\" class=\"bx \"/><text x=\"300\" y=\"53.5\" class=\"t\" text-anchor=\"middle\">GitHub Actions</text><text x=\"300\" y=\"70.5\" class=\"s\" text-anchor=\"middle\">test → build → docker</text><path d=\"M390 58 L430 58\" class=\"ln \"/><polygon points=\"430,58 421,62.5 421,53.5\" class=\"ah \"/><text x=\"410\" y=\"51\" class=\"s\" text-anchor=\"middle\">push</text><rect x=\"430\" y=\"30\" width=\"160\" height=\"56\" rx=\"10\" class=\"bx teal\"/><text x=\"510\" y=\"53.5\" class=\"t\" text-anchor=\"middle\">Amazon ECR</text><text x=\"510\" y=\"70.5\" class=\"s\" text-anchor=\"middle\">docker image</text><rect x=\"20\" y=\"110\" width=\"170\" height=\"50\" rx=\"10\" class=\"bx good\"/><text x=\"105\" y=\"130.5\" class=\"t\" text-anchor=\"middle\">IAM role (OIDC)</text><text x=\"105\" y=\"147.5\" class=\"s\" text-anchor=\"middle\">access keys nahi</text><path d=\"M260 86 L150 110\" class=\"ln \" stroke-dasharray=\"6 4\"/><polygon points=\"150,110 157.8,103.7 159.8,112.5\" class=\"ah \"/><rect x=\"740\" y=\"30\" width=\"160\" height=\"56\" rx=\"10\" class=\"bx acc\"/><text x=\"820\" y=\"62\" class=\"t\" text-anchor=\"middle\">Users / Mobile</text><rect x=\"20\" y=\"190\" width=\"880\" height=\"262\" rx=\"14\" class=\"bx dash\"/><text x=\"40\" y=\"212\" class=\"t\" text-anchor=\"start\">VPC (private network)</text><path d=\"M360 86 L360 175 L470 175 L470 230\" class=\"ln \" stroke-dasharray=\"6 4\"/><polygon points=\"470,230 465.5,221 474.5,221\" class=\"ah \"/><text x=\"380\" y=\"168\" class=\"s\" text-anchor=\"start\">deploy (new task definition)</text><path d=\"M540 86 L540 230\" class=\"ln \"/><polygon points=\"540,230 535.5,221 544.5,221\" class=\"ah \"/><text x=\"550\" y=\"140\" class=\"s\" text-anchor=\"start\">image pull</text><rect x=\"720\" y=\"240\" width=\"160\" height=\"56\" rx=\"10\" class=\"bx \"/><text x=\"800\" y=\"263.5\" class=\"t\" text-anchor=\"middle\">ALB</text><text x=\"800\" y=\"280.5\" class=\"s\" text-anchor=\"middle\">HTTPS :443</text><path d=\"M800 86 L800 240\" class=\"ln \"/><polygon points=\"800,240 795.5,231 804.5,231\" class=\"ah \"/><rect x=\"450\" y=\"230\" width=\"220\" height=\"80\" rx=\"10\" class=\"bx good\"/><text x=\"560\" y=\"257\" class=\"t\" text-anchor=\"middle\">ECS Fargate / EKS</text><text x=\"560\" y=\"274\" class=\"s\" text-anchor=\"middle\">Spring Boot containers</text><text x=\"560\" y=\"291\" class=\"s\" text-anchor=\"middle\">task role (IAM)</text><path d=\"M720 268 L670 268\" class=\"ln \"/><polygon points=\"670,268 679,263.5 679,272.5\" class=\"ah \"/><rect x=\"40\" y=\"360\" width=\"190\" height=\"70\" rx=\"10\" class=\"bx teal\"/><text x=\"135\" y=\"382\" class=\"t\" text-anchor=\"middle\">RDS PostgreSQL</text><text x=\"135\" y=\"399\" class=\"s\" text-anchor=\"middle\">private subnet</text><text x=\"135\" y=\"416\" class=\"s\" text-anchor=\"middle\">Multi-AZ</text><rect x=\"260\" y=\"360\" width=\"170\" height=\"70\" rx=\"10\" class=\"bx teal\"/><text x=\"345\" y=\"390.5\" class=\"t\" text-anchor=\"middle\">ElastiCache Redis</text><text x=\"345\" y=\"407.5\" class=\"s\" text-anchor=\"middle\">tokens, cache</text><rect x=\"460\" y=\"360\" width=\"190\" height=\"70\" rx=\"10\" class=\"bx acc\"/><text x=\"555\" y=\"382\" class=\"t\" text-anchor=\"middle\">Secrets Manager</text><text x=\"555\" y=\"399\" class=\"s\" text-anchor=\"middle\">DB password</text><text x=\"555\" y=\"416\" class=\"s\" text-anchor=\"middle\">rotation</text><rect x=\"680\" y=\"360\" width=\"190\" height=\"70\" rx=\"10\" class=\"bx acc\"/><text x=\"775\" y=\"390.5\" class=\"t\" text-anchor=\"middle\">AWS KMS</text><text x=\"775\" y=\"407.5\" class=\"s\" text-anchor=\"middle\">encrypt / sign keys</text><path d=\"M470 310 L135 360\" class=\"ln \"/><polygon points=\"135,360 143.2,354.2 144.6,363.1\" class=\"ah \"/><path d=\"M500 310 L345 360\" class=\"ln \"/><polygon points=\"345,360 352.2,353 354.9,361.5\" class=\"ah \"/><path d=\"M555 310 L555 360\" class=\"ln \"/><polygon points=\"555,360 550.5,351 559.5,351\" class=\"ah \"/><path d=\"M640 310 L775 360\" class=\"ln \"/><polygon points=\"775,360 765,361.1 768.1,352.7\" class=\"ah \"/><path d=\"M650 395 L680 395\" class=\"ln \" stroke-dasharray=\"6 4\"/><polygon points=\"680,395 671,399.5 671,390.5\" class=\"ah \"/></svg>",
+     "cap": "Typical setup: GitHub Actions → ECR → ECS; app RDS, Redis, Secrets Manager aur KMS ko IAM role se use karta hai"
+    },
+    {
+     "t": "remember",
+     "x": "AWS interview ka mantra: \u0002\"Code mein koi secret nahi, koi access key nahi. App ko IAM role milta hai, role ko sirf zaroori permissions (least privilege), password Secrets Manager mein, keys KMS mein, sab kuch private subnet mein, aur har call CloudTrail mein audit.\"\u0002"
+    },
+    {
+     "t": "method",
+     "name": "⭐ Spring Boot mein AWS SDK kaise integrate karte hain?",
+     "tag": "VERY HIGH",
+     "id": "p18-s6-m3"
+    },
+    {
+     "t": "p",
+     "x": "Do raaste: \u0002(1) AWS SDK for Java v2\u0002 seedha (har service ka client: \u0001KmsClient\u0001, \u0001SecretsManagerClient\u0001, \u0001S3Client\u0001), ya \u0002(2) Spring Cloud AWS 3.x\u0002 jo SDK v2 ke upar Spring-style auto-configuration deta hai (Secrets Manager / Parameter Store se properties, S3, SQS listeners)."
+    },
+    {
+     "t": "p",
+     "x": "SDK v2 mein \u0002BOM\u0002 se versions manage karo, sirf zaroori service modules lo, aur client ko \u0002singleton \u0001@Bean\u0001\u0002 banao (thread-safe hai, har call pe naya client mat banao: connection pool barbaad)."
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "pom.xml (AWS SDK v2 BOM)",
+     "x": "<dependencyManagement>\n  <dependencies>\n    <dependency>\n      <groupId>software.amazon.awssdk</groupId>\n      <artifactId>bom</artifactId>\n      <version>${aws.sdk.version}</version>          <!-- 2.x latest -->\n      <type>pom</type><scope>import</scope>\n    </dependency>\n  </dependencies>\n</dependencyManagement>\n\n<dependencies>\n  <dependency><groupId>software.amazon.awssdk</groupId><artifactId>kms</artifactId></dependency>\n  <dependency><groupId>software.amazon.awssdk</groupId><artifactId>secretsmanager</artifactId></dependency>\n  <dependency><groupId>software.amazon.awssdk</groupId><artifactId>s3</artifactId></dependency>\n  <dependency><groupId>software.amazon.awssdk</groupId><artifactId>rds</artifactId></dependency>   <!-- IAM DB auth token -->\n</dependencies>",
+     "id": "p18-s6-c6"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "AwsConfig: clients as beans",
+     "x": "@Configuration\npublic class AwsConfig {\n    @Value(\"${aws.region:ap-south-1}\") private String region;\n\n    @Bean\n    public KmsClient kmsClient() {\n        return KmsClient.builder()\n                .region(Region.of(region))\n                .credentialsProvider(DefaultCredentialsProvider.create())   // local: profile, prod: IAM role\n                .overrideConfiguration(c -> c\n                        .apiCallTimeout(Duration.ofSeconds(5))\n                        .retryStrategy(RetryMode.STANDARD))                 // throttling pe retry\n                .build();\n    }\n\n    @Bean\n    public SecretsManagerClient secretsManagerClient() {\n        return SecretsManagerClient.builder().region(Region.of(region)).build();   // default provider khud\n    }\n}",
+     "id": "p18-s6-c7"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"AWS SDK v2 BOM ke saath sirf zaroori modules, clients singleton beans with region, DefaultCredentialsProvider, timeouts aur retry config; Secrets Manager properties ke liye Spring Cloud AWS.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ SDK ko credentials kahan se milte hain? Access key kahan rakhi?",
+     "tag": "VERY HIGH",
+     "id": "p18-s6-m9"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Jawab: kahin nahi.\u0002 \u0001DefaultCredentialsProvider\u0001 ek \u0002chain\u0002 follow karta hai aur jo pehle mile woh use karta hai. Production mein app \u0002IAM role\u0002 se temporary credentials leta hai (STS, khud rotate hote hain), isliye code / yml / env mein koi key nahi."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"460\" y=\"30\" class=\"h\" text-anchor=\"middle\">DefaultCredentialsProvider: is order mein dhundta hai, jo pehle mile wahi</text><rect x=\"20\" y=\"60\" width=\"135\" height=\"80\" rx=\"10\" class=\"bx \"/><text x=\"87.5\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">1. System props</text><text x=\"87.5\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">aws.accessKeyId</text><rect x=\"169\" y=\"60\" width=\"135\" height=\"80\" rx=\"10\" class=\"bx \"/><text x=\"236.5\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">2. Env vars</text><text x=\"236.5\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">AWS_ACCESS_KEY_ID</text><rect x=\"318\" y=\"60\" width=\"135\" height=\"80\" rx=\"10\" class=\"bx good\"/><text x=\"385.5\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">3. Web identity</text><text x=\"385.5\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">EKS IRSA / OIDC</text><rect x=\"467\" y=\"60\" width=\"135\" height=\"80\" rx=\"10\" class=\"bx acc\"/><text x=\"534.5\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">4. Profile</text><text x=\"534.5\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">~/.aws/credentials</text><rect x=\"616\" y=\"60\" width=\"135\" height=\"80\" rx=\"10\" class=\"bx good\"/><text x=\"683.5\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">5. Container</text><text x=\"683.5\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">ECS task role</text><rect x=\"765\" y=\"60\" width=\"135\" height=\"80\" rx=\"10\" class=\"bx good\"/><text x=\"832.5\" y=\"95.5\" class=\"t\" text-anchor=\"middle\">6. Instance</text><text x=\"832.5\" y=\"112.5\" class=\"s\" text-anchor=\"middle\">EC2 instance role</text><path d=\"M155 100 L169 100\" class=\"ln \"/><polygon points=\"169,100 160,104.5 160,95.5\" class=\"ah \"/><path d=\"M304 100 L318 100\" class=\"ln \"/><polygon points=\"318,100 309,104.5 309,95.5\" class=\"ah \"/><path d=\"M453 100 L467 100\" class=\"ln \"/><polygon points=\"467,100 458,104.5 458,95.5\" class=\"ah \"/><path d=\"M602 100 L616 100\" class=\"ln \"/><polygon points=\"616,100 607,104.5 607,95.5\" class=\"ah \"/><path d=\"M751 100 L765 100\" class=\"ln \"/><polygon points=\"765,100 756,104.5 756,95.5\" class=\"ah \"/><text x=\"460\" y=\"175\" class=\"s\" text-anchor=\"middle\">Local dev: aws configure / SSO (4).  Production: IAM role (3 / 5 / 6).  Access key code ya git mein KABHI nahi.</text></svg>",
+     "cap": "SDK credentials kahan se laata hai: code mein key likhne ki zaroorat hi nahi"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Local dev:\u0002 \u0001aws configure sso\u0001 / \u0001aws configure\u0001 → \u0001~/.aws/credentials\u0001 profile (\u0001AWS_PROFILE=dev\u0001). Ya LocalStack.",
+      "\u0002EC2:\u0002 instance profile (role attach). \u0002ECS / Fargate:\u0002 task role. \u0002EKS:\u0002 IRSA / EKS Pod Identity (service account ↔ role). \u0002Lambda:\u0002 execution role.",
+      "\u0002GitHub Actions:\u0002 OIDC se role assume (section 7), long-lived keys nahi.",
+      "Agar kabhi access key leak ho jaaye: turant deactivate / delete, CloudTrail se dekho kya use hua, rotate."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"DefaultCredentialsProvider chain: local pe profile / SSO, production pe IAM role (ECS task role / instance profile / IRSA) se temporary STS credentials; access keys code mein kabhi nahi.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ AWS Secrets Manager: DB password Spring Boot mein kaise laaye?",
+     "tag": "VERY HIGH",
+     "id": "p18-s6-m14"
+    },
+    {
+     "t": "p",
+     "x": "\u0002Secrets Manager\u0002 secrets (DB password, API keys like Cashfree client secret, JWT keys) ko \u0002KMS se encrypt\u0002 karke rakhta hai, IAM se access control, versioning, aur \u0002automatic rotation\u0002 (RDS ke liye built-in). Har access CloudTrail mein."
+    },
+    {
+     "t": "p",
+     "x": "Spring Boot mein sabse saaf tareeka: \u0002Spring Cloud AWS\u0002 ka \u0001spring.config.import\u0001, startup pe secret ki JSON keys properties ban jaati hain."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 447\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text x=\"460\" y=\"20\" class=\"h\" text-anchor=\"middle\">Startup: Secrets Manager se DB password, phir RDS connect</text><line x1=\"85\" y1=\"84\" x2=\"85\" y2=\"437\" class=\"ln life\"/><rect x=\"5\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx acc\"/><text x=\"85\" y=\"54.5\" class=\"t\" text-anchor=\"middle\">Spring Boot app</text><text x=\"85\" y=\"71.5\" class=\"s\" text-anchor=\"middle\">startup</text><line x1=\"335\" y1=\"84\" x2=\"335\" y2=\"437\" class=\"ln life\"/><rect x=\"255\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"335\" y=\"63\" class=\"t\" text-anchor=\"middle\">Secrets Manager</text><line x1=\"585\" y1=\"84\" x2=\"585\" y2=\"437\" class=\"ln life\"/><rect x=\"505\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"585\" y=\"63\" class=\"t\" text-anchor=\"middle\">AWS KMS</text><line x1=\"835\" y1=\"84\" x2=\"835\" y2=\"437\" class=\"ln life\"/><rect x=\"755\" y=\"34\" width=\"160\" height=\"50\" rx=\"10\" class=\"bx teal\"/><text x=\"835\" y=\"63\" class=\"t\" text-anchor=\"middle\">RDS PostgreSQL</text><path d=\"M85 118 L335 118\" class=\"ln \"/><polygon points=\"335,118 326,122.5 326,113.5\" class=\"ah \"/><text x=\"210\" y=\"111\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">1</tspan>  GetSecretValue(prod/shop/db)</text><text x=\"210\" y=\"134\" class=\"m\" text-anchor=\"middle\">IAM task role ke credentials se</text><path d=\"M335 170 L585 170\" class=\"ln \"/><polygon points=\"585,170 576,174.5 576,165.5\" class=\"ah \"/><text x=\"460\" y=\"163\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">2</tspan>  Decrypt (secret KMS key se encrypted)</text><path d=\"M585 208 L335 208\" class=\"ln good\" stroke-dasharray=\"6 4\"/><polygon points=\"335,208 344,203.5 344,212.5\" class=\"ah good\"/><text x=\"460\" y=\"201\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">3</tspan>  plaintext</text><path d=\"M335 246 L85 246\" class=\"ln good\" stroke-dasharray=\"6 4\"/><polygon points=\"85,246 94,241.5 94,250.5\" class=\"ah good\"/><text x=\"210\" y=\"239\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">4</tspan>  { username, password, host, port }</text><path d=\"M85 278 L119 278 L119 294 L89 294\" class=\"ln \"/><polygon points=\"89,294 98,289.5 98,298.5\" class=\"ah \"/><text x=\"129\" y=\"290\" class=\"s\" text-anchor=\"start\"><tspan class=\"h\">5</tspan>  spring.datasource.* set → HikariCP pool</text><path d=\"M85 324 L835 324\" class=\"ln \"/><polygon points=\"835,324 826,328.5 826,319.5\" class=\"ah \"/><text x=\"460\" y=\"317\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">6</tspan>  JDBC connect (SSL)</text><path d=\"M835 362 L85 362\" class=\"ln good\" stroke-dasharray=\"6 4\"/><polygon points=\"85,362 94,357.5 94,366.5\" class=\"ah good\"/><text x=\"460\" y=\"355\" class=\"s\" text-anchor=\"middle\"><tspan class=\"h\">7</tspan>  connected ✓</text><rect x=\"265\" y=\"384\" width=\"640\" height=\"29\" rx=\"6\" class=\"bx dash\"/><text x=\"585\" y=\"402.5\" class=\"s\" text-anchor=\"middle\">Rotation: Secrets Manager password badalta hai (RDS managed rotation) → naye connections naye secret se</text></svg>",
+     "cap": "Password code / yml / git mein nahi: startup pe Secrets Manager se aata hai"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Rotation ke baad app kaise chalega?\u0002 Purane connections chalte rehte hain; naye connection pe purana password fail → secret dobara padho. \u0002AWS Secrets Manager JDBC driver\u0002 (\u0001aws-secretsmanager-jdbc\u0001) yeh khud karta hai (auth fail pe secret refresh + retry). Ya RDS managed rotation ka \u0002alternating users\u0002 strategy.",
+      "\u0002Secrets Manager vs Parameter Store:\u0002 Parameter Store (SecureString) sasta / free tier, simple config; Secrets Manager mein rotation, cross-account, bade secrets. DB / API credentials → Secrets Manager.",
+      "Har call ka paisa lagta hai → \u0002cache\u0002 karo (AWS ka \u0001aws-secretsmanager-caching-java\u0001 bhi hai)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Spring Cloud AWS: secrets → properties",
+     "x": "<!-- pom.xml -->\n<dependencyManagement><dependencies>\n  <dependency><groupId>io.awspring.cloud</groupId><artifactId>spring-cloud-aws-dependencies</artifactId>\n    <version>${spring-cloud-aws.version}</version><type>pom</type><scope>import</scope></dependency>\n</dependencies></dependencyManagement>\n<dependency><groupId>io.awspring.cloud</groupId><artifactId>spring-cloud-aws-starter-secrets-manager</artifactId></dependency>\n\n# application.yml\nspring:\n  config:\n    import: aws-secretsmanager:prod/shop/db?prefix=db.;prod/shop/cashfree?prefix=cashfree.\n  datasource:\n    url: jdbc:postgresql://${db.host}:${db.port}/${db.dbname}?sslmode=require\n    username: ${db.username}\n    password: ${db.password}\n\n# Secret \"prod/shop/db\" (RDS ka managed secret aisa dikhta hai):\n# { \"username\": \"shop_app\", \"password\": \"...\", \"host\": \"shop.xxxx.ap-south-1.rds.amazonaws.com\",\n#   \"port\": \"5432\", \"dbname\": \"shop\", \"engine\": \"postgres\" }",
+     "id": "p18-s6-c19"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Bina Spring Cloud AWS: SDK se khud padhna (cache ke saath)",
+     "x": "@Service\n@RequiredArgsConstructor\npublic class SecretReader {\n    private final SecretsManagerClient client;\n    private final ObjectMapper mapper;\n    private final Map<String, CachedSecret> cache = new ConcurrentHashMap<>();\n\n    public Map<String, String> get(String secretId) {\n        CachedSecret c = cache.get(secretId);\n        if (c != null && c.fetchedAt().isAfter(Instant.now().minus(Duration.ofMinutes(10)))) return c.values();\n        String json = client.getSecretValue(r -> r.secretId(secretId)).secretString();   // har call pe AWS mat jao\n        Map<String, String> values = mapper.readValue(json, new TypeReference<>() {});\n        cache.put(secretId, new CachedSecret(values, Instant.now()));\n        return values;\n    }\n}",
+     "id": "p18-s6-c20"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Credentials Secrets Manager mein KMS-encrypted; Spring Cloud AWS spring.config.import se startup pe properties, IAM role se access, rotation ke liye Secrets Manager JDBC driver / refresh, aur client-side caching.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ RDS (PostgreSQL) se Spring Boot kaise connect kiya? Security kaise?",
+     "tag": "VERY HIGH",
+     "id": "p18-s6-m22"
+    },
+    {
+     "t": "p",
+     "x": "Connection normal JDBC hi hai (\u0001jdbc:postgresql://<rds-endpoint>:5432/db\u0001). Asli sawaal \u0002security aur reliability\u0002 ka hai:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Network:\u0002 RDS \u0002private subnet\u0002 mein, *publicly accessible = No*. \u0002Security group\u0002 inbound 5432 sirf app ke security group se (IP se nahi). Developer access: bastion / SSM Session Manager port-forward.",
+      "\u0002Credentials:\u0002 Secrets Manager (upar), ya \u0002IAM database authentication\u0002: password ki jagah 15 minute ka token (role ko \u0001rds-db:connect\u0001 permission).",
+      "\u0002Encryption:\u0002 at rest KMS (create ke time on), in transit \u0002SSL\u0002 (\u0001sslmode=require\u0001 / \u0001verify-full\u0001 with RDS CA bundle).",
+      "\u0002Availability:\u0002 \u0002Multi-AZ\u0002 (standby doosre AZ mein, automatic failover, same endpoint), automated backups + point-in-time recovery, snapshots.",
+      "\u0002Scale:\u0002 \u0002read replicas\u0002 (reports / read-heavy APIs ke liye alag datasource), \u0002RDS Proxy\u0002 (connection pooling, Lambda / bahut pods ke liye, failover fast).",
+      "\u0002HikariCP tune:\u0002 \u0001maximum-pool-size\u0001 (pods × pool ≤ RDS max_connections), \u0001connection-timeout\u0001, \u0001max-lifetime\u0001 < RDS / proxy idle timeout.",
+      "\u0002Migrations:\u0002 Flyway / Liquibase, \u0001ddl-auto=validate\u0001 (production mein \u0001update\u0001 kabhi nahi)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "application.yml (RDS + Hikari)",
+     "x": "spring:\n  datasource:\n    url: jdbc:postgresql://${db.host}:5432/shop?sslmode=require\n    hikari:\n      maximum-pool-size: 10          # 10 pods x 10 = 100 < max_connections\n      minimum-idle: 2\n      connection-timeout: 3000\n      max-lifetime: 1500000          # 25 min\n  jpa:\n    hibernate.ddl-auto: validate\n    open-in-view: false\n  flyway:\n    enabled: true",
+     "id": "p18-s6-c25"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "IAM DB authentication (password ki jagah token)",
+     "x": "// role ko permission: \"rds-db:connect\" on arn:aws:rds-db:ap-south-1:123456789012:dbuser:db-ABCDEFG/shop_app\nString token = RdsUtilities.builder().region(Region.AP_SOUTH_1).build()\n        .generateAuthenticationToken(b -> b\n                .hostname(host).port(5432).username(\"shop_app\")\n                .credentialsProvider(DefaultCredentialsProvider.create()));\n// token ko password ki tarah use karo (15 min valid, SSL zaroori); Hikari ke liye custom DataSource\n// jo har naye connection pe naya token de",
+     "id": "p18-s6-c26"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"RDS private subnet mein, SG sirf app SG se, SSL, KMS encryption, credentials Secrets Manager / IAM auth; Multi-AZ failover, read replicas, RDS Proxy; Hikari pool size max_connections ke hisaab se; Flyway migrations.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ AWS KMS: keys kaise kaam karti hain? Envelope encryption kya hai?",
+     "tag": "VERY HIGH",
+     "id": "p18-s6-m28"
+    },
+    {
+     "t": "p",
+     "x": "\u0002KMS key (pehle CMK kehte the):\u0002 KMS ke andar rehne wali master key. Types: \u0002symmetric\u0002 (AES-256: Encrypt / Decrypt / GenerateDataKey), \u0002asymmetric\u0002 (RSA / ECC: Sign / Verify, ya encrypt), HMAC keys. \u0002AWS managed\u0002 (\u0001aws/rds\u0001, automatic) vs \u0002customer managed\u0002 (aap banate ho: key policy, rotation, aliases)."
+    },
+    {
+     "t": "p",
+     "x": "KMS \u0001Encrypt\u0001 direct sirf \u00024 KB\u0002 tak deta hai aur har call network + paisa. Isliye \u0002envelope encryption\u0002: KMS se ek \u0002data key\u0002 maango (\u0001GenerateDataKey\u0001) → plaintext data key se data \u0002locally\u0002 AES-GCM encrypt → plaintext key memory se hatao → DB mein \u0002ciphertext + encrypted data key\u0002 rakho. Decrypt pe sirf chhoti encrypted key KMS ko bhejo."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 320\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"40\" width=\"150\" height=\"60\" rx=\"10\" class=\"bx acc\"/><text x=\"95\" y=\"65.5\" class=\"t\" text-anchor=\"middle\">App</text><text x=\"95\" y=\"82.5\" class=\"s\" text-anchor=\"middle\">data encrypt karna hai</text><path d=\"M170 70 L240 70\" class=\"ln \"/><polygon points=\"240,70 231,74.5 231,65.5\" class=\"ah \"/><rect x=\"240\" y=\"40\" width=\"190\" height=\"60\" rx=\"10\" class=\"bx teal\"/><text x=\"335\" y=\"65.5\" class=\"t\" text-anchor=\"middle\">KMS</text><text x=\"335\" y=\"82.5\" class=\"s\" text-anchor=\"middle\">GenerateDataKey (AES-256)</text><path d=\"M430 60 L500 42\" class=\"ln \"/><polygon points=\"500,42 492.4,48.6 490.2,39.9\" class=\"ah \"/><path d=\"M430 80 L500 102\" class=\"ln \"/><polygon points=\"500,102 490.1,103.6 492.8,95\" class=\"ah \"/><rect x=\"500\" y=\"20\" width=\"190\" height=\"44\" rx=\"10\" class=\"bx good\"/><text x=\"595\" y=\"46\" class=\"t\" text-anchor=\"middle\">plaintext data key</text><rect x=\"500\" y=\"80\" width=\"190\" height=\"44\" rx=\"10\" class=\"bx acc\"/><text x=\"595\" y=\"106\" class=\"t\" text-anchor=\"middle\">encrypted data key</text><path d=\"M690 42 L740 50\" class=\"ln \"/><polygon points=\"740,50 730.4,53 731.8,44.1\" class=\"ah \"/><rect x=\"740\" y=\"20\" width=\"160\" height=\"60\" rx=\"10\" class=\"bx \"/><text x=\"820\" y=\"45.5\" class=\"t\" text-anchor=\"middle\">AES-GCM encrypt</text><text x=\"820\" y=\"62.5\" class=\"s\" text-anchor=\"middle\">data (local, fast)</text><rect x=\"560\" y=\"170\" width=\"340\" height=\"64\" rx=\"10\" class=\"bx good\"/><text x=\"730\" y=\"197.5\" class=\"t\" text-anchor=\"middle\">DB mein save</text><text x=\"730\" y=\"214.5\" class=\"s\" text-anchor=\"middle\">ciphertext + encrypted data key + iv</text><path d=\"M820 80 L820 170\" class=\"ln \"/><polygon points=\"820,170 815.5,161 824.5,161\" class=\"ah \"/><path d=\"M595 124 L595 170\" class=\"ln \"/><polygon points=\"595,170 590.5,161 599.5,161\" class=\"ah \"/><rect x=\"20\" y=\"165\" width=\"420\" height=\"74\" rx=\"10\" class=\"bx \"/><text x=\"230\" y=\"189\" class=\"t\" text-anchor=\"middle\">Decrypt ka raasta</text><text x=\"230\" y=\"206\" class=\"s\" text-anchor=\"middle\">1. encrypted data key → KMS Decrypt → plaintext key</text><text x=\"230\" y=\"223\" class=\"s\" text-anchor=\"middle\">2. us key se local AES-GCM decrypt</text><text x=\"460\" y=\"278\" class=\"s\" text-anchor=\"middle\">KMS direct Encrypt sirf 4 KB tak; bade data ke liye envelope. Master key (KMS key) KMS se kabhi bahar nahi aati.</text><text x=\"460\" y=\"300\" class=\"s\" text-anchor=\"middle\">Fayda: har record ki alag data key, KMS calls kam, har Decrypt CloudTrail mein audit.</text></svg>",
+     "cap": "Envelope encryption: KMS sirf chhoti data key ko lock karta hai, data app khud encrypt karta hai"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Key policy:\u0002 har KMS key ki apni resource policy; IAM policy ke saath dono allow karein tabhi access. Admin (key manage) aur user (encrypt / decrypt) alag.",
+      "\u0002Key rotation:\u0002 customer managed symmetric keys pe automatic rotation (yearly / configurable); purana data phir bhi decrypt hota hai (purane key versions KMS rakhta hai).",
+      "\u0002Encryption context:\u0002 extra authenticated data (\u0001tenantId\u0001); galat context = decrypt fail, aur CloudTrail mein dikhta hai kis tenant ke liye decrypt hua.",
+      "\u0002Delete key = data hamesha ke liye gaya\u0002, isliye KMS 7-30 din ka waiting period deta hai; pehle *disable* karo.",
+      "\u0002Data key caching\u0002 (AWS Encryption SDK) se KMS calls aur throttling kam."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Envelope encryption with KMS (SDK v2)",
+     "x": "@Service\n@RequiredArgsConstructor\npublic class FieldEncryptor {\n    private final KmsClient kms;\n    private static final String KEY_ID = \"alias/shop-pii\";\n    private final SecureRandom random = new SecureRandom();\n\n    public EncryptedValue encrypt(String plain, String tenantId) throws GeneralSecurityException {\n        GenerateDataKeyResponse dk = kms.generateDataKey(r -> r.keyId(KEY_ID).keySpec(DataKeySpec.AES_256)\n                .encryptionContext(Map.of(\"tenantId\", tenantId)));            // context bhi decrypt pe chahiye\n        byte[] key = dk.plaintext().asByteArray();\n        try {\n            byte[] iv = new byte[12];\n            random.nextBytes(iv);\n            Cipher c = Cipher.getInstance(\"AES/GCM/NoPadding\");\n            c.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key, \"AES\"), new GCMParameterSpec(128, iv));\n            byte[] ct = c.doFinal(plain.getBytes(StandardCharsets.UTF_8));\n            return new EncryptedValue(ct, iv, dk.ciphertextBlob().asByteArray());\n        } finally {\n            Arrays.fill(key, (byte) 0);                                         // plaintext key hatao\n        }\n    }\n\n    public String decrypt(EncryptedValue v, String tenantId) throws GeneralSecurityException {\n        byte[] key = kms.decrypt(r -> r.ciphertextBlob(SdkBytes.fromByteArray(v.encryptedKey()))\n                .encryptionContext(Map.of(\"tenantId\", tenantId))).plaintext().asByteArray();\n        Cipher c = Cipher.getInstance(\"AES/GCM/NoPadding\");\n        c.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, \"AES\"), new GCMParameterSpec(128, v.iv()));\n        return new String(c.doFinal(v.ciphertext()), StandardCharsets.UTF_8);\n    }\n}",
+     "id": "p18-s6-c33"
+    },
+    {
+     "t": "code",
+     "kind": "run",
+     "title": "Envelope encryption (AES-GCM) + encryption context: KMS ka chhota model",
+     "x": "import javax.crypto.Cipher;\nimport javax.crypto.spec.GCMParameterSpec;\nimport javax.crypto.spec.SecretKeySpec;\nimport java.security.SecureRandom;\nimport java.nio.charset.StandardCharsets;\n\nclass Aes {                                               // AES-256-GCM, iv blob ke aage\n    static final SecureRandom RND = new SecureRandom();\n    static byte[] encrypt(byte[] key, byte[] plain, byte[] aad) throws Exception {\n        byte[] iv = new byte[12];\n        RND.nextBytes(iv);\n        Cipher c = Cipher.getInstance(\"AES/GCM/NoPadding\");\n        c.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key, \"AES\"), new GCMParameterSpec(128, iv));\n        if (aad != null) c.updateAAD(aad);\n        byte[] ct = c.doFinal(plain);\n        byte[] out = new byte[12 + ct.length];\n        System.arraycopy(iv, 0, out, 0, 12);\n        System.arraycopy(ct, 0, out, 12, ct.length);\n        return out;\n    }\n    static byte[] decrypt(byte[] key, byte[] blob, byte[] aad) throws Exception {\n        Cipher c = Cipher.getInstance(\"AES/GCM/NoPadding\");\n        c.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, \"AES\"), new GCMParameterSpec(128, blob, 0, 12));\n        if (aad != null) c.updateAAD(aad);\n        return c.doFinal(blob, 12, blob.length - 12);\n    }\n}\n\nrecord DataKey(byte[] plaintext, byte[] ciphertextBlob) {}\n\nclass FakeKms {                                           // master key KMS se kabhi bahar nahi aati\n    private final byte[] masterKey = new byte[32];\n    int calls = 0;\n    FakeKms() { Aes.RND.nextBytes(masterKey); }\n    DataKey generateDataKey(String encryptionContext) throws Exception {\n        calls++;\n        byte[] dk = new byte[32];\n        Aes.RND.nextBytes(dk);\n        return new DataKey(dk, Aes.encrypt(masterKey, dk, encryptionContext.getBytes(StandardCharsets.UTF_8)));\n    }\n    byte[] decrypt(byte[] blob, String encryptionContext) throws Exception {\n        calls++;\n        return Aes.decrypt(masterKey, blob, encryptionContext.getBytes(StandardCharsets.UTF_8));\n    }\n}\n\nrecord EncryptedRecord(byte[] ciphertext, byte[] encryptedDataKey) {}\n\nFakeKms kms = new FakeKms();\nString secret = \"PAN=ABCDE1234F, account=001122334455\";\n\nDataKey dk = kms.generateDataKey(\"tenantId=acme\");                            // 1. KMS se data key\nbyte[] ct = Aes.encrypt(dk.plaintext(), secret.getBytes(StandardCharsets.UTF_8), null);   // 2. local encrypt\nEncryptedRecord row = new EncryptedRecord(ct, dk.ciphertextBlob());           // 3. DB mein dono\nArrays.fill(dk.plaintext(), (byte) 0);                                       // 4. plaintext key hatao\nSystem.out.println(\"DB row: ciphertext \" + row.ciphertext().length + \" bytes + encrypted data key \" + row.encryptedDataKey().length + \" bytes\");\nSystem.out.println(\"ciphertext mein PAN dikhta hai? \" + new String(row.ciphertext(), StandardCharsets.ISO_8859_1).contains(\"ABCDE\"));\n\nbyte[] key = kms.decrypt(row.encryptedDataKey(), \"tenantId=acme\");           // decrypt: pehle key\nSystem.out.println(\"decrypt (acme)   -> \" + new String(Aes.decrypt(key, row.ciphertext(), null), StandardCharsets.UTF_8));\ntry {\n    kms.decrypt(row.encryptedDataKey(), \"tenantId=globex\");                  // galat encryption context\n} catch (Exception e) {\n    System.out.println(\"decrypt (globex) -> FAIL: \" + e.getClass().getSimpleName() + \" (encryption context match nahi)\");\n}\nSystem.out.println(\"KMS calls = \" + kms.calls + \" (data chahe 1 KB ho ya 1 GB)\");",
+     "id": "p18-s6-c34",
+     "expected": "DB row: ciphertext 64 bytes + encrypted data key 60 bytes\nciphertext mein PAN dikhta hai? false\ndecrypt (acme)   -> PAN=ABCDE1234F, account=001122334455\ndecrypt (globex) -> FAIL: AEADBadTagException (encryption context match nahi)\nKMS calls = 3 (data chahe 1 KB ho ya 1 GB)"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"KMS key kabhi bahar nahi aati; bade data ke liye envelope encryption: GenerateDataKey, local AES-GCM, ciphertext + encrypted data key store, tenant encryption context; key policy + IAM, rotation, CloudTrail audit; JWT ke liye asymmetric key se Sign.\""
+    },
+    {
+     "t": "method",
+     "name": "Cross-questions: AWS services rapid-fire",
+     "tag": "AWS",
+     "id": "p18-s6-m36"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Sawaal",
+       "Jawab"
+      ],
+      [
+       "S3 pe file upload securely?",
+       "Pre-signed URL (client seedha S3 pe, time-limited); bucket private, SSE-KMS encryption"
+      ],
+      [
+       "SQS vs SNS vs Kafka?",
+       "SQS queue (ek consumer group, pull); SNS pub/sub fan-out (push); Kafka / MSK log, replay, high throughput"
+      ],
+      [
+       "Logs / monitoring?",
+       "CloudWatch Logs + metrics + alarms; X-Ray / OpenTelemetry tracing; CloudTrail API audit"
+      ],
+      [
+       "Config kahan?",
+       "Non-secret: Parameter Store / env; secret: Secrets Manager"
+      ],
+      [
+       "ElastiCache Redis HA?",
+       "Replication group, Multi-AZ automatic failover, cluster mode for sharding, in-transit + at-rest encryption, AUTH"
+      ],
+      [
+       "Region / AZ?",
+       "Region = geographic area (ap-south-1 Mumbai); AZ = alag data center; Multi-AZ = HA"
+      ],
+      [
+       "VPC basics?",
+       "Public subnet (ALB, NAT), private subnet (app, DB); security groups (stateful, instance level), NACL (stateless, subnet level)"
+      ],
+      [
+       "Cost kaise kam?",
+       "Right-sizing, Fargate Spot / Savings Plans, S3 lifecycle, logs retention, NAT traffic kam (VPC endpoints)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "IAM policies, ECR, Docker aur CI/CD (GitHub Actions → ECR → ECS)",
+   "id": "p18-s7",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Yeh hissa interview mein \"deployment kaise hota tha?\" aur \"permissions kaise di?\" ke jawab ke liye hai. Resume mein \u0002CI/CD (GitHub Actions)\u0002 likha hai, to poora pipeline bolna aana chahiye."
+    },
+    {
+     "t": "img",
+     "svg": "<svg viewBox=\"0 0 920 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"20\" y=\"50\" width=\"270\" height=\"200\" rx=\"10\" class=\"bx acc\"/><text x=\"155\" y=\"111.5\" class=\"t\" text-anchor=\"middle\">Trust policy</text><text x=\"155\" y=\"128.5\" class=\"s\" text-anchor=\"middle\">KAUN yeh role le sakta hai</text><text x=\"155\" y=\"145.5\" class=\"m\" text-anchor=\"middle\">\"Principal\": {</text><text x=\"155\" y=\"162.5\" class=\"m\" text-anchor=\"middle\">  \"Service\": \"ecs-tasks</text><text x=\"155\" y=\"179.5\" class=\"m\" text-anchor=\"middle\">    .amazonaws.com\" },</text><text x=\"155\" y=\"196.5\" class=\"m\" text-anchor=\"middle\">\"Action\": \"sts:AssumeRole\"</text><path d=\"M290 150 L345 150\" class=\"ln \"/><polygon points=\"345,150 336,154.5 336,145.5\" class=\"ah \"/><rect x=\"345\" y=\"100\" width=\"230\" height=\"100\" rx=\"10\" class=\"bx teal\"/><text x=\"460\" y=\"137\" class=\"t\" text-anchor=\"middle\">IAM Role</text><text x=\"460\" y=\"154\" class=\"s\" text-anchor=\"middle\">shop-api-task-role</text><text x=\"460\" y=\"171\" class=\"s\" text-anchor=\"middle\">temporary credentials (STS)</text><path d=\"M575 150 L630 150\" class=\"ln \"/><polygon points=\"630,150 621,154.5 621,145.5\" class=\"ah \"/><rect x=\"630\" y=\"50\" width=\"270\" height=\"200\" rx=\"10\" class=\"bx good\"/><text x=\"765\" y=\"103\" class=\"t\" text-anchor=\"middle\">Permission policy</text><text x=\"765\" y=\"120\" class=\"s\" text-anchor=\"middle\">KYA kar sakta hai</text><text x=\"765\" y=\"137\" class=\"m\" text-anchor=\"middle\">\"Action\": [</text><text x=\"765\" y=\"154\" class=\"m\" text-anchor=\"middle\">  \"kms:Decrypt\",</text><text x=\"765\" y=\"171\" class=\"m\" text-anchor=\"middle\">  \"secretsmanager:</text><text x=\"765\" y=\"188\" class=\"m\" text-anchor=\"middle\">    GetSecretValue\" ],</text><text x=\"765\" y=\"205\" class=\"m\" text-anchor=\"middle\">\"Resource\": \"arn:aws:...\"</text><text x=\"460\" y=\"282\" class=\"s\" text-anchor=\"middle\">Policy = Effect + Action + Resource (+ Condition).  Default sab DENY; explicit Deny hamesha jeet-ta hai.  Least privilege.</text></svg>",
+     "cap": "IAM role ke do hisse: trust policy (kaun) + permission policy (kya)"
+    },
+    {
+     "t": "method",
+     "name": "⭐ IAM basics: user, group, role, policy. Role kyun, user kyun nahi?",
+     "tag": "VERY HIGH",
+     "id": "p18-s7-m2"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Evaluation:\u0002 default \u0002implicit deny\u0002 → koi Allow mile to allow → par kahin bhi \u0002explicit Deny\u0002 ho to deny (Deny hamesha jeet-ta hai). Org SCPs aur permission boundaries upar se limit lagate hain.",
+      "\u0002Role ke do hisse:\u0002 \u0002trust policy\u0002 (kaun assume kar sakta hai: \u0001ecs-tasks.amazonaws.com\u0001, GitHub OIDC, doosra account) + \u0002permission policy\u0002 (kya kar sakta hai).",
+      "\u0002Least privilege:\u0002 \u0001\"Action\": \"*\"\u0001 / \u0001\"Resource\": \"*\"\u0001 nahi; specific actions + specific ARNs + conditions. IAM Access Analyzer se unused permissions hatao."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Cheez",
+       "Kya hai",
+       "Kab"
+      ],
+      [
+       "IAM User",
+       "Insaan / app ki permanent identity (password, access keys)",
+       "Sirf insaano ke liye (aur woh bhi SSO / Identity Center behtar)"
+      ],
+      [
+       "Group",
+       "Users ka group, policy group pe lagao",
+       "Developers, Admins"
+      ],
+      [
+       "Role",
+       "Koi bhi (service, app, doosra account, GitHub) temporarily 'pehen' sakta hai; temporary credentials",
+       "Apps (EC2 / ECS / Lambda), CI/CD, cross-account"
+      ],
+      [
+       "Policy",
+       "JSON document: Effect, Action, Resource, Condition",
+       "User / group / role pe attach (identity policy) ya resource pe (bucket / key policy)"
+      ]
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Apps ke liye roles kyunki temporary auto-rotating credentials; role = trust policy (kaun) + permission policy (kya); default deny, explicit deny jeet-ta hai; least privilege specific actions aur ARNs ke saath.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Spring Boot app (ECS task role) ki IAM policy likho: KMS + Secrets Manager + S3",
+     "tag": "VERY HIGH",
+     "id": "p18-s7-m6"
+    },
+    {
+     "t": "p",
+     "x": "Interview mein whiteboard pe policy likhwa sakte hain. Structure yaad rakho: \u0002Version, Statement[ Sid, Effect, Action, Resource, Condition ]\u0002."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002ECS mein do roles hote hain\u0002 (yeh pakka poochte hain): \u0002Task execution role\u0002 = ECS agent ke liye (ECR se image pull, CloudWatch logs, task definition ke \u0001secrets\u0001 inject karna) → \u0001AmazonECSTaskExecutionRolePolicy\u0001 + secret read. \u0002Task role\u0002 = aapke \u0002app code\u0002 ke liye (KMS, S3, Secrets Manager SDK calls).",
+      "Key policy mein \u0001Resource: \"*\"\u0001 ka matlab \"yahi key\" hota hai (policy key pe lagi hai)."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Permission policy: shop-api-task-role",
+     "x": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"ReadAppSecrets\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"secretsmanager:GetSecretValue\",\n      \"Resource\": \"arn:aws:secretsmanager:ap-south-1:123456789012:secret:prod/shop/*\"\n    },\n    {\n      \"Sid\": \"UsePiiKey\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\"kms:GenerateDataKey\", \"kms:Decrypt\"],\n      \"Resource\": \"arn:aws:kms:ap-south-1:123456789012:key/1111aaaa-22bb-33cc-44dd-555555eeeeee\"\n    },\n    {\n      \"Sid\": \"SignJwt\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\"kms:Sign\", \"kms:GetPublicKey\"],\n      \"Resource\": \"arn:aws:kms:ap-south-1:123456789012:key/9999ffff-8888-7777-6666-555544443333\"\n    },\n    {\n      \"Sid\": \"AppBucketObjects\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],\n      \"Resource\": \"arn:aws:s3:::shop-prod-documents/*\"\n    }\n  ]\n}",
+     "id": "p18-s7-c9"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Trust policy: sirf ECS tasks yeh role le sakte hain",
+     "x": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Principal\": { \"Service\": \"ecs-tasks.amazonaws.com\" },\n    \"Action\": \"sts:AssumeRole\",\n    \"Condition\": { \"StringEquals\": { \"aws:SourceAccount\": \"123456789012\" } }\n  }]\n}",
+     "id": "p18-s7-c10"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "KMS key policy (key ke upar): role ko use karne do, admin alag",
+     "x": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    { \"Sid\": \"AccountRoot\", \"Effect\": \"Allow\",\n      \"Principal\": { \"AWS\": \"arn:aws:iam::123456789012:root\" }, \"Action\": \"kms:*\", \"Resource\": \"*\" },\n    { \"Sid\": \"AppUsesKey\", \"Effect\": \"Allow\",\n      \"Principal\": { \"AWS\": \"arn:aws:iam::123456789012:role/shop-api-task-role\" },\n      \"Action\": [\"kms:GenerateDataKey\", \"kms:Decrypt\"], \"Resource\": \"*\",\n      \"Condition\": { \"StringLike\": { \"kms:EncryptionContext:tenantId\": \"*\" } } }\n  ]\n}",
+     "id": "p18-s7-c11"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Task role pe least-privilege policy: specific secret ARN pe GetSecretValue, specific KMS key pe GenerateDataKey/Decrypt aur Sign, specific bucket path pe Get/Put; trust policy sirf ecs-tasks; execution role alag jo image pull aur logs ke liye.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ Amazon ECR kya hai? Image kaise push ki? Permissions?",
+     "tag": "VERY HIGH",
+     "id": "p18-s7-m13"
+    },
+    {
+     "t": "p",
+     "x": "\u0002ECR (Elastic Container Registry):\u0002 AWS ka private Docker registry. ECS / EKS wahan se image pull karte hain. Features: IAM se access, \u0002image scanning\u0002 (vulnerabilities), \u0002lifecycle policy\u0002 (purani images auto delete), \u0002immutable tags\u0002, KMS encryption, cross-region replication."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0001GetAuthorizationToken\u0001 ka Resource hamesha \u0001*\u0001 (yeh account-level hai), baaki actions specific repo pe.",
+      "Pull ke liye (ECS execution role): \u0001BatchGetImage\u0001, \u0001GetDownloadUrlForLayer\u0001, \u0001BatchCheckLayerAvailability\u0001 + \u0001GetAuthorizationToken\u0001.",
+      "Tag \u0001latest\u0001 pe deploy mat karo: \u0002git SHA / version tag\u0002 + immutable, taaki rollback exact ho."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "Dockerfile + ECR push",
+     "x": "# Dockerfile (multi-stage: chhoti, secure image)\nFROM eclipse-temurin:21-jdk AS build\nWORKDIR /app\nCOPY . .\nRUN ./mvnw -q -DskipTests package\n\nFROM eclipse-temurin:21-jre\nWORKDIR /app\nRUN useradd -r -u 1001 appuser\nCOPY --from=build /app/target/*.jar app.jar\n# root user se mat chalao\nUSER appuser\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-XX:MaxRAMPercentage=75\", \"-jar\", \"app.jar\"]\n\n# Manual push (CI yahi karta hai)\naws ecr create-repository --repository-name shop-api --image-scanning-configuration scanOnPush=true \\\n    --image-tag-mutability IMMUTABLE\naws ecr get-login-password --region ap-south-1 | \\\n    docker login --username AWS --password-stdin 123456789012.dkr.ecr.ap-south-1.amazonaws.com\ndocker build -t shop-api .\ndocker tag shop-api 123456789012.dkr.ecr.ap-south-1.amazonaws.com/shop-api:1a2b3c4      # git sha tag\ndocker push 123456789012.dkr.ecr.ap-south-1.amazonaws.com/shop-api:1a2b3c4",
+     "id": "p18-s7-c16"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "IAM policy: CI ko ECR pe push karne do (sirf ek repo)",
+     "x": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    { \"Sid\": \"EcrLogin\", \"Effect\": \"Allow\", \"Action\": \"ecr:GetAuthorizationToken\", \"Resource\": \"*\" },\n    { \"Sid\": \"PushShopApi\", \"Effect\": \"Allow\",\n      \"Action\": [\n        \"ecr:BatchCheckLayerAvailability\", \"ecr:InitiateLayerUpload\", \"ecr:UploadLayerPart\",\n        \"ecr:CompleteLayerUpload\", \"ecr:PutImage\", \"ecr:BatchGetImage\", \"ecr:GetDownloadUrlForLayer\"\n      ],\n      \"Resource\": \"arn:aws:ecr:ap-south-1:123456789012:repository/shop-api\" }\n  ]\n}",
+     "id": "p18-s7-c17"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "ECR lifecycle policy: sirf last 20 images rakho",
+     "x": "{\n  \"rules\": [{\n    \"rulePriority\": 1,\n    \"description\": \"keep last 20 images\",\n    \"selection\": { \"tagStatus\": \"any\", \"countType\": \"imageCountMoreThan\", \"countNumber\": 20 },\n    \"action\": { \"type\": \"expire\" }\n  }]\n}",
+     "id": "p18-s7-c18"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"ECR private registry; multi-stage Dockerfile non-root user ke saath, git SHA tag, immutable tags, scan on push, lifecycle policy; CI ke role ko sirf us repo pe push permissions aur GetAuthorizationToken.\""
+    },
+    {
+     "t": "method",
+     "name": "⭐ CI/CD pipeline: GitHub Actions se ECS tak poora flow (bina access keys)",
+     "tag": "VERY HIGH",
+     "id": "p18-s7-m20"
+    },
+    {
+     "t": "p",
+     "x": "Flow: \u0002push to main → test → build jar → docker build → ECR push → nayi task definition → ECS service update (rolling / blue-green) → health check\u0002. AWS login \u0002OIDC\u0002 se: GitHub ek short-lived token deta hai, AWS us repo + branch ke liye role assume karne deta hai. GitHub secrets mein koi AWS key nahi."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Zero downtime:\u0002 ECS rolling update (\u0001minimumHealthyPercent 100\u0001, \u0001maximumPercent 200\u0001) + ALB health check (\u0001/actuator/health/readiness\u0001) + graceful shutdown (\u0001server.shutdown=graceful\u0001). Ya CodeDeploy blue/green.",
+      "\u0002Rollback:\u0002 deployment circuit breaker (ECS auto rollback agar naye tasks healthy na hon), ya purani task definition revision pe wapas.",
+      "\u0002Environments:\u0002 dev → staging → prod; prod pe GitHub \u0002environment protection\u0002 (manual approval).",
+      "Pipeline mein aur: SonarQube / code coverage, dependency scan (OWASP / Dependabot), ECR image scan, Flyway migration step."
+     ]
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "GitHub Actions: test → ECR → ECS",
+     "x": "# .github/workflows/deploy.yml\nname: build-and-deploy\non:\n  push:\n    branches: [main]\n\npermissions:\n  id-token: write          # OIDC token ke liye zaroori\n  contents: read\n\nenv:\n  AWS_REGION: ap-south-1\n  ECR_REPOSITORY: shop-api\n  ECS_CLUSTER: shop-prod\n  ECS_SERVICE: shop-api\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - uses: actions/setup-java@v4\n        with: { distribution: temurin, java-version: '21', cache: maven }\n\n      - name: Test\n        run: ./mvnw -B verify                    # unit + integration tests; fail = deploy nahi\n\n      - name: AWS login (OIDC, no keys)\n        uses: aws-actions/configure-aws-credentials@v4\n        with:\n          role-to-assume: arn:aws:iam::123456789012:role/github-deploy-shop-api\n          aws-region: ${{ env.AWS_REGION }}\n\n      - name: ECR login\n        id: ecr\n        uses: aws-actions/amazon-ecr-login@v2\n\n      - name: Build and push image\n        id: image\n        env:\n          REGISTRY: ${{ steps.ecr.outputs.registry }}\n          TAG: ${{ github.sha }}\n        run: |\n          docker build -t $REGISTRY/$ECR_REPOSITORY:$TAG .\n          docker push $REGISTRY/$ECR_REPOSITORY:$TAG\n          echo \"uri=$REGISTRY/$ECR_REPOSITORY:$TAG\" >> $GITHUB_OUTPUT\n\n      - name: Render task definition with new image\n        id: taskdef\n        uses: aws-actions/amazon-ecs-render-task-definition@v1\n        with:\n          task-definition: deploy/task-definition.json\n          container-name: shop-api\n          image: ${{ steps.image.outputs.uri }}\n\n      - name: Deploy to ECS\n        uses: aws-actions/amazon-ecs-deploy-task-definition@v2\n        with:\n          task-definition: ${{ steps.taskdef.outputs.task-definition }}\n          service: ${{ env.ECS_SERVICE }}\n          cluster: ${{ env.ECS_CLUSTER }}\n          wait-for-service-stability: true      # health check pass hone tak ruko",
+     "id": "p18-s7-c23"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "GitHub OIDC role ki trust policy (sirf is repo ki main branch)",
+     "x": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Principal\": { \"Federated\": \"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\" },\n    \"Action\": \"sts:AssumeRoleWithWebIdentity\",\n    \"Condition\": {\n      \"StringEquals\": { \"token.actions.githubusercontent.com:aud\": \"sts.amazonaws.com\" },\n      \"StringLike\":   { \"token.actions.githubusercontent.com:sub\": \"repo:my-org/shop-api:ref:refs/heads/main\" }\n    }\n  }]\n}\n// Is role ki permission policy: ECR push (upar wali) + ecs:RegisterTaskDefinition, ecs:UpdateService,\n// ecs:DescribeServices + iam:PassRole (sirf task role aur execution role ke ARN pe)",
+     "id": "p18-s7-c24"
+    },
+    {
+     "t": "code",
+     "kind": "syntax",
+     "title": "task-definition.json (secrets ECS khud inject karta hai)",
+     "x": "{\n  \"family\": \"shop-api\",\n  \"networkMode\": \"awsvpc\",\n  \"requiresCompatibilities\": [\"FARGATE\"],\n  \"cpu\": \"512\", \"memory\": \"1024\",\n  \"executionRoleArn\": \"arn:aws:iam::123456789012:role/shop-api-execution-role\",\n  \"taskRoleArn\": \"arn:aws:iam::123456789012:role/shop-api-task-role\",\n  \"containerDefinitions\": [{\n    \"name\": \"shop-api\",\n    \"image\": \"PLACEHOLDER\",\n    \"portMappings\": [{ \"containerPort\": 8080 }],\n    \"environment\": [{ \"name\": \"SPRING_PROFILES_ACTIVE\", \"value\": \"prod\" }],\n    \"secrets\": [{ \"name\": \"CASHFREE_CLIENT_SECRET\",\n                  \"valueFrom\": \"arn:aws:secretsmanager:ap-south-1:123456789012:secret:prod/shop/cashfree\" }],\n    \"healthCheck\": { \"command\": [\"CMD-SHELL\", \"curl -f http://localhost:8080/actuator/health || exit 1\"] },\n    \"logConfiguration\": { \"logDriver\": \"awslogs\",\n      \"options\": { \"awslogs-group\": \"/ecs/shop-api\", \"awslogs-region\": \"ap-south-1\", \"awslogs-stream-prefix\": \"app\" } }\n  }]\n}",
+     "id": "p18-s7-c25"
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Main pe push → GitHub Actions tests → OIDC se AWS role (koi access key nahi) → docker build, git SHA tag ke saath ECR push → task definition render → ECS rolling deploy, health checks aur circuit-breaker rollback ke saath; secrets task definition se Secrets Manager inject.\""
+    }
+   ]
+  },
+  {
+   "title": "Skills rapid-fire, behavioural sawaal aur last-day revision",
+   "id": "p18-s8",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Resume ke \u0002Technical Skills\u0002 section ka har shabd ek sawaal hai. Neeche har skill ka ek-line jawab hai, aur detail ke liye kaunsa part padhna hai."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Skill (resume)",
+       "Ek line jawab",
+       "Detail"
+      ],
+      [
+       "Spring Boot",
+       "Auto-configuration + starters + embedded server; @SpringBootApplication = @Configuration + @EnableAutoConfiguration + @ComponentScan",
+       "Part 16"
+      ],
+      [
+       "Microservices",
+       "Chhoti independent services, apni DB, API / events se baat; gateway, discovery, circuit breaker, tracing",
+       "Part 16, section 4 (yahan)"
+      ],
+      [
+       "Spring MVC",
+       "DispatcherServlet → HandlerMapping → Controller → HttpMessageConverter (JSON)",
+       "Part 16"
+      ],
+      [
+       "Spring Data JPA / Hibernate",
+       "Repository interfaces, derived queries, @Transactional, lazy loading, N+1, dirty checking",
+       "Part 16"
+      ],
+      [
+       "JWT / RBAC / AuthN-AuthZ",
+       "Signed stateless token, filter verify, roles → permissions, 401 vs 403",
+       "Part 17"
+      ],
+      [
+       "Redis",
+       "In-memory key-value, TTL, atomic INCR, cache-aside, tokens / rate limit / lock",
+       "Section 2 (yahan)"
+      ],
+      [
+       "AWS KMS",
+       "Managed keys, envelope encryption, Sign / Verify, key policy, CloudTrail",
+       "Section 6"
+      ],
+      [
+       "REST API design",
+       "Nouns + HTTP verbs, sahi status codes, versioning (/v1), pagination, idempotency, ProblemDetail errors",
+       "Part 16"
+      ],
+      [
+       "WebClient / RestTemplate",
+       "Non-blocking vs blocking; timeouts zaroori; RestClient naya sync",
+       "Section 5"
+      ],
+      [
+       "PostgreSQL",
+       "Indexes, EXPLAIN ANALYZE, transactions / isolation, JSONB, partial index",
+       "Section 5"
+      ],
+      [
+       "Firebase",
+       "FCM push via Admin SDK, device tokens, topics",
+       "Section 5"
+      ],
+      [
+       "CI/CD (GitHub Actions)",
+       "Test → build → docker → ECR → ECS, OIDC auth",
+       "Section 7"
+      ],
+      [
+       "SOLID",
+       "SRP, OCP, LSP, ISP, DIP: har ek ka project se example",
+       "Part 15"
+      ],
+      [
+       "Exception handling",
+       "@RestControllerAdvice, custom exceptions, ProblemDetail, traceId",
+       "Section 5"
+      ]
+     ]
+    },
+    {
+     "t": "method",
+     "name": "⭐ Behavioural: \"Sabse mushkil bug / production issue kaunsa tha?\"",
+     "tag": "VERY HIGH",
+     "id": "p18-s8-m2"
+    },
+    {
+     "t": "p",
+     "x": "STAR mein ek asli kahani taiyaar rakho. Aapke resume se natural examples:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\u0002Duplicate payouts / stuck transactions:\u0002 timeout pe retry se do baar transfer → idempotency key + status reconciliation lagaya.",
+      "\u0002Slow CRM API:\u0002 list API 3-4 sec → EXPLAIN se Seq Scan + N+1 mila → composite index + fetch join → ~30% / zyada fast.",
+      "\u0002Tokens logout ke baad bhi chal rahe:\u0002 stateless JWT → Redis jti blacklist + short expiry + refresh rotation.",
+      "Structure: kya dikha (symptom) → kaise debug kiya (logs, metrics, traceId, reproduce) → root cause → fix → \u0002dobara na ho\u0002 iske liye kya kiya (test, alert, runbook)."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Symptom → debugging (logs / metrics / reproduce) → root cause → fix → prevention (test + alert)\""
+    },
+    {
+     "t": "method",
+     "name": "Behavioural: conflict, deadline, galti, seekhna",
+     "tag": "RESUME",
+     "id": "p18-s8-m6"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Sawaal",
+       "Kya dikhana hai",
+       "Ek line ka frame"
+      ],
+      [
+       "Team member / manager se disagreement?",
+       "Data se baat, respect, final decision maana",
+       "\"Maine trade-offs data ke saath rakhe, team ne decide kiya, maine poori tarah support kiya\""
+      ],
+      [
+       "Tight deadline kaise handle ki?",
+       "Prioritize, scope negotiate, jaldi risk batana",
+       "\"Must-have pehle, nice-to-have baad mein; risk pehle din hi bataya\""
+      ],
+      [
+       "Koi galti jo aapne ki?",
+       "Ownership + seekh",
+       "\"Maine X kiya jisse Y hua; turant fix kiya aur ab Z checklist follow karta hoon\""
+      ],
+      [
+       "Naya kya seekha recently?",
+       "Curiosity",
+       "\"AWS KMS / envelope encryption, Resilience4j, Hibernate 6 multi-tenancy...\""
+      ],
+      [
+       "Code review kaise karte ho?",
+       "Quality + kindness",
+       "\"Correctness, security, tests, readability; comment code pe, insaan pe nahi\""
+      ]
+     ]
+    },
+    {
+     "t": "method",
+     "name": "System design follow-up: \"Apna auth system scale karo 10x\"",
+     "tag": "RESUME",
+     "id": "p18-s8-m8"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Auth service \u0002stateless\u0002 → horizontally scale (ECS auto scaling on CPU / requests).",
+      "JWT verify \u0002har service locally\u0002 (public key cached), auth service har request pe call nahi hoti.",
+      "Redis: replication + cluster mode (sharding), hot keys avoid; blacklist chhota rakho (short TTL).",
+      "DB: read replicas for permission lookups, permissions Redis cache, connection pooling (RDS Proxy).",
+      "Login rate limit per IP / tenant; KMS calls kam (public key cache, data key caching).",
+      "Observability: login success / fail rate, token refresh rate, p95 latency, alerts."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview mein bolo: \"Stateless auth service horizontally scale, services locally verify karein, Redis cluster, permissions cache, read replicas, rate limiting aur metrics.\""
+    },
+    {
+     "t": "method",
+     "name": "Interview ke end mein aap kya poochein? (yeh bhi score hota hai)",
+     "tag": "RESUME",
+     "id": "p18-s8-m11"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "\"Team ka tech stack aur architecture kya hai: monolith ya microservices, cloud kaunsa?\"",
+      "\"Is role mein pehle 3 mahine mein mujhse kya expect hoga?\"",
+      "\"Deployment aur on-call process kaisa hai? Kitni baar release hoti hai?\"",
+      "\"Team ka sabse bada technical challenge abhi kya hai?\"",
+      "Salary / leaves pehle round mein nahi; HR round mein."
+     ]
+    },
+    {
+     "t": "sub",
+     "x": "Last-day revision: har resume line ki ek-line \"bolne wali\" baat"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Resume line",
+       "Yaad rakho (ek line)"
+      ],
+      [
+       "Multi-tenant auth (JWT, RBAC, KMS)",
+       "tenant_id JWT se → TenantContext → har query mein filter; user-tenant-role-permission; KMS se JWT sign + PII envelope encryption"
+      ],
+      [
+       "Master data + consistency",
+       "Single source of truth, stable codes, cache, change pe outbox event, idempotent consumers"
+      ],
+      [
+       "Redis token management",
+       "jti blacklist (TTL = bachi life), refresh hash key 7d, atomic rotation (GETDEL/Lua), reuse detection"
+      ],
+      [
+       "Sessions + audit",
+       "refresh token = session (sid claim), Redis HASH + SET, remote / all logout, async append-only audit"
+      ],
+      [
+       "Lockout + recovery",
+       "INCR counter 15 min window, 5 pe lock 15 min, IP rate limit, generic errors, hashed single-use reset token, sab sessions revoke"
+      ],
+      [
+       "CRM REST APIs",
+       "Pageable + Specification, page cap, sort whitelist, composite index, keyset for deep pages"
+      ],
+      [
+       "Cashfree (15%)",
+       "INITIATED pehle, transferId idempotency, signed webhook, forward-only states, reconciliation, pre-validation + retries"
+      ],
+      [
+       "Retry / fallback",
+       "Timeout + backoff + jitter (idempotent only) + circuit breaker + fallback"
+      ],
+      [
+       "@ControllerAdvice",
+       "Custom exceptions → status + code, ProblemDetail, traceId, no stack trace"
+      ],
+      [
+       "RestTemplate / WebClient",
+       "Blocking vs non-blocking, timeouts, RestClient"
+      ],
+      [
+       "Firebase",
+       "Device tokens, async FCM, multicast / topics, invalid token cleanup"
+      ],
+      [
+       "PostgreSQL 30%",
+       "pg_stat_statements → EXPLAIN ANALYZE → index / N+1 / projection → p95 measure"
+      ],
+      [
+       "AWS",
+       "IAM role (no keys), Secrets Manager (spring.config.import), RDS private + SSL + Multi-AZ, KMS envelope, ECR + GitHub OIDC → ECS"
+      ]
+     ]
+    },
+    {
+     "t": "mistakes",
+     "items": [
+      "Resume ki line samjhaye bina sirf buzzwords bolna (\"Redis use kiya\"). Hamesha \u0002kya + kaise + kyun + result\u0002.",
+      "Team ka kaam \"maine kiya\" bolna, phir cross-question pe atakna. \"Humne kiya, mera hissa X tha\" bolo.",
+      "Numbers (15%, 30%) ka measurement na bata paana.",
+      "AWS mein \"access key application.properties mein rakhi\" bolna: turant red flag.",
+      "Short tenure pe purani company ki burai."
+     ]
+    },
+    {
+     "t": "remember",
+     "x": "Interview se ek din pehle: \u0002Tell me about yourself\u0002 3 baar bol ke practice karo (record karke suno), har project ki \u0002STAR\u0002 kahani, aur upar ki revision table. Har jawab ke end mein ek \u0002trade-off\u0002 ya \u0002\"production mein kya dhyaan rakha\"\u0002 jodo: yahi 4+ years wale ko fresher se alag karta hai."
+    }
+   ]
+  }
+ ]
+}

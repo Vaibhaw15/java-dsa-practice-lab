@@ -1,5 +1,5 @@
 import { ArrowRight, TerminalSquare, CheckCircle2, BookOpen } from "lucide-react";
-import index from "../data/index.json";
+import { useIndex } from "../lib/lang";
 import { useDone } from "../lib/store";
 import { pretty } from "../lib/text";
 
@@ -7,6 +7,7 @@ export const totals = (part) => part.sections.reduce((n, s) => n + s.examples, 0
 
 export default function Home() {
   const done = useDone();
+  const index = useIndex();
   const all = index.reduce((n, p) => n + totals(p), 0);
   const doneCount = [...done].filter((id) => /^p\d+-/.test(id)).length;
   return (

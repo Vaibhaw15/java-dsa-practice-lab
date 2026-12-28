@@ -1,0 +1,6 @@
+{
+ "201": " Using `mapping` outside groupingBy.",
+ "202": " Using the Optional from `maxBy/minBy` without unwrapping it.",
+ "203": "Writing such a long stream chain that readability suffers in the interview.",
+ "204": "Java DSA Master Guide"
+}
