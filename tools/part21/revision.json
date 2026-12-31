@@ -1,0 +1,362 @@
+{
+ "2.1": [
+  "HashMap",
+  "hash, (n-1) & hash, equals; list, then tree (more than 8 nodes, table 64+); resize at 0.75"
+ ],
+ "2.2": [
+  "ConcurrentHashMap",
+  "Lock per bucket + CAS, no null, weakly consistent, use merge()"
+ ],
+ "14.1": [
+  "Slow API",
+  "Scope, trace, DB / code / JVM / network, fix the biggest, compare p95"
+ ],
+ "3.1": [
+  "Race condition",
+  "Memory: Atomic or lock. DB: conditional UPDATE, @Version, FOR UPDATE"
+ ],
+ "10.1": [
+  "Idempotency",
+  "Idempotency-Key + UNIQUE constraint + saved response"
+ ],
+ "18.2": [
+  "Introduce yourself",
+  "Present, past, strength, why here: 90 seconds"
+ ],
+ "12.1": [
+  "Joins",
+  "INNER = matches, LEFT = all left + NULL, no order = LEFT JOIN ... IS NULL"
+ ],
+ "8.1": [
+  "Exceptions",
+  "@RestControllerAdvice + @ExceptionHandler, one error format"
+ ],
+ "18.3": [
+  "RCA",
+  "Mitigate first, then diagnose, fix, 5 whys, actions with owners"
+ ],
+ "10.2": [
+  "Service down",
+  "Timeout, retry + backoff, circuit breaker, bulkhead, fallback"
+ ],
+ "11.1": [
+  "Spring Security",
+  "Filter chain; authentication 401, authorization 403; SecurityContext"
+ ],
+ "3.2": [
+  "volatile / Atomic / synchronized",
+  "Flag / one number / many steps"
+ ],
+ "6.1": [
+  "Bean lifecycle",
+  "Create, inject, aware, @PostConstruct, proxy, use, @PreDestroy"
+ ],
+ "12.2": [
+  "Slow SQL",
+  "Slow log, EXPLAIN ANALYZE, composite index, rewrite, measure"
+ ],
+ "15.1": [
+  "Longest substring",
+  "Sliding window + last index map, O(n)"
+ ],
+ "8.2": [
+  "Request lifecycle",
+  "Filters, DispatcherServlet, HandlerMapping, Adapter, Controller, Jackson"
+ ],
+ "4.1": [
+  "Streams",
+  "Intermediate = lazy, terminal = starts, used once"
+ ],
+ "6.2": [
+  "Stereotypes",
+  "All are @Component; @Repository adds exception translation"
+ ],
+ "9.1": [
+  "@Transactional",
+  "Proxy: begin, commit, rollback on RuntimeException; not for this.method()"
+ ],
+ "9.2": [
+  "N+1",
+  "JOIN FETCH, @EntityGraph, batch size, DTO; not EAGER"
+ ],
+ "3.3": [
+  "Thread pools",
+  "CPU: cores. I/O: cores x (1 + wait / compute). Bounded queue, shutdown()"
+ ],
+ "13.1": [
+  "Kafka duplicates",
+  "Event id + processed_events in the same DB transaction"
+ ],
+ "10.3": [
+  "Communication",
+  "Need the answer: REST / Feign / gRPC. Only inform: Kafka"
+ ],
+ "10.4": [
+  "Saga vs 2PC",
+  "Local transactions + compensation vs locks + coordinator"
+ ],
+ "4.2": [
+  "Java 8",
+  "Lambda, streams, Optional, java.time, CompletableFuture + a real use"
+ ],
+ "3.4": [
+  "Deadlock",
+  "Circular wait; same lock order, tryLock; find it with jstack"
+ ],
+ "1.1": [
+  "Garbage collection",
+  "Not reachable from GC roots; G1 = balanced, ZGC = pauses under 1 ms; logs, heap size, flags"
+ ],
+ "1.2": [
+  "OOP pillars",
+  "Encapsulation, abstraction, inheritance, polymorphism: one payment example"
+ ],
+ "1.3": [
+  "Overloading vs overriding",
+  "Compiler + argument types vs JVM + real object"
+ ],
+ "1.4": [
+  "Serialization",
+  "Marker vs own code; serialVersionUID = version; transient = skipped"
+ ],
+ "1.5": [
+  "String / Builder / Buffer",
+  "Immutable / mutable and fast / mutable and synchronized"
+ ],
+ "1.6": [
+  "Immutable class",
+  "final class, private final fields, no setters, copy in and copy out"
+ ],
+ "1.7": [
+  "Why String is immutable",
+  "Pool, security, thread safety, cached hashCode"
+ ],
+ "1.8": [
+  "String pool",
+  "One copy per literal on the heap; intern() returns the pooled one"
+ ],
+ "1.9": [
+  "Abstract class vs interface",
+  "State + one parent vs contract + many; default yes, static no"
+ ],
+ "1.10": [
+  "== vs equals()",
+  "Reference vs content; compile-time constants are pooled"
+ ],
+ "1.11": [
+  "Polymorphism output",
+  "Method: object type. Field, static, overload: reference type"
+ ],
+ "1.12": [
+  "final / finally / finalize",
+  "Keyword / cleanup block / deprecated method"
+ ],
+ "1.13": [
+  "JVM memory",
+  "Shared: heap, metaspace. Per thread: stack, PC register"
+ ],
+ "1.14": [
+  "super vs this",
+  "Parent part vs current object; super() vs this()"
+ ],
+ "1.15": [
+  "Static override",
+  "No, it is method hiding"
+ ],
+ "1.16": [
+  "JDK / JRE / JVM",
+  "Build / run / execute bytecode; the bytecode is portable"
+ ],
+ "1.17": [
+  "Multiple inheritance",
+  "Diamond problem; use interfaces, A.super.method()"
+ ],
+ "1.18": [
+  "Large file",
+  "BufferedReader or Files.lines, batches, never readAllLines"
+ ],
+ "1.19": [
+  "Constructors",
+  "Overload, chain with this() / super(), parent first"
+ ],
+ "1.20": [
+  "main()",
+  "Overload yes, override no; the JVM calls main(String[])"
+ ],
+ "1.21": [
+  "Shallow vs deep copy",
+  "Inner objects shared vs copied; clone() is shallow"
+ ],
+ "1.22": [
+  "ClassLoaders",
+  "Bootstrap, Platform, Application; the parent is asked first"
+ ],
+ "2.3": [
+  "Fail-fast vs fail-safe",
+  "modCount check + exception vs snapshot / weakly consistent"
+ ],
+ "2.4": [
+  "equals / hashCode",
+  "Equal objects need the same hash, or get() returns null"
+ ],
+ "2.5": [
+  "ConcurrentHashMap internals",
+  "CAS on an empty bucket, synchronized first node, volatile reads"
+ ],
+ "2.6": [
+  "Comparable vs Comparator",
+  "One natural order inside vs many from outside"
+ ],
+ "2.7": [
+  "ArrayList vs LinkedList",
+  "ArrayList; for both ends ArrayDeque"
+ ],
+ "2.8": [
+  "ConcurrentModificationException",
+  "Changed while iterating; use removeIf or iterator.remove"
+ ],
+ "2.9": [
+  "HashSet internals",
+  "A HashMap with a dummy value; put() == null means new"
+ ],
+ "2.10": [
+  "Collections hierarchy",
+  "Collection: List, Set, Queue. Map is separate"
+ ],
+ "2.11": [
+  "null in ConcurrentHashMap",
+  "No: missing key and null value would look the same"
+ ],
+ "2.12": [
+  "HashSet vs LinkedHashSet",
+  "No order vs insertion order"
+ ],
+ "2.13": [
+  "ArrayList and HashMap",
+  "By index O(1) vs by key O(1)"
+ ],
+ "2.14": [
+  "Map types",
+  "Hash = no order, Linked = insertion / LRU, Tree = sorted"
+ ],
+ "2.15": [
+  "Capacity and resize",
+  "16, 0.75, doubles on the 13th entry"
+ ],
+ "2.16": [
+  "Thread-safe HashMap",
+  "ConcurrentHashMap + merge / computeIfAbsent"
+ ],
+ "2.17": [
+  "Mutable keys",
+  "The entry gets lost; use immutable keys"
+ ],
+ "2.18": [
+  "ConcurrentHashMap vs Hashtable",
+  "Bucket lock vs whole-map lock"
+ ],
+ "3.5": [
+  "synchronized vs ReentrantLock",
+  "Automatic release vs tryLock, timeout, fairness + unlock in finally"
+ ],
+ "3.6": [
+  "Producer-consumer",
+  "Bounded buffer: wait in a while loop + notifyAll, or a BlockingQueue"
+ ],
+ "3.7": [
+  "ExecutorService vs CompletableFuture",
+  "Who runs it vs in what order; use both"
+ ],
+ "3.8": [
+  "start vs run",
+  "New thread vs a normal method call"
+ ],
+ "3.9": [
+  "CompletableFuture methods",
+  "supplyAsync, thenApply (map), thenCompose (flatMap), allOf, exceptionally"
+ ],
+ "3.10": [
+  "Creating a thread",
+  "Thread, Runnable, Callable + executor, CompletableFuture"
+ ],
+ "3.11": [
+  "wait vs sleep",
+  "Releases the lock vs keeps it"
+ ],
+ "3.12": [
+  "Thread states",
+  "NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED"
+ ],
+ "3.13": [
+  "volatile",
+  "Visibility + ordering, not atomic; avoid for count++"
+ ],
+ "3.14": [
+  "synchronized method vs block",
+  "Whole method on this vs chosen lines on a chosen lock"
+ ],
+ "3.15": [
+  "Drawbacks of Future",
+  "Blocking get, no chaining, combining or callbacks"
+ ],
+ "3.16": [
+  "Even / odd printing",
+  "Shared number + wait / notifyAll, or two semaphores"
+ ],
+ "3.17": [
+  "Waiting for tasks",
+  "join, CountDownLatch, invokeAll, allOf"
+ ],
+ "3.18": [
+  "Runnable vs Callable",
+  "No result vs a result + checked exception through a Future"
+ ],
+ "3.19": [
+  "volatile vs transient",
+  "Thread visibility vs not serialized"
+ ],
+ "4.3": [
+  "Method reference",
+  "A lambda that only calls one existing method; 4 kinds"
+ ],
+ "4.4": [
+  "Java 11 / 17 / 21",
+  "HttpClient / records, sealed, text blocks / virtual threads, pattern switch"
+ ],
+ "4.5": [
+  "map vs flatMap",
+  "One to one vs one to many + flatten"
+ ],
+ "4.6": [
+  "Default method diamond",
+  "Compile error; override, choose with A.super.method()"
+ ],
+ "4.7": [
+  "Stream output",
+  "Lazy, one element at a time, sorted() needs all"
+ ],
+ "4.8": [
+  "map vs filter",
+  "Transform vs select"
+ ],
+ "4.9": [
+  "Exception in a stream",
+  "Stops, goes to the caller, no partial result"
+ ],
+ "4.10": [
+  "Functional interface",
+  "Exactly one abstract method; a lambda implements it"
+ ],
+ "4.11": [
+  "Interface methods",
+  "abstract, default + static (8), private (9)"
+ ],
+ "4.12": [
+  "Functional vs marker",
+  "One method = behaviour vs no method = a tag"
+ ],
+ "4.13": [
+  "Virtual threads",
+  "Many blocking I/O tasks; not for CPU work, do not pool"
+ ]
+}

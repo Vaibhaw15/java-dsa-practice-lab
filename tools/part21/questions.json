@@ -1,0 +1,1499 @@
+{
+ "top": [
+  "18.1",
+  "2.1",
+  "2.2",
+  "14.1",
+  "3.1",
+  "10.1",
+  "18.2",
+  "12.1",
+  "8.1",
+  "18.3",
+  "10.2",
+  "11.1",
+  "3.2",
+  "6.1",
+  "12.2",
+  "15.1",
+  "8.2",
+  "4.1",
+  "6.2",
+  "9.1",
+  "9.2",
+  "3.3",
+  "13.1",
+  "10.3",
+  "10.4",
+  "4.2",
+  "3.4"
+ ],
+ "topics": [
+  {
+   "title": "Core Java & OOP",
+   "qs": [
+    [
+     "How does garbage collection work: which objects are collected, G1 vs ZGC, tuning and stop-the-world pauses?",
+     5
+    ],
+    [
+     "Explain the four pillars of OOP with examples.",
+     5
+    ],
+    [
+     "Method overloading vs overriding (compile-time vs runtime polymorphism).",
+     4
+    ],
+    [
+     "Serialization: Serializable vs Externalizable, serialVersionUID, transient fields and pitfalls.",
+     4
+    ],
+    [
+     "String vs StringBuffer vs StringBuilder.",
+     4
+    ],
+    [
+     "How do you create an immutable class (including one with mutable fields)?",
+     4
+    ],
+    [
+     "Why is String immutable? What are immutable objects?",
+     4
+    ],
+    [
+     "What is the String pool (String literals), and how does intern() work?",
+     3
+    ],
+    [
+     "Abstract class vs interface (Java 8+); can default and static interface methods be overridden?",
+     3
+    ],
+    [
+     "Predict the output: String literals and new String() compared with == and equals().",
+     2
+    ],
+    [
+     "Predict the output of code that uses overloading/overriding (polymorphism).",
+     2
+    ],
+    [
+     "Difference between final, finally and finalize.",
+     2
+    ],
+    [
+     "JVM memory areas (heap, stack, method area/metaspace, PC register).",
+     2
+    ],
+    [
+     "super vs this.",
+     2
+    ],
+    [
+     "Can we override a static method?",
+     0
+    ],
+    [
+     "What is Java, and what makes it platform-independent (JDK vs JRE vs JVM)?",
+     0
+    ],
+    [
+     "Why doesn't Java support multiple inheritance through classes?",
+     0
+    ],
+    [
+     "How do you read and process a large file efficiently in Java?",
+     0
+    ],
+    [
+     "Can a class have multiple constructors (constructor overloading and chaining)?",
+     0
+    ],
+    [
+     "Can you override or overload main()? What does the JVM call?",
+     0
+    ],
+    [
+     "Shallow copy vs deep copy.",
+     0
+    ],
+    [
+     "What types of ClassLoaders does Java have, and how do they work?",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Collections",
+   "qs": [
+    [
+     "How does HashMap work internally (hashing, collisions, rehashing, treeification)?",
+     19
+    ],
+    [
+     "HashMap vs ConcurrentHashMap.",
+     12
+    ],
+    [
+     "Fail-fast vs fail-safe iterators.",
+     4
+    ],
+    [
+     "What is the equals()/hashCode() contract? What happens if you override equals() but not hashCode()?",
+     4
+    ],
+    [
+     "How does ConcurrentHashMap work internally?",
+     4
+    ],
+    [
+     "Comparable vs Comparator.",
+     3
+    ],
+    [
+     "ArrayList vs LinkedList: which do you choose, and how does performance change as the list grows?",
+     3
+    ],
+    [
+     "What causes ConcurrentModificationException and how do you avoid it?",
+     2
+    ],
+    [
+     "How does HashSet work internally and prevent duplicates?",
+     2
+    ],
+    [
+     "Explain the Java Collections Framework hierarchy (List, Set, Queue, Map).",
+     2
+    ],
+    [
+     "Can ConcurrentHashMap store null keys or values? Why not?",
+     0
+    ],
+    [
+     "HashSet vs LinkedHashSet.",
+     0
+    ],
+    [
+     "What are ArrayList and HashMap? (Collections basics)",
+     0
+    ],
+    [
+     "Map implementations: HashMap vs LinkedHashMap vs TreeMap vs Hashtable.",
+     0
+    ],
+    [
+     "HashMap's default initial capacity and load factor; what happens on resize?",
+     0
+    ],
+    [
+     "Is HashMap thread-safe? How can you make it thread-safe?",
+     0
+    ],
+    [
+     "Can HashMap keys be mutable? What happens if you change a field used in hashCode() after inserting the key?",
+     0
+    ],
+    [
+     "ConcurrentHashMap vs Hashtable.",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Multithreading & concurrency",
+   "qs": [
+    [
+     "Synchronization and race conditions: how do you handle concurrent updates to shared data?",
+     11
+    ],
+    [
+     "synchronized vs volatile vs Atomic classes (AtomicInteger): when do you use each?",
+     7
+    ],
+    [
+     "ExecutorService and thread pools: types, sizing (CPU-bound vs I/O-bound), creating and shutting them down.",
+     6
+    ],
+    [
+     "How does a deadlock happen, and how do you detect and prevent it?",
+     6
+    ],
+    [
+     "synchronized vs ReentrantLock (and other lock types): trade-offs.",
+     4
+    ],
+    [
+     "Implement the producer-consumer problem with threads.",
+     3
+    ],
+    [
+     "ExecutorService vs CompletableFuture.",
+     2
+    ],
+    [
+     "start() vs run(): what happens if you call run() directly?",
+     2
+    ],
+    [
+     "CompletableFuture: key methods (supplyAsync, thenApply, thenCompose, allOf, exceptionally) and real use cases.",
+     2
+    ],
+    [
+     "What are the ways to create a thread (Thread, Runnable, Callable, executors)?",
+     2
+    ],
+    [
+     "wait() vs sleep().",
+     2
+    ],
+    [
+     "Thread lifecycle and thread states.",
+     0
+    ],
+    [
+     "What does the volatile keyword do, and when should you avoid it?",
+     0
+    ],
+    [
+     "Synchronized method vs synchronized block.",
+     0
+    ],
+    [
+     "What are the drawbacks of Future, and how does CompletableFuture fix them?",
+     0
+    ],
+    [
+     "Write two threads that print even and odd numbers alternately.",
+     0
+    ],
+    [
+     "How do you make one task wait for others to finish (join, CountDownLatch, CompletableFuture.allOf)?",
+     0
+    ],
+    [
+     "Runnable vs Callable, and getting results back with Future.",
+     0
+    ],
+    [
+     "volatile vs transient (and locking).",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Java 8+ features",
+   "qs": [
+    [
+     "Stream API basics (intermediate vs terminal operations, laziness).",
+     6
+    ],
+    [
+     "What are the main Java 8 features, and where have you used them?",
+     6
+    ],
+    [
+     "How do lambdas and method references work? When can you use a method reference?",
+     3
+    ],
+    [
+     "What are the new features in Java 11 / 17 / 21 (records, sealed classes, pattern matching, virtual threads)?",
+     2
+    ],
+    [
+     "map() vs flatMap().",
+     2
+    ],
+    [
+     "The diamond problem: two interfaces have the same default method and a class implements both. What happens and how do you fix it?",
+     2
+    ],
+    [
+     "Stream API output-based questions.",
+     0
+    ],
+    [
+     "map() vs filter() in streams.",
+     0
+    ],
+    [
+     "What happens if an exception is thrown inside a stream pipeline?",
+     0
+    ],
+    [
+     "What are functional interfaces and lambda expressions?",
+     0
+    ],
+    [
+     "Interfaces: what kinds of methods can they have (abstract, default, static, private)?",
+     0
+    ],
+    [
+     "Functional interface vs marker interface.",
+     0
+    ],
+    [
+     "Virtual threads vs platform threads: when do they help, and what are the limits?",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Exception handling",
+   "qs": [
+    [
+     "Difference between checked (compile-time) and unchecked (runtime) exceptions; why must checked ones be handled?",
+     5
+    ],
+    [
+     "What is exception handling in Java (try/catch/finally, throw vs throws)?",
+     2
+    ],
+    [
+     "How do you create a custom exception, and should it be checked or unchecked?",
+     2
+    ],
+    [
+     "Predict the output of code mixing collections and exception handling, and find the bug.",
+     0
+    ],
+    [
+     "When does a finally block not run (System.exit, JVM crash)?",
+     0
+    ],
+    [
+     "How does try-with-resources work, and how do you write your own AutoCloseable resource?",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Spring Core",
+   "qs": [
+    [
+     "Explain the Spring bean lifecycle.",
+     7
+    ],
+    [
+     "@Component vs @Service vs @Repository.",
+     6
+    ],
+    [
+     "What are IoC and dependency injection, how do they work internally, and how do they differ?",
+     5
+    ],
+    [
+     "Types of dependency injection (constructor, setter, field) and which to prefer.",
+     4
+    ],
+    [
+     "Several beans implement the same interface: how does Spring choose (@Primary vs @Qualifier, and what if two are @Primary)?",
+     4
+    ],
+    [
+     "Many requests hit a singleton Spring bean at once: is it thread-safe? How do you handle shared mutable state?",
+     4
+    ],
+    [
+     "Bean scopes in Spring.",
+     3
+    ],
+    [
+     "A singleton bean depends on a session- or prototype-scoped bean: how does Spring resolve it, and how do you get a fresh instance each time?",
+     2
+    ],
+    [
+     "What is a bean in Spring?",
+     0
+    ],
+    [
+     "What happens when two beans have the same name?",
+     0
+    ],
+    [
+     "The Singleton design pattern vs Spring's singleton bean scope.",
+     0
+    ],
+    [
+     "Spring vs Spring MVC vs Spring Boot: how do they relate?",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Spring Boot",
+   "qs": [
+    [
+     "Spring vs Spring Boot: why use Spring Boot?",
+     5
+    ],
+    [
+     "How does Spring Boot auto-configuration work (@EnableAutoConfiguration)?",
+     4
+    ],
+    [
+     "How does Spring Boot handle many concurrent requests (Tomcat thread pool, thread per request)?",
+     3
+    ],
+    [
+     "Spring Batch: design a job for millions of records (Job, Step, ItemReader/Processor/Writer, restart on failure).",
+     3
+    ],
+    [
+     "Common Spring Boot annotations and their use cases.",
+     2
+    ],
+    [
+     "How do you tell DB connection-pool exhaustion (HikariCP) from Tomcat thread saturation, and fix it?",
+     2
+    ],
+    [
+     "With many APIs, how would you track which API takes how long, who called it and when?",
+     0
+    ],
+    [
+     "How does @Conditional (and @ConditionalOnXxx) work?",
+     0
+    ],
+    [
+     "What is Spring Boot Actuator and how have you used it?",
+     0
+    ],
+    [
+     "Scheduling jobs in Spring Boot: @Scheduled vs Quartz.",
+     0
+    ],
+    [
+     "What does @SpringBootApplication do, and which annotations does it combine?",
+     0
+    ],
+    [
+     "How does a Spring Boot application start and work internally (main class, auto-configuration, embedded server)?",
+     0
+    ],
+    [
+     "What is the default embedded server (Tomcat), how does it work in Spring Boot, and how do you change it?",
+     0
+    ],
+    [
+     "Configuration in Spring Boot: @Configuration, reading properties with @Value and @ConfigurationProperties.",
+     0
+    ],
+    [
+     "What are Spring profiles, and how do you activate one per environment?",
+     0
+    ],
+    [
+     "How do you configure multiple databases in one Spring Boot app?",
+     0
+    ],
+    [
+     "Your Spring Boot API returns HTTP 500: how do you debug it?",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "REST APIs & Spring MVC",
+   "qs": [
+    [
+     "How do you handle exceptions globally in Spring Boot (@ControllerAdvice, @ExceptionHandler)?",
+     8
+    ],
+    [
+     "Walk through a request's lifecycle in Spring Boot (DispatcherServlet to controller to response).",
+     7
+    ],
+    [
+     "API versioning techniques (URI, header, parameter) and how to implement them in Spring Boot.",
+     3
+    ],
+    [
+     "How do you validate incoming request data and return meaningful errors (Bean Validation, @Valid)?",
+     3
+    ],
+    [
+     "Difference between PUT and PATCH.",
+     2
+    ],
+    [
+     "Difference between @Controller and @RestController.",
+     0
+    ],
+    [
+     "Can a @RestController return an HTML response?",
+     0
+    ],
+    [
+     "How does your frontend communicate with the backend?",
+     0
+    ],
+    [
+     "How does Spring bind request data to objects before the controller method runs?",
+     0
+    ],
+    [
+     "REST controller best practices.",
+     0
+    ],
+    [
+     "Which HTTP methods are idempotent, and why does it matter?",
+     0
+    ],
+    [
+     "Design an API with filtering, sorting and pagination.",
+     0
+    ],
+    [
+     "What is an API / REST, and what are the REST principles?",
+     0
+    ],
+    [
+     "What is MVC architecture and where is it used?",
+     0
+    ],
+    [
+     "GET vs POST.",
+     0
+    ],
+    [
+     "REST vs SOAP.",
+     0
+    ],
+    [
+     "Integrating a payment gateway (e.g. Razorpay): webhooks, idempotency and payment-failure scenarios.",
+     0
+    ],
+    [
+     "Filter vs interceptor: how do you change a request before it reaches the controller?",
+     0
+    ],
+    [
+     "JSP implicit objects (request, response, session, application, out).",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Spring Data JPA, Hibernate & transactions",
+   "qs": [
+    [
+     "How does @Transactional work internally (proxies)?",
+     6
+    ],
+    [
+     "What is the N+1 query problem in Hibernate and how do you fix it (fetch join vs entity graph)?",
+     6
+    ],
+    [
+     "Optimistic (@Version) vs pessimistic locking: where would you use each?",
+     5
+    ],
+    [
+     "JPA vs Hibernate vs Spring Data JPA.",
+     3
+    ],
+    [
+     "Which exceptions trigger a rollback with @Transactional (checked vs unchecked, rollbackFor), and what happens if one is thrown halfway?",
+     3
+    ],
+    [
+     "Why and how do you use @Transactional to make several database updates succeed or fail together?",
+     2
+    ],
+    [
+     "What is ORM?",
+     0
+    ],
+    [
+     "How do you call a stored procedure from Java?",
+     0
+    ],
+    [
+     "Writing JPA queries (derived query methods, JPQL, @Query).",
+     0
+    ],
+    [
+     "Explain transaction propagation types and isolation levels in @Transactional.",
+     0
+    ],
+    [
+     "JPQL vs native query.",
+     0
+    ],
+    [
+     "When does @Transactional not work (private or static methods, self-invocation)?",
+     0
+    ],
+    [
+     "A record exists in the database but the application says it doesn't: how do you investigate?",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Microservices",
+   "qs": [
+    [
+     "How do you prevent duplicate payments/orders (idempotency) across services?",
+     9
+    ],
+    [
+     "One service is down or slow: how do the others keep working (timeouts, retries, fallbacks, avoiding cascading failures)?",
+     8
+    ],
+    [
+     "How do microservices communicate with each other (REST, OpenFeign, WebClient, messaging)?",
+     6
+    ],
+    [
+     "How do you handle distributed transactions across microservices (Saga vs 2PC)?",
+     6
+    ],
+    [
+     "What is the circuit breaker pattern and how do you implement it (Resilience4j)?",
+     5
+    ],
+    [
+     "Monolith vs microservices: which is better where, and why?",
+     4
+    ],
+    [
+     "How do you trace a request across services (logs, metrics, trace/span and correlation IDs, Zipkin/Jaeger)?",
+     4
+    ],
+    [
+     "When would you use Kafka (async) vs REST (sync) between services?",
+     3
+    ],
+    [
+     "What is the Saga pattern and when would you use it (e.g. payment succeeds, inventory fails)?",
+     3
+    ],
+    [
+     "Saga: choreography vs orchestration, how compensation works when a step fails, and does it work with async messaging?",
+     3
+    ],
+    [
+     "Explain microservices architecture and its main building blocks.",
+     3
+    ],
+    [
+     "What is the transactional outbox pattern and why is it needed?",
+     2
+    ],
+    [
+     "Should each microservice have its own database? Two services need the same data: do they share one?",
+     2
+    ],
+    [
+     "A downstream call succeeds but your pod dies before getting the response: how do you recover without processing twice?",
+     2
+    ],
+    [
+     "What is service discovery (Eureka) and why is it needed?",
+     0
+    ],
+    [
+     "What is an API gateway and why do you need one?",
+     0
+    ],
+    [
+     "How would you migrate a monolith to microservices?",
+     0
+    ],
+    [
+     "What is rate limiting, and which algorithms are used (token bucket, sliding window)?",
+     0
+    ],
+    [
+     "Your microservices are tightly coupled: how do you spot and avoid a distributed monolith?",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Security",
+   "qs": [
+    [
+     "How does Spring Security work (filter chain, authentication vs authorization)?",
+     8
+    ],
+    [
+     "Explain JWT authentication end to end (custom filter, protecting endpoints, token lifecycle).",
+     5
+    ],
+    [
+     "What is role-based access control (RBAC) and how do you implement it?",
+     5
+    ],
+    [
+     "How do you secure REST APIs?",
+     3
+    ],
+    [
+     "Authentication vs authorization.",
+     3
+    ],
+    [
+     "How do you implement security across distributed microservices?",
+     2
+    ],
+    [
+     "How do you protect sensitive data (PII) in logs, databases and in transit?",
+     2
+    ],
+    [
+     "What is SQL injection, and how do parameterized queries prevent it?",
+     0
+    ],
+    [
+     "How have you implemented security in your project?",
+     0
+    ],
+    [
+     "Which annotations enforce roles (@PreAuthorize, @Secured, @RolesAllowed)?",
+     0
+    ],
+    [
+     "How do you secure a database?",
+     0
+    ],
+    [
+     "How do you secure a web application (HTTPS, input validation, OWASP Top 10)?",
+     0
+    ],
+    [
+     "What is Basic Authentication?",
+     0
+    ],
+    [
+     "OAuth 2.0 vs JWT: token expiry, scopes and service-to-service authentication.",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "SQL & databases",
+   "qs": [
+    [
+     "Types of SQL joins and when to use each.",
+     8
+    ],
+    [
+     "How do you find and optimize a slow SQL query (millions of rows)?",
+     7
+    ],
+    [
+     "SQL: find the second (or Nth) highest salary.",
+     5
+    ],
+    [
+     "What is an index, how does it work and where should you use one?",
+     4
+    ],
+    [
+     "What are the ACID properties (what is a transaction)?",
+     4
+    ],
+    [
+     "GROUP BY vs HAVING (and WHERE vs HAVING).",
+     4
+    ],
+    [
+     "SQL window functions (ROW_NUMBER vs RANK vs DENSE_RANK, PARTITION BY).",
+     4
+    ],
+    [
+     "How do indexes affect read and write performance? What happens if you index every column?",
+     3
+    ],
+    [
+     "Partitioning vs sharding vs replication.",
+     3
+    ],
+    [
+     "How would you paginate a table with millions of rows (offset vs keyset/cursor)?",
+     2
+    ],
+    [
+     "SQL: find and delete duplicate records.",
+     2
+    ],
+    [
+     "Normalization vs denormalization.",
+     2
+    ],
+    [
+     "SQL vs NoSQL: when would you choose each?",
+     2
+    ],
+    [
+     "Types of database indexes (clustered, non-clustered, composite, unique) and how to design a composite index.",
+     2
+    ],
+    [
+     "What is SQL, and why use a database? (DDL, DML, keys, constraints)",
+     2
+    ],
+    [
+     "SQL constraints: primary vs foreign vs unique keys, NOT NULL, CHECK.",
+     2
+    ],
+    [
+     "SQL views and triggers.",
+     2
+    ],
+    [
+     "Difference between UNION and UNION ALL.",
+     0
+    ],
+    [
+     "SQL: find users with purchases above 10K in a given month last year.",
+     0
+    ],
+    [
+     "SQL: find the second-highest value per group (e.g. per customer).",
+     0
+    ],
+    [
+     "SQL: give a 10% raise to employees earning more than a given amount (UPDATE with WHERE).",
+     0
+    ],
+    [
+     "Stored procedure vs function.",
+     0
+    ],
+    [
+     "In what order does SQL execute the clauses of a query?",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Kafka, messaging & caching",
+   "qs": [
+    [
+     "How do you avoid processing the same Kafka message twice (idempotent consumer)?",
+     6
+    ],
+    [
+     "Explain Kafka architecture: brokers, topics, partitions, consumer groups.",
+     5
+    ],
+    [
+     "Kafka offsets and consumer groups: how commits work, what happens on a rebalance or if a consumer crashes before committing.",
+     4
+    ],
+    [
+     "How do you keep message ordering in Kafka (partitions, keys, consumer groups)?",
+     3
+    ],
+    [
+     "How do you handle failed or poison messages in Kafka (retry topics, dead letter topic)?",
+     3
+    ],
+    [
+     "How do you reprocess past Kafka messages safely (reset offsets, seek, new consumer group)?",
+     2
+    ],
+    [
+     "A Kafka consumer is falling behind and lag keeps growing: what do you do?",
+     2
+    ],
+    [
+     "Caching with Redis.",
+     0
+    ],
+    [
+     "Caching techniques and levels of caching.",
+     0
+    ],
+    [
+     "Local vs distributed caching.",
+     0
+    ],
+    [
+     "How do you handle cache invalidation (Redis)?",
+     0
+    ],
+    [
+     "How have you used Kafka in your project, and why Kafka?",
+     0
+    ],
+    [
+     "What is ZooKeeper's role in Kafka (and KRaft)?",
+     0
+    ],
+    [
+     "RabbitMQ vs Kafka: when would you choose each?",
+     0
+    ],
+    [
+     "Change data capture (CDC) with Debezium.",
+     0
+    ],
+    [
+     "Consuming Kafka messages in Spring Boot with @KafkaListener.",
+     0
+    ],
+    [
+     "How do you stop a Kafka producer from publishing the same event twice (idempotent producer)?",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Design patterns, SOLID & system design",
+   "qs": [
+    [
+     "An application or API is slow in production: how do you find the root cause (DB, code, JVM, network) and speed it up?",
+     12
+    ],
+    [
+     "Explain the SOLID principles.",
+     4
+    ],
+    [
+     "Implement a Singleton (eager vs lazy, thread-safe).",
+     3
+    ],
+    [
+     "Traffic to your service grows sharply (up to e.g. 50,000 requests/second): how do you size and scale it?",
+     3
+    ],
+    [
+     "How do you process millions of records without running out of memory?",
+     2
+    ],
+    [
+     "Design the entities and database schema for a given domain (e.g. trades, or customers, accounts and transactions).",
+     2
+    ],
+    [
+     "Explain and apply the Strategy pattern.",
+     2
+    ],
+    [
+     "Which design patterns do you know or use? Explain a few (LLD).",
+     0
+    ],
+    [
+     "System design: design a URL shortener.",
+     0
+    ],
+    [
+     "Implement the Builder pattern for an immutable class.",
+     0
+    ],
+    [
+     "Explain the CAP theorem with practical examples.",
+     0
+    ],
+    [
+     "Design an order management service.",
+     0
+    ],
+    [
+     "LLD: assign class responsibilities so the design can grow without breaking existing code (SRP, open/closed).",
+     0
+    ],
+    [
+     "LLD in an IDE: build a music player (play, next, previous, repeat-one, repeat-playlist).",
+     0
+    ],
+    [
+     "Refactor a long if-else with a design pattern: Strategy vs State.",
+     0
+    ],
+    [
+     "Two identical requests reach the backend at the same moment: how do you stop double processing (unique constraint, locking)?",
+     0
+    ],
+    [
+     "LLD: design a parking lot.",
+     0
+    ],
+    [
+     "LLD: design BookMyShow (movie ticket booking).",
+     0
+    ],
+    [
+     "Design an API that transfers money between two accounts while keeping the data consistent.",
+     0
+    ],
+    [
+     "Design a notification service that handles retries and duplicate notifications.",
+     0
+    ],
+    [
+     "System design: Instagram/Facebook-style feed (users, posts, followers, feed generation, caching, scaling).",
+     0
+    ],
+    [
+     "DRY and KISS principles.",
+     0
+    ],
+    [
+     "Explain and implement the Factory pattern.",
+     0
+    ],
+    [
+     "Explain the Observer pattern.",
+     0
+    ],
+    [
+     "Explain the Adapter pattern.",
+     0
+    ],
+    [
+     "How would you design disaster recovery for a multi-region microservices platform?",
+     0
+    ],
+    [
+     "System design: a payment system that supports both UPI and card payments.",
+     0
+    ],
+    [
+     "What happens when you click a link or type a URL in the browser (DNS, TCP, TLS, HTTP)?",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Coding questions",
+   "qs": [
+    [
+     "DSA: longest substring without repeating characters.",
+     7
+    ],
+    [
+     "Streams: group records by a field (e.g. employees by department) and aggregate (count, sum, average).",
+     5
+    ],
+    [
+     "DSA: detect a cycle in a linked list (and find where it starts).",
+     5
+    ],
+    [
+     "Find the duplicate elements in an array or list (with and without streams).",
+     4
+    ],
+    [
+     "DSA: Merge Intervals.",
+     3
+    ],
+    [
+     "Count the frequency of each character in a string, with and without streams.",
+     3
+    ],
+    [
+     "Streams: split records into two groups with partitioningBy (e.g. even/odd, success/failed).",
+     3
+    ],
+    [
+     "Reverse a string without built-in methods.",
+     3
+    ],
+    [
+     "Streams: filter and sort employees (by salary, experience, name).",
+     2
+    ],
+    [
+     "DSA: Best Time to Buy and Sell Stock.",
+     2
+    ],
+    [
+     "Find the first non-repeating character in a string.",
+     2
+    ],
+    [
+     "DSA: Two Sum.",
+     2
+    ],
+    [
+     "DSA: Top K Frequent Elements (follow-up: data too big for memory).",
+     2
+    ],
+    [
+     "DSA: graph traversal with BFS / DFS.",
+     2
+    ],
+    [
+     "Streams: find the second-highest salary (overall or per department).",
+     2
+    ],
+    [
+     "DSA: maximum subarray sum (Kadane).",
+     2
+    ],
+    [
+     "DSA: minimum number of coins for an amount (DP).",
+     2
+    ],
+    [
+     "Check whether a string is a palindrome (or filter palindrome words with streams).",
+     2
+    ],
+    [
+     "DSA: Coin Change — count the number of ways to make a sum.",
+     0
+    ],
+    [
+     "Implement an LRU cache.",
+     0
+    ],
+    [
+     "Print the distinct characters of a string in sorted order.",
+     0
+    ],
+    [
+     "Find the second-largest element in an array in a single pass.",
+     0
+    ],
+    [
+     "Sort an array without using built-in sort methods.",
+     0
+    ],
+    [
+     "Sum of the minimum and maximum of every subarray of size K (sliding window + deque).",
+     0
+    ],
+    [
+     "Implement your own HashMap from scratch.",
+     0
+    ],
+    [
+     "DSA: graph problem on Eulerian path and cycle detection.",
+     0
+    ],
+    [
+     "DSA: 0/1 Knapsack (dynamic programming).",
+     0
+    ],
+    [
+     "Build a flags array: first element 1, then 1 if the previous element is greater than the current one, else 0.",
+     0
+    ],
+    [
+     "Java 8: capitalize each word of a sentence, lowercase the rest, join without spaces and prefix with ‘#'.",
+     0
+    ],
+    [
+     "DSA: Minimum Cost for Tickets (1-day / 7-day / 30-day passes, DP).",
+     0
+    ],
+    [
+     "Count the nested objects in a JSON string.",
+     0
+    ],
+    [
+     "Compute 2^n for n up to 10^9, then repeatedly add the digits until one digit remains (find the pattern).",
+     0
+    ],
+    [
+     "DSA: minimum number of platforms (prefix array over time; follow-up when times go up to 1e9).",
+     0
+    ],
+    [
+     "DSA: shortest path in a graph with unit edges, then with weighted edges (BFS, then Dijkstra).",
+     0
+    ],
+    [
+     "DSA: Alice and Bob stone game (dynamic programming).",
+     0
+    ],
+    [
+     "DSA: binary search on the answer.",
+     0
+    ],
+    [
+     "DSA: binary search tree coding problem.",
+     0
+    ],
+    [
+     "DSA: solve an array or string problem with two pointers.",
+     0
+    ],
+    [
+     "Build an end-to-end backend for a given problem in a hackathon or take-home (e.g. AML transaction monitoring).",
+     0
+    ],
+    [
+     "Sort custom objects by several fields with Comparator.",
+     0
+    ],
+    [
+     "DSA: check whether a binary tree is a valid BST.",
+     0
+    ],
+    [
+     "DSA: Rotting Oranges (BFS on a grid).",
+     0
+    ],
+    [
+     "Live coding: build a REST API with controller, service, repository and DTO.",
+     0
+    ],
+    [
+     "DSA: reverse a linked list.",
+     0
+    ],
+    [
+     "DSA: count the subarrays whose sum is divisible by K.",
+     0
+    ],
+    [
+     "Match search queries to sentences by word occurrences and return the matching indices.",
+     0
+    ],
+    [
+     "DSA: in a weighted tree, maximise the total weight of chosen edges with a per-node connection limit.",
+     0
+    ],
+    [
+     "Streams: filter a list by a pattern (e.g. email IDs that contain no digits).",
+     0
+    ],
+    [
+     "Find the missing number in an array.",
+     0
+    ],
+    [
+     "Print the Fibonacci series.",
+     0
+    ],
+    [
+     "Swap two numbers without a third variable.",
+     0
+    ],
+    [
+     "DSA: smallest subarray with sum equal to K.",
+     0
+    ],
+    [
+     "Java 8: find the second-highest word length in a sentence.",
+     0
+    ],
+    [
+     "Split an array around a threshold, keeping the original order, without streams, collections or sort helpers.",
+     0
+    ],
+    [
+     "DSA: letter case permutation (all upper/lower-case combinations, digits unchanged).",
+     0
+    ],
+    [
+     "DSA: minimum replacements to make array elements distinct and consecutive.",
+     0
+    ],
+    [
+     "Move all zeros to the end of an array, keeping the order of the other elements.",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Testing, DevOps & tools",
+   "qs": [
+    [
+     "Deployment strategies: blue-green vs canary vs rolling.",
+     3
+    ],
+    [
+     "@Mock vs @InjectMocks (and @MockBean).",
+     2
+    ],
+    [
+     "How do you deploy a Spring Boot app on AWS (EC2, ECS, EKS)?",
+     2
+    ],
+    [
+     "JUnit and Mockito: mocking vs stubbing.",
+     0
+    ],
+    [
+     "Docker basics: image vs container, Dockerfile, how you deploy a Spring Boot app.",
+     0
+    ],
+    [
+     "Explain your CI/CD pipeline and its stages.",
+     0
+    ],
+    [
+     "Unit testing vs integration testing.",
+     0
+    ],
+    [
+     "How do you test that code throws an exception in JUnit (assertThrows)?",
+     0
+    ],
+    [
+     "Maven build lifecycle and phases.",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Front-end (full-stack roles)",
+   "qs": [
+    [
+     "React hooks and lifecycle methods.",
+     3
+    ],
+    [
+     "Angular: the observer pattern and RxJS.",
+     2
+    ],
+    [
+     "What happens when the dependency array is omitted in useEffect?",
+     0
+    ],
+    [
+     "How do you prevent unnecessary re-renders in React?",
+     0
+    ],
+    [
+     "Axios and interceptors.",
+     0
+    ],
+    [
+     "How do you reduce the bundle size of a React app?",
+     0
+    ],
+    [
+     "Which front-end technologies do you know?",
+     0
+    ],
+    [
+     "useState vs useEffect.",
+     0
+    ],
+    [
+     "Conditional rendering in React.",
+     0
+    ],
+    [
+     "How do you call REST APIs from React?",
+     0
+    ],
+    [
+     "What are functional components?",
+     0
+    ],
+    [
+     "Virtual DOM vs real DOM, and reconciliation.",
+     0
+    ],
+    [
+     "Have you written a custom hook? Show an example.",
+     0
+    ],
+    [
+     "Promises vs callbacks.",
+     0
+    ],
+    [
+     "What is Redux and why use it?",
+     0
+    ],
+    [
+     "What are hooks, props and state in React?",
+     0
+    ],
+    [
+     "JavaScript vs TypeScript.",
+     0
+    ]
+   ]
+  },
+  {
+   "title": "Project, scenario & HR",
+   "qs": [
+    [
+     "Explain your current project, its architecture and the work you did in it.",
+     23
+    ],
+    [
+     "Introduce yourself.",
+     8
+    ],
+    [
+     "How do you handle and debug a production failure (finding the root cause, RCA)?",
+     8
+    ],
+    [
+     "Tell me about a time you had conflicting deadlines. How did you prioritize?",
+     5
+    ],
+    [
+     "Describe a challenging issue in your project and how you resolved it.",
+     5
+    ],
+    [
+     "What are your roles and responsibilities, and which modules do you own?",
+     4
+    ],
+    [
+     "Why are you looking for a change?",
+     3
+    ],
+    [
+     "What are your strengths and weaknesses?",
+     2
+    ],
+    [
+     "Have you done any internships? What did you work on?",
+     2
+    ],
+    [
+     "What are your current and expected salary (CTC) and your notice period?",
+     2
+    ],
+    [
+     "Where do you see yourself in five years?",
+     2
+    ],
+    [
+     "Analytical / puzzle questions (e.g. number series).",
+     2
+    ],
+    [
+     "Why do you want to join this company?",
+     2
+    ],
+    [
+     "What do you know about our company?",
+     0
+    ],
+    [
+     "Why should we hire you?",
+     0
+    ],
+    [
+     "Why did you choose software development?",
+     0
+    ],
+    [
+     "How do you communicate with clients during a critical incident or a difficult conversation?",
+     0
+    ],
+    [
+     "How do you handle feedback, disagreements and changing priorities?",
+     0
+    ],
+    [
+     "Tell me about a time you took ownership of a difficult delivery.",
+     0
+    ],
+    [
+     "How do you balance delivery speed with code quality?",
+     0
+    ],
+    [
+     "Are you comfortable working from the office or relocating?",
+     0
+    ]
+   ]
+  }
+ ]
+}

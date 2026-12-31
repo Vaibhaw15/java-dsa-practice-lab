@@ -4088,5 +4088,1715 @@
     "examples": 0
    }
   ]
+ },
+ {
+  "num": 21,
+  "title": "INTERVIEW Q&A",
+  "subtitle": "Java aur Spring Boot interviews (0-5 saal) ke 344 asli sawaal: samjho, diagram dekho, code chalao, aur interview mein kya bolna hai",
+  "intro": [
+   "Har card pe likha hai ki woh sawaal kitni interview posts mein aaya (23 posts = sabse common)",
+   "1. Core Java & OOP: 22 questions",
+   "2. Collections: 18 questions",
+   "3. Multithreading & concurrency: 19 questions",
+   "4. Java 8+ features: 13 questions",
+   "5. Exception handling: 6 questions",
+   "6. Spring Core: 12 questions",
+   "7. Spring Boot: 17 questions",
+   "8. REST APIs & Spring MVC: 19 questions",
+   "9. Spring Data JPA, Hibernate & transactions: 13 questions",
+   "10. Microservices: 19 questions",
+   "11. Security: 14 questions",
+   "12. SQL & databases: 23 questions",
+   "13. Kafka, messaging & caching: 17 questions",
+   "14. Design patterns, SOLID & system design: 28 questions",
+   "15. Coding questions: 57 questions",
+   "16. Testing, DevOps & tools: 9 questions",
+   "17. Front-end (full-stack roles): 17 questions",
+   "18. Project, scenario & HR: 21 questions"
+  ],
+  "sections": [
+   {
+    "id": "p21-s0",
+    "title": "Start here: the 27 most-asked questions",
+    "methods": [],
+    "examples": 0
+   },
+   {
+    "id": "p21-s1",
+    "title": "1. Core Java & OOP (Q1.1 to Q1.8)",
+    "methods": [
+     {
+      "id": "p21-s1-m0",
+      "name": "Q1.1. How does garbage collection work: which objects are collected, G1 vs ZGC, tuning and stop-the-world pauses?"
+     },
+     {
+      "id": "p21-s1-m13",
+      "name": "Q1.2. Explain the four pillars of OOP with examples."
+     },
+     {
+      "id": "p21-s1-m21",
+      "name": "Q1.3. Method overloading vs overriding (compile-time vs runtime polymorphism)."
+     },
+     {
+      "id": "p21-s1-m29",
+      "name": "Q1.4. Serialization: Serializable vs Externalizable, serialVersionUID, transient fields and pitfalls."
+     },
+     {
+      "id": "p21-s1-m37",
+      "name": "Q1.5. String vs StringBuffer vs StringBuilder."
+     },
+     {
+      "id": "p21-s1-m44",
+      "name": "Q1.6. How do you create an immutable class (including one with mutable fields)?"
+     },
+     {
+      "id": "p21-s1-m54",
+      "name": "Q1.7. Why is String immutable? What are immutable objects?"
+     },
+     {
+      "id": "p21-s1-m61",
+      "name": "Q1.8. What is the String pool (String literals), and how does intern() work?"
+     }
+    ],
+    "examples": 7
+   },
+   {
+    "id": "p21-s2",
+    "title": "1. Core Java & OOP (Q1.9 to Q1.16)",
+    "methods": [
+     {
+      "id": "p21-s2-m0",
+      "name": "Q1.9. Abstract class vs interface (Java 8+); can default and static interface methods be overridden?"
+     },
+     {
+      "id": "p21-s2-m8",
+      "name": "Q1.10. Predict the output: String literals and new String() compared with == and equals()."
+     },
+     {
+      "id": "p21-s2-m14",
+      "name": "Q1.11. Predict the output of code that uses overloading/overriding (polymorphism)."
+     },
+     {
+      "id": "p21-s2-m21",
+      "name": "Q1.12. Difference between final, finally and finalize."
+     },
+     {
+      "id": "p21-s2-m28",
+      "name": "Q1.13. JVM memory areas (heap, stack, method area/metaspace, PC register)."
+     },
+     {
+      "id": "p21-s2-m36",
+      "name": "Q1.14. super vs this."
+     },
+     {
+      "id": "p21-s2-m43",
+      "name": "Q1.15. Can we override a static method?"
+     },
+     {
+      "id": "p21-s2-m49",
+      "name": "Q1.16. What is Java, and what makes it platform-independent (JDK vs JRE vs JVM)?"
+     }
+    ],
+    "examples": 7
+   },
+   {
+    "id": "p21-s3",
+    "title": "1. Core Java & OOP (Q1.17 to Q1.22)",
+    "methods": [
+     {
+      "id": "p21-s3-m0",
+      "name": "Q1.17. Why doesn't Java support multiple inheritance through classes?"
+     },
+     {
+      "id": "p21-s3-m7",
+      "name": "Q1.18. How do you read and process a large file efficiently in Java?"
+     },
+     {
+      "id": "p21-s3-m17",
+      "name": "Q1.19. Can a class have multiple constructors (constructor overloading and chaining)?"
+     },
+     {
+      "id": "p21-s3-m23",
+      "name": "Q1.20. Can you override or overload main()? What does the JVM call?"
+     },
+     {
+      "id": "p21-s3-m29",
+      "name": "Q1.21. Shallow copy vs deep copy."
+     },
+     {
+      "id": "p21-s3-m36",
+      "name": "Q1.22. What types of ClassLoaders does Java have, and how do they work?"
+     }
+    ],
+    "examples": 6
+   },
+   {
+    "id": "p21-s4",
+    "title": "2. Collections (Q2.1 to Q2.9)",
+    "methods": [
+     {
+      "id": "p21-s4-m0",
+      "name": "Q2.1. How does HashMap work internally (hashing, collisions, rehashing, treeification)?"
+     },
+     {
+      "id": "p21-s4-m12",
+      "name": "Q2.2. HashMap vs ConcurrentHashMap."
+     },
+     {
+      "id": "p21-s4-m21",
+      "name": "Q2.3. Fail-fast vs fail-safe iterators."
+     },
+     {
+      "id": "p21-s4-m29",
+      "name": "Q2.4. What is the equals()/hashCode() contract? What happens if you override equals() but not hashCode()?"
+     },
+     {
+      "id": "p21-s4-m37",
+      "name": "Q2.5. How does ConcurrentHashMap work internally?"
+     },
+     {
+      "id": "p21-s4-m48",
+      "name": "Q2.6. Comparable vs Comparator."
+     },
+     {
+      "id": "p21-s4-m55",
+      "name": "Q2.7. ArrayList vs LinkedList: which do you choose, and how does performance change as the list grows?"
+     },
+     {
+      "id": "p21-s4-m64",
+      "name": "Q2.8. What causes ConcurrentModificationException and how do you avoid it?"
+     },
+     {
+      "id": "p21-s4-m72",
+      "name": "Q2.9. How does HashSet work internally and prevent duplicates?"
+     }
+    ],
+    "examples": 9
+   },
+   {
+    "id": "p21-s5",
+    "title": "2. Collections (Q2.10 to Q2.18)",
+    "methods": [
+     {
+      "id": "p21-s5-m0",
+      "name": "Q2.10. Explain the Java Collections Framework hierarchy (List, Set, Queue, Map)."
+     },
+     {
+      "id": "p21-s5-m8",
+      "name": "Q2.11. Can ConcurrentHashMap store null keys or values? Why not?"
+     },
+     {
+      "id": "p21-s5-m14",
+      "name": "Q2.12. HashSet vs LinkedHashSet."
+     },
+     {
+      "id": "p21-s5-m19",
+      "name": "Q2.13. What are ArrayList and HashMap? (Collections basics)"
+     },
+     {
+      "id": "p21-s5-m27",
+      "name": "Q2.14. Map implementations: HashMap vs LinkedHashMap vs TreeMap vs Hashtable."
+     },
+     {
+      "id": "p21-s5-m34",
+      "name": "Q2.15. HashMap's default initial capacity and load factor; what happens on resize?"
+     },
+     {
+      "id": "p21-s5-m41",
+      "name": "Q2.16. Is HashMap thread-safe? How can you make it thread-safe?"
+     },
+     {
+      "id": "p21-s5-m48",
+      "name": "Q2.17. Can HashMap keys be mutable? What happens if you change a field used in hashCode() after inserting the key?"
+     },
+     {
+      "id": "p21-s5-m54",
+      "name": "Q2.18. ConcurrentHashMap vs Hashtable."
+     }
+    ],
+    "examples": 9
+   },
+   {
+    "id": "p21-s6",
+    "title": "3. Multithreading & concurrency (Q3.1 to Q3.10)",
+    "methods": [
+     {
+      "id": "p21-s6-m0",
+      "name": "Q3.1. Synchronization and race conditions: how do you handle concurrent updates to shared data?"
+     },
+     {
+      "id": "p21-s6-m11",
+      "name": "Q3.2. synchronized vs volatile vs Atomic classes (AtomicInteger): when do you use each?"
+     },
+     {
+      "id": "p21-s6-m20",
+      "name": "Q3.3. ExecutorService and thread pools: types, sizing (CPU-bound vs I/O-bound), creating and shutting them down."
+     },
+     {
+      "id": "p21-s6-m32",
+      "name": "Q3.4. How does a deadlock happen, and how do you detect and prevent it?"
+     },
+     {
+      "id": "p21-s6-m42",
+      "name": "Q3.5. synchronized vs ReentrantLock (and other lock types): trade-offs."
+     },
+     {
+      "id": "p21-s6-m51",
+      "name": "Q3.6. Implement the producer-consumer problem with threads."
+     },
+     {
+      "id": "p21-s6-m60",
+      "name": "Q3.7. ExecutorService vs CompletableFuture."
+     },
+     {
+      "id": "p21-s6-m67",
+      "name": "Q3.8. start() vs run(): what happens if you call run() directly?"
+     },
+     {
+      "id": "p21-s6-m74",
+      "name": "Q3.9. CompletableFuture: key methods (supplyAsync, thenApply, thenCompose, allOf, exceptionally) and real use cases."
+     },
+     {
+      "id": "p21-s6-m84",
+      "name": "Q3.10. What are the ways to create a thread (Thread, Runnable, Callable, executors)?"
+     }
+    ],
+    "examples": 11
+   },
+   {
+    "id": "p21-s7",
+    "title": "3. Multithreading & concurrency (Q3.11 to Q3.19)",
+    "methods": [
+     {
+      "id": "p21-s7-m0",
+      "name": "Q3.11. wait() vs sleep()."
+     },
+     {
+      "id": "p21-s7-m8",
+      "name": "Q3.12. Thread lifecycle and thread states."
+     },
+     {
+      "id": "p21-s7-m16",
+      "name": "Q3.13. What does the volatile keyword do, and when should you avoid it?"
+     },
+     {
+      "id": "p21-s7-m24",
+      "name": "Q3.14. Synchronized method vs synchronized block."
+     },
+     {
+      "id": "p21-s7-m31",
+      "name": "Q3.15. What are the drawbacks of Future, and how does CompletableFuture fix them?"
+     },
+     {
+      "id": "p21-s7-m38",
+      "name": "Q3.16. Write two threads that print even and odd numbers alternately."
+     },
+     {
+      "id": "p21-s7-m47",
+      "name": "Q3.17. How do you make one task wait for others to finish (join, CountDownLatch, CompletableFuture.allOf)?"
+     },
+     {
+      "id": "p21-s7-m54",
+      "name": "Q3.18. Runnable vs Callable, and getting results back with Future."
+     },
+     {
+      "id": "p21-s7-m61",
+      "name": "Q3.19. volatile vs transient (and locking)."
+     }
+    ],
+    "examples": 9
+   },
+   {
+    "id": "p21-s8",
+    "title": "4. Java 8+ features (Q4.1 to Q4.7)",
+    "methods": [
+     {
+      "id": "p21-s8-m0",
+      "name": "Q4.1. Stream API basics (intermediate vs terminal operations, laziness)."
+     },
+     {
+      "id": "p21-s8-m10",
+      "name": "Q4.2. What are the main Java 8 features, and where have you used them?"
+     },
+     {
+      "id": "p21-s8-m18",
+      "name": "Q4.3. How do lambdas and method references work? When can you use a method reference?"
+     },
+     {
+      "id": "p21-s8-m25",
+      "name": "Q4.4. What are the new features in Java 11 / 17 / 21 (records, sealed classes, pattern matching, virtual threads)?"
+     },
+     {
+      "id": "p21-s8-m34",
+      "name": "Q4.5. map() vs flatMap()."
+     },
+     {
+      "id": "p21-s8-m41",
+      "name": "Q4.6. The diamond problem: two interfaces have the same default method and a class implements both. What happens and how do you fix it?"
+     },
+     {
+      "id": "p21-s8-m48",
+      "name": "Q4.7. Stream API output-based questions."
+     }
+    ],
+    "examples": 7
+   },
+   {
+    "id": "p21-s9",
+    "title": "4. Java 8+ features (Q4.8 to Q4.13)",
+    "methods": [
+     {
+      "id": "p21-s9-m0",
+      "name": "Q4.8. map() vs filter() in streams."
+     },
+     {
+      "id": "p21-s9-m7",
+      "name": "Q4.9. What happens if an exception is thrown inside a stream pipeline?"
+     },
+     {
+      "id": "p21-s9-m14",
+      "name": "Q4.10. What are functional interfaces and lambda expressions?"
+     },
+     {
+      "id": "p21-s9-m22",
+      "name": "Q4.11. Interfaces: what kinds of methods can they have (abstract, default, static, private)?"
+     },
+     {
+      "id": "p21-s9-m29",
+      "name": "Q4.12. Functional interface vs marker interface."
+     },
+     {
+      "id": "p21-s9-m37",
+      "name": "Q4.13. Virtual threads vs platform threads: when do they help, and what are the limits?"
+     }
+    ],
+    "examples": 6
+   },
+   {
+    "id": "p21-s10",
+    "title": "5. Exception handling",
+    "methods": [
+     {
+      "id": "p21-s10-m0",
+      "name": "Q5.1. Difference between checked (compile-time) and unchecked (runtime) exceptions; why must checked ones be handled?"
+     },
+     {
+      "id": "p21-s10-m8",
+      "name": "Q5.2. What is exception handling in Java (try/catch/finally, throw vs throws)?"
+     },
+     {
+      "id": "p21-s10-m16",
+      "name": "Q5.3. How do you create a custom exception, and should it be checked or unchecked?"
+     },
+     {
+      "id": "p21-s10-m22",
+      "name": "Q5.4. Predict the output of code mixing collections and exception handling, and find the bug."
+     },
+     {
+      "id": "p21-s10-m28",
+      "name": "Q5.5. When does a finally block not run (System.exit, JVM crash)?"
+     },
+     {
+      "id": "p21-s10-m35",
+      "name": "Q5.6. How does try-with-resources work, and how do you write your own AutoCloseable resource?"
+     }
+    ],
+    "examples": 6
+   },
+   {
+    "id": "p21-s11",
+    "title": "6. Spring Core (Q6.1 to Q6.6)",
+    "methods": [
+     {
+      "id": "p21-s11-m0",
+      "name": "Q6.1. Explain the Spring bean lifecycle."
+     },
+     {
+      "id": "p21-s11-m9",
+      "name": "Q6.2. @Component vs @Service vs @Repository."
+     },
+     {
+      "id": "p21-s11-m18",
+      "name": "Q6.3. What are IoC and dependency injection, how do they work internally, and how do they differ?"
+     },
+     {
+      "id": "p21-s11-m27",
+      "name": "Q6.4. Types of dependency injection (constructor, setter, field) and which to prefer."
+     },
+     {
+      "id": "p21-s11-m34",
+      "name": "Q6.5. Several beans implement the same interface: how does Spring choose (@Primary vs @Qualifier, and what if two are @Primary)?"
+     },
+     {
+      "id": "p21-s11-m42",
+      "name": "Q6.6. Many requests hit a singleton Spring bean at once: is it thread-safe? How do you handle shared mutable state?"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p21-s12",
+    "title": "6. Spring Core (Q6.7 to Q6.12)",
+    "methods": [
+     {
+      "id": "p21-s12-m0",
+      "name": "Q6.7. Bean scopes in Spring."
+     },
+     {
+      "id": "p21-s12-m7",
+      "name": "Q6.8. A singleton bean depends on a session- or prototype-scoped bean: how does Spring resolve it, and how do you get a fresh instance each time?"
+     },
+     {
+      "id": "p21-s12-m14",
+      "name": "Q6.9. What is a bean in Spring?"
+     },
+     {
+      "id": "p21-s12-m21",
+      "name": "Q6.10. What happens when two beans have the same name?"
+     },
+     {
+      "id": "p21-s12-m28",
+      "name": "Q6.11. The Singleton design pattern vs Spring's singleton bean scope."
+     },
+     {
+      "id": "p21-s12-m34",
+      "name": "Q6.12. Spring vs Spring MVC vs Spring Boot: how do they relate?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p21-s13",
+    "title": "7. Spring Boot (Q7.1 to Q7.9)",
+    "methods": [
+     {
+      "id": "p21-s13-m0",
+      "name": "Q7.1. Spring vs Spring Boot: why use Spring Boot?"
+     },
+     {
+      "id": "p21-s13-m6",
+      "name": "Q7.2. How does Spring Boot auto-configuration work (@EnableAutoConfiguration)?"
+     },
+     {
+      "id": "p21-s13-m13",
+      "name": "Q7.3. How does Spring Boot handle many concurrent requests (Tomcat thread pool, thread per request)?"
+     },
+     {
+      "id": "p21-s13-m21",
+      "name": "Q7.4. Spring Batch: design a job for millions of records (Job, Step, ItemReader/Processor/Writer, restart on failure)."
+     },
+     {
+      "id": "p21-s13-m28",
+      "name": "Q7.5. Common Spring Boot annotations and their use cases."
+     },
+     {
+      "id": "p21-s13-m35",
+      "name": "Q7.6. How do you tell DB connection-pool exhaustion (HikariCP) from Tomcat thread saturation, and fix it?"
+     },
+     {
+      "id": "p21-s13-m44",
+      "name": "Q7.7. With many APIs, how would you track which API takes how long, who called it and when?"
+     },
+     {
+      "id": "p21-s13-m51",
+      "name": "Q7.8. How does @Conditional (and @ConditionalOnXxx) work?"
+     },
+     {
+      "id": "p21-s13-m58",
+      "name": "Q7.9. What is Spring Boot Actuator and how have you used it?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p21-s14",
+    "title": "7. Spring Boot (Q7.10 to Q7.17)",
+    "methods": [
+     {
+      "id": "p21-s14-m0",
+      "name": "Q7.10. Scheduling jobs in Spring Boot: @Scheduled vs Quartz."
+     },
+     {
+      "id": "p21-s14-m7",
+      "name": "Q7.11. What does @SpringBootApplication do, and which annotations does it combine?"
+     },
+     {
+      "id": "p21-s14-m14",
+      "name": "Q7.12. How does a Spring Boot application start and work internally (main class, auto-configuration, embedded server)?"
+     },
+     {
+      "id": "p21-s14-m22",
+      "name": "Q7.13. What is the default embedded server (Tomcat), how does it work in Spring Boot, and how do you change it?"
+     },
+     {
+      "id": "p21-s14-m28",
+      "name": "Q7.14. Configuration in Spring Boot: @Configuration, reading properties with @Value and @ConfigurationProperties."
+     },
+     {
+      "id": "p21-s14-m35",
+      "name": "Q7.15. What are Spring profiles, and how do you activate one per environment?"
+     },
+     {
+      "id": "p21-s14-m41",
+      "name": "Q7.16. How do you configure multiple databases in one Spring Boot app?"
+     },
+     {
+      "id": "p21-s14-m47",
+      "name": "Q7.17. Your Spring Boot API returns HTTP 500: how do you debug it?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p21-s15",
+    "title": "8. REST APIs & Spring MVC (Q8.1 to Q8.10)",
+    "methods": [
+     {
+      "id": "p21-s15-m0",
+      "name": "Q8.1. How do you handle exceptions globally in Spring Boot (@ControllerAdvice, @ExceptionHandler)?"
+     },
+     {
+      "id": "p21-s15-m9",
+      "name": "Q8.2. Walk through a request's lifecycle in Spring Boot (DispatcherServlet to controller to response)."
+     },
+     {
+      "id": "p21-s15-m20",
+      "name": "Q8.3. API versioning techniques (URI, header, parameter) and how to implement them in Spring Boot."
+     },
+     {
+      "id": "p21-s15-m27",
+      "name": "Q8.4. How do you validate incoming request data and return meaningful errors (Bean Validation, @Valid)?"
+     },
+     {
+      "id": "p21-s15-m34",
+      "name": "Q8.5. Difference between PUT and PATCH."
+     },
+     {
+      "id": "p21-s15-m41",
+      "name": "Q8.6. Difference between @Controller and @RestController."
+     },
+     {
+      "id": "p21-s15-m47",
+      "name": "Q8.7. Can a @RestController return an HTML response?"
+     },
+     {
+      "id": "p21-s15-m53",
+      "name": "Q8.8. How does your frontend communicate with the backend?"
+     },
+     {
+      "id": "p21-s15-m61",
+      "name": "Q8.9. How does Spring bind request data to objects before the controller method runs?"
+     },
+     {
+      "id": "p21-s15-m68",
+      "name": "Q8.10. REST controller best practices."
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p21-s16",
+    "title": "8. REST APIs & Spring MVC (Q8.11 to Q8.19)",
+    "methods": [
+     {
+      "id": "p21-s16-m0",
+      "name": "Q8.11. Which HTTP methods are idempotent, and why does it matter?"
+     },
+     {
+      "id": "p21-s16-m7",
+      "name": "Q8.12. Design an API with filtering, sorting and pagination."
+     },
+     {
+      "id": "p21-s16-m13",
+      "name": "Q8.13. What is an API / REST, and what are the REST principles?"
+     },
+     {
+      "id": "p21-s16-m19",
+      "name": "Q8.14. What is MVC architecture and where is it used?"
+     },
+     {
+      "id": "p21-s16-m25",
+      "name": "Q8.15. GET vs POST."
+     },
+     {
+      "id": "p21-s16-m31",
+      "name": "Q8.16. REST vs SOAP."
+     },
+     {
+      "id": "p21-s16-m37",
+      "name": "Q8.17. Integrating a payment gateway (e.g. Razorpay): webhooks, idempotency and payment-failure scenarios."
+     },
+     {
+      "id": "p21-s16-m45",
+      "name": "Q8.18. Filter vs interceptor: how do you change a request before it reaches the controller?"
+     },
+     {
+      "id": "p21-s16-m53",
+      "name": "Q8.19. JSP implicit objects (request, response, session, application, out)."
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p21-s17",
+    "title": "9. Spring Data JPA, Hibernate & transactions (Q9.1 to Q9.7)",
+    "methods": [
+     {
+      "id": "p21-s17-m0",
+      "name": "Q9.1. How does @Transactional work internally (proxies)?"
+     },
+     {
+      "id": "p21-s17-m11",
+      "name": "Q9.2. What is the N+1 query problem in Hibernate and how do you fix it (fetch join vs entity graph)?"
+     },
+     {
+      "id": "p21-s17-m21",
+      "name": "Q9.3. Optimistic (@Version) vs pessimistic locking: where would you use each?"
+     },
+     {
+      "id": "p21-s17-m30",
+      "name": "Q9.4. JPA vs Hibernate vs Spring Data JPA."
+     },
+     {
+      "id": "p21-s17-m38",
+      "name": "Q9.5. Which exceptions trigger a rollback with @Transactional (checked vs unchecked, rollbackFor), and what happens if one is thrown halfway?"
+     },
+     {
+      "id": "p21-s17-m46",
+      "name": "Q9.6. Why and how do you use @Transactional to make several database updates succeed or fail together?"
+     },
+     {
+      "id": "p21-s17-m52",
+      "name": "Q9.7. What is ORM?"
+     }
+    ],
+    "examples": 4
+   },
+   {
+    "id": "p21-s18",
+    "title": "9. Spring Data JPA, Hibernate & transactions (Q9.8 to Q9.13)",
+    "methods": [
+     {
+      "id": "p21-s18-m0",
+      "name": "Q9.8. How do you call a stored procedure from Java?"
+     },
+     {
+      "id": "p21-s18-m6",
+      "name": "Q9.9. Writing JPA queries (derived query methods, JPQL, @Query)."
+     },
+     {
+      "id": "p21-s18-m12",
+      "name": "Q9.10. Explain transaction propagation types and isolation levels in @Transactional."
+     },
+     {
+      "id": "p21-s18-m21",
+      "name": "Q9.11. JPQL vs native query."
+     },
+     {
+      "id": "p21-s18-m28",
+      "name": "Q9.12. When does @Transactional not work (private or static methods, self-invocation)?"
+     },
+     {
+      "id": "p21-s18-m35",
+      "name": "Q9.13. A record exists in the database but the application says it doesn't: how do you investigate?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p21-s19",
+    "title": "10. Microservices (Q10.1 to Q10.10)",
+    "methods": [
+     {
+      "id": "p21-s19-m0",
+      "name": "Q10.1. How do you prevent duplicate payments/orders (idempotency) across services?"
+     },
+     {
+      "id": "p21-s19-m11",
+      "name": "Q10.2. One service is down or slow: how do the others keep working (timeouts, retries, fallbacks, avoiding cascading failures)?"
+     },
+     {
+      "id": "p21-s19-m21",
+      "name": "Q10.3. How do microservices communicate with each other (REST, OpenFeign, WebClient, messaging)?"
+     },
+     {
+      "id": "p21-s19-m30",
+      "name": "Q10.4. How do you handle distributed transactions across microservices (Saga vs 2PC)?"
+     },
+     {
+      "id": "p21-s19-m41",
+      "name": "Q10.5. What is the circuit breaker pattern and how do you implement it (Resilience4j)?"
+     },
+     {
+      "id": "p21-s19-m49",
+      "name": "Q10.6. Monolith vs microservices: which is better where, and why?"
+     },
+     {
+      "id": "p21-s19-m56",
+      "name": "Q10.7. How do you trace a request across services (logs, metrics, trace/span and correlation IDs, Zipkin/Jaeger)?"
+     },
+     {
+      "id": "p21-s19-m64",
+      "name": "Q10.8. When would you use Kafka (async) vs REST (sync) between services?"
+     },
+     {
+      "id": "p21-s19-m70",
+      "name": "Q10.9. What is the Saga pattern and when would you use it (e.g. payment succeeds, inventory fails)?"
+     },
+     {
+      "id": "p21-s19-m77",
+      "name": "Q10.10. Saga: choreography vs orchestration, how compensation works when a step fails, and does it work with async messaging?"
+     }
+    ],
+    "examples": 5
+   },
+   {
+    "id": "p21-s20",
+    "title": "10. Microservices (Q10.11 to Q10.19)",
+    "methods": [
+     {
+      "id": "p21-s20-m0",
+      "name": "Q10.11. Explain microservices architecture and its main building blocks."
+     },
+     {
+      "id": "p21-s20-m7",
+      "name": "Q10.12. What is the transactional outbox pattern and why is it needed?"
+     },
+     {
+      "id": "p21-s20-m14",
+      "name": "Q10.13. Should each microservice have its own database? Two services need the same data: do they share one?"
+     },
+     {
+      "id": "p21-s20-m20",
+      "name": "Q10.14. A downstream call succeeds but your pod dies before getting the response: how do you recover without processing twice?"
+     },
+     {
+      "id": "p21-s20-m28",
+      "name": "Q10.15. What is service discovery (Eureka) and why is it needed?"
+     },
+     {
+      "id": "p21-s20-m36",
+      "name": "Q10.16. What is an API gateway and why do you need one?"
+     },
+     {
+      "id": "p21-s20-m43",
+      "name": "Q10.17. How would you migrate a monolith to microservices?"
+     },
+     {
+      "id": "p21-s20-m50",
+      "name": "Q10.18. What is rate limiting, and which algorithms are used (token bucket, sliding window)?"
+     },
+     {
+      "id": "p21-s20-m58",
+      "name": "Q10.19. Your microservices are tightly coupled: how do you spot and avoid a distributed monolith?"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p21-s21",
+    "title": "11. Security (Q11.1 to Q11.7)",
+    "methods": [
+     {
+      "id": "p21-s21-m0",
+      "name": "Q11.1. How does Spring Security work (filter chain, authentication vs authorization)?"
+     },
+     {
+      "id": "p21-s21-m11",
+      "name": "Q11.2. Explain JWT authentication end to end (custom filter, protecting endpoints, token lifecycle)."
+     },
+     {
+      "id": "p21-s21-m22",
+      "name": "Q11.3. What is role-based access control (RBAC) and how do you implement it?"
+     },
+     {
+      "id": "p21-s21-m29",
+      "name": "Q11.4. How do you secure REST APIs?"
+     },
+     {
+      "id": "p21-s21-m36",
+      "name": "Q11.5. Authentication vs authorization."
+     },
+     {
+      "id": "p21-s21-m41",
+      "name": "Q11.6. How do you implement security across distributed microservices?"
+     },
+     {
+      "id": "p21-s21-m49",
+      "name": "Q11.7. How do you protect sensitive data (PII) in logs, databases and in transit?"
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p21-s22",
+    "title": "11. Security (Q11.8 to Q11.14)",
+    "methods": [
+     {
+      "id": "p21-s22-m0",
+      "name": "Q11.8. What is SQL injection, and how do parameterized queries prevent it?"
+     },
+     {
+      "id": "p21-s22-m7",
+      "name": "Q11.9. How have you implemented security in your project?"
+     },
+     {
+      "id": "p21-s22-m14",
+      "name": "Q11.10. Which annotations enforce roles (@PreAuthorize, @Secured, @RolesAllowed)?"
+     },
+     {
+      "id": "p21-s22-m21",
+      "name": "Q11.11. How do you secure a database?"
+     },
+     {
+      "id": "p21-s22-m26",
+      "name": "Q11.12. How do you secure a web application (HTTPS, input validation, OWASP Top 10)?"
+     },
+     {
+      "id": "p21-s22-m32",
+      "name": "Q11.13. What is Basic Authentication?"
+     },
+     {
+      "id": "p21-s22-m40",
+      "name": "Q11.14. OAuth 2.0 vs JWT: token expiry, scopes and service-to-service authentication."
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p21-s23",
+    "title": "12. SQL & databases (Q12.1 to Q12.8)",
+    "methods": [
+     {
+      "id": "p21-s23-m0",
+      "name": "Q12.1. Types of SQL joins and when to use each."
+     },
+     {
+      "id": "p21-s23-m10",
+      "name": "Q12.2. How do you find and optimize a slow SQL query (millions of rows)?"
+     },
+     {
+      "id": "p21-s23-m21",
+      "name": "Q12.3. SQL: find the second (or Nth) highest salary."
+     },
+     {
+      "id": "p21-s23-m30",
+      "name": "Q12.4. What is an index, how does it work and where should you use one?"
+     },
+     {
+      "id": "p21-s23-m36",
+      "name": "Q12.5. What are the ACID properties (what is a transaction)?"
+     },
+     {
+      "id": "p21-s23-m43",
+      "name": "Q12.6. GROUP BY vs HAVING (and WHERE vs HAVING)."
+     },
+     {
+      "id": "p21-s23-m50",
+      "name": "Q12.7. SQL window functions (ROW_NUMBER vs RANK vs DENSE_RANK, PARTITION BY)."
+     },
+     {
+      "id": "p21-s23-m58",
+      "name": "Q12.8. How do indexes affect read and write performance? What happens if you index every column?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p21-s24",
+    "title": "12. SQL & databases (Q12.9 to Q12.16)",
+    "methods": [
+     {
+      "id": "p21-s24-m0",
+      "name": "Q12.9. Partitioning vs sharding vs replication."
+     },
+     {
+      "id": "p21-s24-m8",
+      "name": "Q12.10. How would you paginate a table with millions of rows (offset vs keyset/cursor)?"
+     },
+     {
+      "id": "p21-s24-m15",
+      "name": "Q12.11. SQL: find and delete duplicate records."
+     },
+     {
+      "id": "p21-s24-m21",
+      "name": "Q12.12. Normalization vs denormalization."
+     },
+     {
+      "id": "p21-s24-m28",
+      "name": "Q12.13. SQL vs NoSQL: when would you choose each?"
+     },
+     {
+      "id": "p21-s24-m35",
+      "name": "Q12.14. Types of database indexes (clustered, non-clustered, composite, unique) and how to design a composite index."
+     },
+     {
+      "id": "p21-s24-m42",
+      "name": "Q12.15. What is SQL, and why use a database? (DDL, DML, keys, constraints)"
+     },
+     {
+      "id": "p21-s24-m48",
+      "name": "Q12.16. SQL constraints: primary vs foreign vs unique keys, NOT NULL, CHECK."
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p21-s25",
+    "title": "12. SQL & databases (Q12.17 to Q12.23)",
+    "methods": [
+     {
+      "id": "p21-s25-m0",
+      "name": "Q12.17. SQL views and triggers."
+     },
+     {
+      "id": "p21-s25-m6",
+      "name": "Q12.18. Difference between UNION and UNION ALL."
+     },
+     {
+      "id": "p21-s25-m12",
+      "name": "Q12.19. SQL: find users with purchases above 10K in a given month last year."
+     },
+     {
+      "id": "p21-s25-m18",
+      "name": "Q12.20. SQL: find the second-highest value per group (e.g. per customer)."
+     },
+     {
+      "id": "p21-s25-m24",
+      "name": "Q12.21. SQL: give a 10% raise to employees earning more than a given amount (UPDATE with WHERE)."
+     },
+     {
+      "id": "p21-s25-m30",
+      "name": "Q12.22. Stored procedure vs function."
+     },
+     {
+      "id": "p21-s25-m37",
+      "name": "Q12.23. In what order does SQL execute the clauses of a query?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p21-s26",
+    "title": "13. Kafka, messaging & caching (Q13.1 to Q13.9)",
+    "methods": [
+     {
+      "id": "p21-s26-m0",
+      "name": "Q13.1. How do you avoid processing the same Kafka message twice (idempotent consumer)?"
+     },
+     {
+      "id": "p21-s26-m11",
+      "name": "Q13.2. Explain Kafka architecture: brokers, topics, partitions, consumer groups."
+     },
+     {
+      "id": "p21-s26-m19",
+      "name": "Q13.3. Kafka offsets and consumer groups: how commits work, what happens on a rebalance or if a consumer crashes before committing."
+     },
+     {
+      "id": "p21-s26-m27",
+      "name": "Q13.4. How do you keep message ordering in Kafka (partitions, keys, consumer groups)?"
+     },
+     {
+      "id": "p21-s26-m35",
+      "name": "Q13.5. How do you handle failed or poison messages in Kafka (retry topics, dead letter topic)?"
+     },
+     {
+      "id": "p21-s26-m43",
+      "name": "Q13.6. How do you reprocess past Kafka messages safely (reset offsets, seek, new consumer group)?"
+     },
+     {
+      "id": "p21-s26-m50",
+      "name": "Q13.7. A Kafka consumer is falling behind and lag keeps growing: what do you do?"
+     },
+     {
+      "id": "p21-s26-m58",
+      "name": "Q13.8. Caching with Redis."
+     },
+     {
+      "id": "p21-s26-m65",
+      "name": "Q13.9. Caching techniques and levels of caching."
+     }
+    ],
+    "examples": 4
+   },
+   {
+    "id": "p21-s27",
+    "title": "13. Kafka, messaging & caching (Q13.10 to Q13.17)",
+    "methods": [
+     {
+      "id": "p21-s27-m0",
+      "name": "Q13.10. Local vs distributed caching."
+     },
+     {
+      "id": "p21-s27-m7",
+      "name": "Q13.11. How do you handle cache invalidation (Redis)?"
+     },
+     {
+      "id": "p21-s27-m15",
+      "name": "Q13.12. How have you used Kafka in your project, and why Kafka?"
+     },
+     {
+      "id": "p21-s27-m22",
+      "name": "Q13.13. What is ZooKeeper's role in Kafka (and KRaft)?"
+     },
+     {
+      "id": "p21-s27-m28",
+      "name": "Q13.14. RabbitMQ vs Kafka: when would you choose each?"
+     },
+     {
+      "id": "p21-s27-m33",
+      "name": "Q13.15. Change data capture (CDC) with Debezium."
+     },
+     {
+      "id": "p21-s27-m41",
+      "name": "Q13.16. Consuming Kafka messages in Spring Boot with @KafkaListener."
+     },
+     {
+      "id": "p21-s27-m47",
+      "name": "Q13.17. How do you stop a Kafka producer from publishing the same event twice (idempotent producer)?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p21-s28",
+    "title": "14. Design patterns, SOLID & system design (Q14.1 to Q14.10)",
+    "methods": [
+     {
+      "id": "p21-s28-m0",
+      "name": "Q14.1. An application or API is slow in production: how do you find the root cause (DB, code, JVM, network) and speed it up?"
+     },
+     {
+      "id": "p21-s28-m14",
+      "name": "Q14.2. Explain the SOLID principles."
+     },
+     {
+      "id": "p21-s28-m21",
+      "name": "Q14.3. Implement a Singleton (eager vs lazy, thread-safe)."
+     },
+     {
+      "id": "p21-s28-m28",
+      "name": "Q14.4. Traffic to your service grows sharply (up to e.g. 50,000 requests/second): how do you size and scale it?"
+     },
+     {
+      "id": "p21-s28-m37",
+      "name": "Q14.5. How do you process millions of records without running out of memory?"
+     },
+     {
+      "id": "p21-s28-m44",
+      "name": "Q14.6. Design the entities and database schema for a given domain (e.g. trades, or customers, accounts and transactions)."
+     },
+     {
+      "id": "p21-s28-m51",
+      "name": "Q14.7. Explain and apply the Strategy pattern."
+     },
+     {
+      "id": "p21-s28-m58",
+      "name": "Q14.8. Which design patterns do you know or use? Explain a few (LLD)."
+     },
+     {
+      "id": "p21-s28-m64",
+      "name": "Q14.9. System design: design a URL shortener."
+     },
+     {
+      "id": "p21-s28-m72",
+      "name": "Q14.10. Implement the Builder pattern for an immutable class."
+     }
+    ],
+    "examples": 8
+   },
+   {
+    "id": "p21-s29",
+    "title": "14. Design patterns, SOLID & system design (Q14.11 to Q14.20)",
+    "methods": [
+     {
+      "id": "p21-s29-m0",
+      "name": "Q14.11. Explain the CAP theorem with practical examples."
+     },
+     {
+      "id": "p21-s29-m7",
+      "name": "Q14.12. Design an order management service."
+     },
+     {
+      "id": "p21-s29-m14",
+      "name": "Q14.13. LLD: assign class responsibilities so the design can grow without breaking existing code (SRP, open/closed)."
+     },
+     {
+      "id": "p21-s29-m19",
+      "name": "Q14.14. LLD in an IDE: build a music player (play, next, previous, repeat-one, repeat-playlist)."
+     },
+     {
+      "id": "p21-s29-m25",
+      "name": "Q14.15. Refactor a long if-else with a design pattern: Strategy vs State."
+     },
+     {
+      "id": "p21-s29-m32",
+      "name": "Q14.16. Two identical requests reach the backend at the same moment: how do you stop double processing (unique constraint, locking)?"
+     },
+     {
+      "id": "p21-s29-m39",
+      "name": "Q14.17. LLD: design a parking lot."
+     },
+     {
+      "id": "p21-s29-m45",
+      "name": "Q14.18. LLD: design BookMyShow (movie ticket booking)."
+     },
+     {
+      "id": "p21-s29-m52",
+      "name": "Q14.19. Design an API that transfers money between two accounts while keeping the data consistent."
+     },
+     {
+      "id": "p21-s29-m59",
+      "name": "Q14.20. Design a notification service that handles retries and duplicate notifications."
+     }
+    ],
+    "examples": 9
+   },
+   {
+    "id": "p21-s30",
+    "title": "14. Design patterns, SOLID & system design (Q14.21 to Q14.28)",
+    "methods": [
+     {
+      "id": "p21-s30-m0",
+      "name": "Q14.21. System design: Instagram/Facebook-style feed (users, posts, followers, feed generation, caching, scaling)."
+     },
+     {
+      "id": "p21-s30-m8",
+      "name": "Q14.22. DRY and KISS principles."
+     },
+     {
+      "id": "p21-s30-m14",
+      "name": "Q14.23. Explain and implement the Factory pattern."
+     },
+     {
+      "id": "p21-s30-m21",
+      "name": "Q14.24. Explain the Observer pattern."
+     },
+     {
+      "id": "p21-s30-m28",
+      "name": "Q14.25. Explain the Adapter pattern."
+     },
+     {
+      "id": "p21-s30-m34",
+      "name": "Q14.26. How would you design disaster recovery for a multi-region microservices platform?"
+     },
+     {
+      "id": "p21-s30-m43",
+      "name": "Q14.27. System design: a payment system that supports both UPI and card payments."
+     },
+     {
+      "id": "p21-s30-m50",
+      "name": "Q14.28. What happens when you click a link or type a URL in the browser (DNS, TCP, TLS, HTTP)?"
+     }
+    ],
+    "examples": 6
+   },
+   {
+    "id": "p21-s31",
+    "title": "15. Coding questions (Q15.1 to Q15.10)",
+    "methods": [
+     {
+      "id": "p21-s31-m0",
+      "name": "Q15.1. DSA: longest substring without repeating characters."
+     },
+     {
+      "id": "p21-s31-m13",
+      "name": "Q15.2. Streams: group records by a field (e.g. employees by department) and aggregate (count, sum, average)."
+     },
+     {
+      "id": "p21-s31-m19",
+      "name": "Q15.3. DSA: detect a cycle in a linked list (and find where it starts)."
+     },
+     {
+      "id": "p21-s31-m26",
+      "name": "Q15.4. Find the duplicate elements in an array or list (with and without streams)."
+     },
+     {
+      "id": "p21-s31-m32",
+      "name": "Q15.5. DSA: Merge Intervals."
+     },
+     {
+      "id": "p21-s31-m40",
+      "name": "Q15.6. Count the frequency of each character in a string, with and without streams."
+     },
+     {
+      "id": "p21-s31-m46",
+      "name": "Q15.7. Streams: split records into two groups with partitioningBy (e.g. even/odd, success/failed)."
+     },
+     {
+      "id": "p21-s31-m50",
+      "name": "Q15.8. Reverse a string without built-in methods."
+     },
+     {
+      "id": "p21-s31-m56",
+      "name": "Q15.9. Streams: filter and sort employees (by salary, experience, name)."
+     },
+     {
+      "id": "p21-s31-m62",
+      "name": "Q15.10. DSA: Best Time to Buy and Sell Stock."
+     }
+    ],
+    "examples": 10
+   },
+   {
+    "id": "p21-s32",
+    "title": "15. Coding questions (Q15.11 to Q15.20)",
+    "methods": [
+     {
+      "id": "p21-s32-m0",
+      "name": "Q15.11. Find the first non-repeating character in a string."
+     },
+     {
+      "id": "p21-s32-m6",
+      "name": "Q15.12. DSA: Two Sum."
+     },
+     {
+      "id": "p21-s32-m12",
+      "name": "Q15.13. DSA: Top K Frequent Elements (follow-up: data too big for memory)."
+     },
+     {
+      "id": "p21-s32-m18",
+      "name": "Q15.14. DSA: graph traversal with BFS / DFS."
+     },
+     {
+      "id": "p21-s32-m24",
+      "name": "Q15.15. Streams: find the second-highest salary (overall or per department)."
+     },
+     {
+      "id": "p21-s32-m28",
+      "name": "Q15.16. DSA: maximum subarray sum (Kadane)."
+     },
+     {
+      "id": "p21-s32-m33",
+      "name": "Q15.17. DSA: minimum number of coins for an amount (DP)."
+     },
+     {
+      "id": "p21-s32-m37",
+      "name": "Q15.18. Check whether a string is a palindrome (or filter palindrome words with streams)."
+     },
+     {
+      "id": "p21-s32-m43",
+      "name": "Q15.19. DSA: Coin Change — count the number of ways to make a sum."
+     },
+     {
+      "id": "p21-s32-m47",
+      "name": "Q15.20. Implement an LRU cache."
+     }
+    ],
+    "examples": 10
+   },
+   {
+    "id": "p21-s33",
+    "title": "15. Coding questions (Q15.21 to Q15.30)",
+    "methods": [
+     {
+      "id": "p21-s33-m0",
+      "name": "Q15.21. Print the distinct characters of a string in sorted order."
+     },
+     {
+      "id": "p21-s33-m4",
+      "name": "Q15.22. Find the second-largest element in an array in a single pass."
+     },
+     {
+      "id": "p21-s33-m9",
+      "name": "Q15.23. Sort an array without using built-in sort methods."
+     },
+     {
+      "id": "p21-s33-m16",
+      "name": "Q15.24. Sum of the minimum and maximum of every subarray of size K (sliding window + deque)."
+     },
+     {
+      "id": "p21-s33-m22",
+      "name": "Q15.25. Implement your own HashMap from scratch."
+     },
+     {
+      "id": "p21-s33-m26",
+      "name": "Q15.26. DSA: graph problem on Eulerian path and cycle detection."
+     },
+     {
+      "id": "p21-s33-m32",
+      "name": "Q15.27. DSA: 0/1 Knapsack (dynamic programming)."
+     },
+     {
+      "id": "p21-s33-m38",
+      "name": "Q15.28. Build a flags array: first element 1, then 1 if the previous element is greater than the current one, else 0."
+     },
+     {
+      "id": "p21-s33-m42",
+      "name": "Q15.29. Java 8: capitalize each word of a sentence, lowercase the rest, join without spaces and prefix with ‘#'."
+     },
+     {
+      "id": "p21-s33-m46",
+      "name": "Q15.30. DSA: Minimum Cost for Tickets (1-day / 7-day / 30-day passes, DP)."
+     }
+    ],
+    "examples": 10
+   },
+   {
+    "id": "p21-s34",
+    "title": "15. Coding questions (Q15.31 to Q15.40)",
+    "methods": [
+     {
+      "id": "p21-s34-m0",
+      "name": "Q15.31. Count the nested objects in a JSON string."
+     },
+     {
+      "id": "p21-s34-m5",
+      "name": "Q15.32. Compute 2^n for n up to 10^9, then repeatedly add the digits until one digit remains (find the pattern)."
+     },
+     {
+      "id": "p21-s34-m9",
+      "name": "Q15.33. DSA: minimum number of platforms (prefix array over time; follow-up when times go up to 1e9)."
+     },
+     {
+      "id": "p21-s34-m15",
+      "name": "Q15.34. DSA: shortest path in a graph with unit edges, then with weighted edges (BFS, then Dijkstra)."
+     },
+     {
+      "id": "p21-s34-m21",
+      "name": "Q15.35. DSA: Alice and Bob stone game (dynamic programming)."
+     },
+     {
+      "id": "p21-s34-m27",
+      "name": "Q15.36. DSA: binary search on the answer."
+     },
+     {
+      "id": "p21-s34-m33",
+      "name": "Q15.37. DSA: binary search tree coding problem."
+     },
+     {
+      "id": "p21-s34-m39",
+      "name": "Q15.38. DSA: solve an array or string problem with two pointers."
+     },
+     {
+      "id": "p21-s34-m43",
+      "name": "Q15.39. Build an end-to-end backend for a given problem in a hackathon or take-home (e.g. AML transaction monitoring)."
+     },
+     {
+      "id": "p21-s34-m51",
+      "name": "Q15.40. Sort custom objects by several fields with Comparator."
+     }
+    ],
+    "examples": 10
+   },
+   {
+    "id": "p21-s35",
+    "title": "15. Coding questions (Q15.41 to Q15.50)",
+    "methods": [
+     {
+      "id": "p21-s35-m0",
+      "name": "Q15.41. DSA: check whether a binary tree is a valid BST."
+     },
+     {
+      "id": "p21-s35-m6",
+      "name": "Q15.42. DSA: Rotting Oranges (BFS on a grid)."
+     },
+     {
+      "id": "p21-s35-m10",
+      "name": "Q15.43. Live coding: build a REST API with controller, service, repository and DTO."
+     },
+     {
+      "id": "p21-s35-m16",
+      "name": "Q15.44. DSA: reverse a linked list."
+     },
+     {
+      "id": "p21-s35-m20",
+      "name": "Q15.45. DSA: count the subarrays whose sum is divisible by K."
+     },
+     {
+      "id": "p21-s35-m25",
+      "name": "Q15.46. Match search queries to sentences by word occurrences and return the matching indices."
+     },
+     {
+      "id": "p21-s35-m29",
+      "name": "Q15.47. DSA: in a weighted tree, maximise the total weight of chosen edges with a per-node connection limit."
+     },
+     {
+      "id": "p21-s35-m35",
+      "name": "Q15.48. Streams: filter a list by a pattern (e.g. email IDs that contain no digits)."
+     },
+     {
+      "id": "p21-s35-m41",
+      "name": "Q15.49. Find the missing number in an array."
+     },
+     {
+      "id": "p21-s35-m47",
+      "name": "Q15.50. Print the Fibonacci series."
+     }
+    ],
+    "examples": 9
+   },
+   {
+    "id": "p21-s36",
+    "title": "15. Coding questions (Q15.51 to Q15.57)",
+    "methods": [
+     {
+      "id": "p21-s36-m0",
+      "name": "Q15.51. Swap two numbers without a third variable."
+     },
+     {
+      "id": "p21-s36-m6",
+      "name": "Q15.52. DSA: smallest subarray with sum equal to K."
+     },
+     {
+      "id": "p21-s36-m12",
+      "name": "Q15.53. Java 8: find the second-highest word length in a sentence."
+     },
+     {
+      "id": "p21-s36-m16",
+      "name": "Q15.54. Split an array around a threshold, keeping the original order, without streams, collections or sort helpers."
+     },
+     {
+      "id": "p21-s36-m22",
+      "name": "Q15.55. DSA: letter case permutation (all upper/lower-case combinations, digits unchanged)."
+     },
+     {
+      "id": "p21-s36-m26",
+      "name": "Q15.56. DSA: minimum replacements to make array elements distinct and consecutive."
+     },
+     {
+      "id": "p21-s36-m30",
+      "name": "Q15.57. Move all zeros to the end of an array, keeping the order of the other elements."
+     }
+    ],
+    "examples": 7
+   },
+   {
+    "id": "p21-s37",
+    "title": "16. Testing, DevOps & tools",
+    "methods": [
+     {
+      "id": "p21-s37-m0",
+      "name": "Q16.1. Deployment strategies: blue-green vs canary vs rolling."
+     },
+     {
+      "id": "p21-s37-m8",
+      "name": "Q16.2. @Mock vs @InjectMocks (and @MockBean)."
+     },
+     {
+      "id": "p21-s37-m15",
+      "name": "Q16.3. How do you deploy a Spring Boot app on AWS (EC2, ECS, EKS)?"
+     },
+     {
+      "id": "p21-s37-m23",
+      "name": "Q16.4. JUnit and Mockito: mocking vs stubbing."
+     },
+     {
+      "id": "p21-s37-m30",
+      "name": "Q16.5. Docker basics: image vs container, Dockerfile, how you deploy a Spring Boot app."
+     },
+     {
+      "id": "p21-s37-m38",
+      "name": "Q16.6. Explain your CI/CD pipeline and its stages."
+     },
+     {
+      "id": "p21-s37-m45",
+      "name": "Q16.7. Unit testing vs integration testing."
+     },
+     {
+      "id": "p21-s37-m52",
+      "name": "Q16.8. How do you test that code throws an exception in JUnit (assertThrows)?"
+     },
+     {
+      "id": "p21-s37-m60",
+      "name": "Q16.9. Maven build lifecycle and phases."
+     }
+    ],
+    "examples": 2
+   },
+   {
+    "id": "p21-s38",
+    "title": "17. Front-end (full-stack roles) (Q17.1 to Q17.9)",
+    "methods": [
+     {
+      "id": "p21-s38-m0",
+      "name": "Q17.1. React hooks and lifecycle methods."
+     },
+     {
+      "id": "p21-s38-m7",
+      "name": "Q17.2. Angular: the observer pattern and RxJS."
+     },
+     {
+      "id": "p21-s38-m14",
+      "name": "Q17.3. What happens when the dependency array is omitted in useEffect?"
+     },
+     {
+      "id": "p21-s38-m21",
+      "name": "Q17.4. How do you prevent unnecessary re-renders in React?"
+     },
+     {
+      "id": "p21-s38-m29",
+      "name": "Q17.5. Axios and interceptors."
+     },
+     {
+      "id": "p21-s38-m35",
+      "name": "Q17.6. How do you reduce the bundle size of a React app?"
+     },
+     {
+      "id": "p21-s38-m41",
+      "name": "Q17.7. Which front-end technologies do you know?"
+     },
+     {
+      "id": "p21-s38-m46",
+      "name": "Q17.8. useState vs useEffect."
+     },
+     {
+      "id": "p21-s38-m52",
+      "name": "Q17.9. Conditional rendering in React."
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p21-s39",
+    "title": "17. Front-end (full-stack roles) (Q17.10 to Q17.17)",
+    "methods": [
+     {
+      "id": "p21-s39-m0",
+      "name": "Q17.10. How do you call REST APIs from React?"
+     },
+     {
+      "id": "p21-s39-m6",
+      "name": "Q17.11. What are functional components?"
+     },
+     {
+      "id": "p21-s39-m13",
+      "name": "Q17.12. Virtual DOM vs real DOM, and reconciliation."
+     },
+     {
+      "id": "p21-s39-m20",
+      "name": "Q17.13. Have you written a custom hook? Show an example."
+     },
+     {
+      "id": "p21-s39-m26",
+      "name": "Q17.14. Promises vs callbacks."
+     },
+     {
+      "id": "p21-s39-m33",
+      "name": "Q17.15. What is Redux and why use it?"
+     },
+     {
+      "id": "p21-s39-m41",
+      "name": "Q17.16. What are hooks, props and state in React?"
+     },
+     {
+      "id": "p21-s39-m48",
+      "name": "Q17.17. JavaScript vs TypeScript."
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p21-s40",
+    "title": "18. Project, scenario & HR (Q18.1 to Q18.7)",
+    "methods": [
+     {
+      "id": "p21-s40-m0",
+      "name": "Q18.1. Explain your current project, its architecture and the work you did in it."
+     },
+     {
+      "id": "p21-s40-m11",
+      "name": "Q18.2. Introduce yourself."
+     },
+     {
+      "id": "p21-s40-m24",
+      "name": "Q18.3. How do you handle and debug a production failure (finding the root cause, RCA)?"
+     },
+     {
+      "id": "p21-s40-m35",
+      "name": "Q18.4. Tell me about a time you had conflicting deadlines. How did you prioritize?"
+     },
+     {
+      "id": "p21-s40-m40",
+      "name": "Q18.5. Describe a challenging issue in your project and how you resolved it."
+     },
+     {
+      "id": "p21-s40-m46",
+      "name": "Q18.6. What are your roles and responsibilities, and which modules do you own?"
+     },
+     {
+      "id": "p21-s40-m50",
+      "name": "Q18.7. Why are you looking for a change?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p21-s41",
+    "title": "18. Project, scenario & HR (Q18.8 to Q18.14)",
+    "methods": [
+     {
+      "id": "p21-s41-m0",
+      "name": "Q18.8. What are your strengths and weaknesses?"
+     },
+     {
+      "id": "p21-s41-m5",
+      "name": "Q18.9. Have you done any internships? What did you work on?"
+     },
+     {
+      "id": "p21-s41-m9",
+      "name": "Q18.10. What are your current and expected salary (CTC) and your notice period?"
+     },
+     {
+      "id": "p21-s41-m14",
+      "name": "Q18.11. Where do you see yourself in five years?"
+     },
+     {
+      "id": "p21-s41-m19",
+      "name": "Q18.12. Analytical / puzzle questions (e.g. number series)."
+     },
+     {
+      "id": "p21-s41-m26",
+      "name": "Q18.13. Why do you want to join this company?"
+     },
+     {
+      "id": "p21-s41-m31",
+      "name": "Q18.14. What do you know about our company?"
+     }
+    ],
+    "examples": 1
+   },
+   {
+    "id": "p21-s42",
+    "title": "18. Project, scenario & HR (Q18.15 to Q18.21)",
+    "methods": [
+     {
+      "id": "p21-s42-m0",
+      "name": "Q18.15. Why should we hire you?"
+     },
+     {
+      "id": "p21-s42-m4",
+      "name": "Q18.16. Why did you choose software development?"
+     },
+     {
+      "id": "p21-s42-m8",
+      "name": "Q18.17. How do you communicate with clients during a critical incident or a difficult conversation?"
+     },
+     {
+      "id": "p21-s42-m13",
+      "name": "Q18.18. How do you handle feedback, disagreements and changing priorities?"
+     },
+     {
+      "id": "p21-s42-m17",
+      "name": "Q18.19. Tell me about a time you took ownership of a difficult delivery."
+     },
+     {
+      "id": "p21-s42-m22",
+      "name": "Q18.20. How do you balance delivery speed with code quality?"
+     },
+     {
+      "id": "p21-s42-m26",
+      "name": "Q18.21. Are you comfortable working from the office or relocating?"
+     }
+    ],
+    "examples": 0
+   },
+   {
+    "id": "p21-s43",
+    "title": "Last-day revision: every answer in one line",
+    "methods": [],
+    "examples": 0
+   }
+  ]
  }
 ]
