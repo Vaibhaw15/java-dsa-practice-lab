@@ -42,7 +42,12 @@ The first **Run** downloads the CheerpJ runtime (a few seconds, once per visit),
   lifecycle, race conditions, volatile and the Java Memory Model, synchronized, every type of lock, wait/notify, thread pools,
   Future and CompletableFuture, virtual threads, atomics and CAS, concurrent collections, synchronizers, deadlock, ThreadLocal,
   10 coding problems and a last-day cheat sheet. 11 diagrams, 40 runnable demos.
-- **429 runnable examples** (297 from the guide + 63 in Part 15 + 16 in Part 16 + 4 in Part 17 + 4 in Part 18 + 5 in Part 19 + 40 in Part 20), each with Run (Ctrl/Cmd + Enter), Reset, Copy and Mark done.
+- **Part 21: Interview Q&A**: all 344 questions of "Java & Spring Boot interview questions (0–5 years)" (18 topics collected from 50 interview
+  posts), in the order and numbering of that PDF (Q12.10 = topic 12, question 10): Core Java, Collections, Multithreading, Java 8+, exceptions,
+  Spring Core, Spring Boot, REST, JPA, microservices, security, SQL, Kafka and caching, design patterns and system design, 57 coding questions,
+  testing and DevOps, front end, project and HR. It starts with the 27 most-asked questions and ends with a one-line revision table of every
+  answer. Each question has a simple explanation, code, follow-up questions and an answer to say in the interview. 113 diagrams, 183 runnable demos.
+- **612 runnable examples** (297 from the guide + 63 in Part 15 + 16 in Part 16 + 4 in Part 17 + 4 in Part 18 + 5 in Part 19 + 40 in Part 20 + 183 in Part 21), each with Run (Ctrl/Cmd + Enter), Reset, Copy and Mark done.
   - After a run it compares your output to the output printed in the guide ("Matches the guide").
   - **From memory** hides the code so you can rebuild it. Matching the guide's output marks it practiced.
 - **Snippet mode**: examples are usually a few statements. The runner adds the standard imports and a `main()`
@@ -78,7 +83,7 @@ same wrapper the site uses and compares to the guide's printed output: 293 of 29
 Three small fixes to the source: two lines cut off at the page edge in the PDF were restored, and one example that declares `q` twice
 renamed the second to `q2`. Those carry a note on the page.
 
-Parts 15 to 20 are written by hand in `tools/part15/` to `tools/part20/`. `node tools/build-part.mjs 15` (or `16` to `20`) turns a part
+Parts 15 to 21 are written by hand in `tools/part15/` to `tools/part21/`. `node tools/build-part.mjs 15` (or `16` to `21`) turns a part
 into `src/data/partNN.json`, compiles and runs every example with `javac`/`java` (Java 17+) to record the expected output, and adds
 the part to `index.json`. Inside the code templates, write `$~{` for a literal `${` (Spring placeholders).
 Diagrams are inline SVG drawn with `tools/svg.mjs` (boxes, arrows, sequence diagrams) and shown by the `img` block; their colours
@@ -93,6 +98,6 @@ new keys, so only those need translating; `node tools/i18n/check.mjs` checks tha
 `node tools/i18n/apply.mjs` builds `src/data/en/` (it runs at the end of `build-part.mjs` too). Strings are matched by their
 Hinglish text, so translations keep working after a part is rebuilt, and anything untranslated falls back to Hinglish.
 
-Part 20 keeps both languages side by side in its source as `L(hinglish, english)`. After changing it, run build-part, extract,
-`node tools/part20/english.mjs` (writes `tools/i18n/en/part20.json`) and apply.
+Parts 20 and 21 keep both languages side by side in their source as `L(hinglish, english)`. After changing one, run build-part, extract,
+`node tools/i18n/english.mjs 21` (writes `tools/i18n/en/part21.json`) and apply.
 

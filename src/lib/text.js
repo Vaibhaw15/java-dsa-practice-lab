@@ -1,5 +1,5 @@
 const SMALL = new Set(["and", "aur", "ka", "ke", "ki", "kab", "kya", "mein", "of", "the", "to", "vs", "for", "or", "se"]);
-const KEEP = new Set(["DSA", "API", "IO", "FIFO", "LIFO", "XOR", "ASCII", "BFS", "DFS", "DP", "I/O"]);
+const KEEP = new Set(["DSA", "API", "IO", "FIFO", "LIFO", "XOR", "ASCII", "BFS", "DFS", "DP", "I/O", "QA"]);
 const SPECIAL = { PRIORITYQUEUE: "PriorityQueue", HASHMAP: "HashMap", HASHSET: "HashSet", TREESET: "TreeSet", STRINGBUILDER: "StringBuilder", ARRAYLIST: "ArrayList" };
 
 /** Headings come in ALL CAPS in the PDF; make them readable ("SORTING: Arrays.sort()" -> "Sorting: Arrays.sort()"). */

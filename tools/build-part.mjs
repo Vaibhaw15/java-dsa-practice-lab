@@ -11,7 +11,7 @@
 //   image:    { t: "img", svg, cap? }  (inline SVG drawn with tools/svg.mjs; colours come from CSS, so it follows the theme)
 import fs from "fs";
 import path from "path";
-import { spawnSync } from "child_process";
+import { spawn, spawnSync } from "child_process";
 import { prepareJava } from "../src/lib/prepareJava.js";
 
 const NUM = Number(process.argv[2]);
@@ -76,21 +76,43 @@ function questionBlocks(q) {
   return out;
 }
 
-function run(code) {
+/** Like spawnSync, but does not block the other examples. */
+function exec(cmd, args, { timeout, env }) {
+  return new Promise((resolve) => {
+    const p = spawn(cmd, args, { env, stdio: ["ignore", "pipe", "pipe"], timeout });
+    let stdout = "", stderr = "";
+    p.stdout.setEncoding("utf8").on("data", (d) => (stdout += d));
+    p.stderr.setEncoding("utf8").on("data", (d) => (stderr += d));
+    p.on("error", (e) => resolve({ status: -1, stdout, stderr: String(e) }));
+    p.on("close", (status, signal) => resolve({ status, stdout, stderr: stderr || (signal ? `killed: ${signal} (timeout?)` : "") }));
+  });
+}
+
+async function run(code) {
   const { source, className } = prepareJava(code);
   const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || "/tmp", `p${NUM}-`));
   try {
     fs.writeFileSync(path.join(tmp, className + ".java"), source);
     const env = { ...process.env, JAVA_TOOL_OPTIONS: "" };
-    const c = spawnSync("javac", ["--release", "17", "-nowarn", "-Xlint:none", "-d", tmp, path.join(tmp, className + ".java")], { encoding: "utf8", env });
+    const c = await exec("javac", ["--release", "17", "-nowarn", "-Xlint:none", "-d", tmp, path.join(tmp, className + ".java")], { env });
     if (c.status !== 0) return { error: "COMPILE\n" + c.stderr };
-    const r = spawnSync("java", ["-cp", tmp, className], { encoding: "utf8", timeout: 20000, input: "", env });
-    if (r.status !== 0) return { error: "RUNTIME\n" + (r.stderr || r.error) };
+    const r = await exec("java", ["-cp", tmp, className], { timeout: 20000, env });
+    if (r.status !== 0) return { error: "RUNTIME\n" + r.stderr };
     return { out: r.stdout.replace(/\r/g, "").replace(/\s+$/, "") };
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 }
+
+const rawBlocks = (sec) => [...(sec.blocks || []), ...(sec.topics || []).flatMap((t) => (t.q ? questionBlocks(t) : topicBlocks(t))), ...(sec.end || [])];
+
+// Run all examples first, a few at a time: more would disturb the demos that measure time.
+const JOBS = 4;
+const results = new Map();
+const todo = [...new Set(sections.flatMap(rawBlocks).filter((b) => b.t === "code" && b.kind === "run").map((b) => b.x))];
+await Promise.all(Array.from({ length: JOBS }, async () => {
+  for (let code; (code = todo.shift()) !== undefined; ) results.set(code, await run(code));
+}));
 
 let failures = 0, examples = 0;
 const meta = { num: NUM, title: intro.title, subtitle: intro.subtitle, intro: intro.intro };
@@ -99,8 +121,7 @@ const idx = { ...meta, sections: [] };
 
 sections.forEach((sec, si) => {
   const id = `p${NUM}-s${si}`;
-  const raw = [...(sec.blocks || []), ...(sec.topics || []).flatMap((t) => (t.q ? questionBlocks(t) : topicBlocks(t))), ...(sec.end || [])];
-  const blocks = raw.map(mdBlock);
+  const blocks = rawBlocks(sec).map(mdBlock);
   const methods = [];
   let n = 0;
   blocks.forEach((b, bi) => {
@@ -112,7 +133,7 @@ sections.forEach((sec, si) => {
       b.id = `${id}-c${bi}`;
       b.kind = b.kind || "syntax";
       if (b.kind === "run") {
-        const r = run(b.x);
+        const r = results.get(b.x);
         if (r.error) {
           failures++;
           console.log(`\n## ${b.id} ${b.title}\n${r.error.split("\n").slice(0, 8).join("\n")}`);
